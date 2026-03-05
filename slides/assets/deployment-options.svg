@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.box{fill:#e8e8ee;stroke:#2B2D42;rx:6}</style></defs>
+  <rect width="640" height="180" fill="#f7f7f9"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">On-prem, cloud, hybrid deployment</text>
+  <rect x="40" y="50" width="170" height="100" class="box"/>
+  <text x="125" y="78" text-anchor="middle" class="txt">On-prem</text>
+  <text x="125" y="98" text-anchor="middle" class="lbl">Your data centre</text>
+  <text x="125" y="132" text-anchor="middle" class="lbl">Full control</text>
+  <rect x="235" y="50" width="170" height="100" class="box"/>
+  <text x="320" y="78" text-anchor="middle" class="txt">Cloud</text>
+  <text x="320" y="98" text-anchor="middle" class="lbl">AWS, Azure, GCP</text>
+  <text x="320" y="132" text-anchor="middle" class="lbl">Elastic, managed</text>
+  <rect x="430" y="50" width="170" height="100" class="box"/>
+  <text x="515" y="78" text-anchor="middle" class="txt">Hybrid</text>
+  <text x="515" y="98" text-anchor="middle" class="lbl">On-prem + cloud</text>
+  <text x="515" y="132" text-anchor="middle" class="lbl">Connect via VPN/link</text>
+</svg>

@@ -1,0 +1,16 @@
+# Example SLO definition (concept — format depends on your platform)
+# Template: [SLI] will be [target] over [window] for [population]
+
+slo:
+  name: checkout-api-latency
+  description: "Checkout API will respond in under 500ms for 99% of requests, 7-day rolling window, authenticated users"
+  sli:
+    type: latency
+    threshold_ms: 500
+    percentile: 99
+  target: 0.99
+  window: 7d
+  population: authenticated_requests
+
+# Error budget = 1 - target (e.g. 1% = 0.01)
+# Alert when burn rate consumes budget too fast

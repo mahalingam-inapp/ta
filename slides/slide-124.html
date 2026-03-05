@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 10</span><h1>Capstone: What a Strong Presentation Covers</h1></div>
+    <div class="slide-body">
+      <p><strong>Expected narrative (7 minutes total):</strong> Structure so a sceptical senior stakeholder (e.g. CTO) can follow and challenge. They have limited time and will push back on weak spots — be clear on problem, decisions, trade-offs, and risks.</p>
+      <ol class="numbered">
+        <li><strong>Problem statement and discovery summary (1 min)</strong> — What are we solving, for whom, and why now? What is in and out of scope? One or two slides for context.</li>
+        <li><strong>Architecture overview — C4 walkthrough (2 min)</strong> — Context diagram (system and users/externals), then container diagram (main services and data). Walk the flow of one or two key user journeys. Highlight boundaries and integration points.</li>
+        <li><strong>Three key design decisions — ADR highlights and trade-offs (1.5 min)</strong> — Pick three decisions that mattered most (e.g. sync vs async, DB-per-service, gateway vs BFF). For each: what did we decide, what alternatives did we reject, and what is the trade-off?</li>
+        <li><strong>Cloud, security, operability summary (1 min)</strong> — Where does it run (high level), how is security addressed (e.g. IAM, STRIDE summary), and how do we know it is healthy (observability, SLOs)?</li>
+        <li><strong>GenAI/RAG component and evaluation findings (1 min)</strong> — If you included RAG or LLM: what does it do, how is it grounded (e.g. RAG), and what did evaluation show (e.g. faithfulness, recall)? Be honest about limitations.</li>
+        <li><strong>Delivery plan — WBS, milestones, top risks (0.5 min)</strong> — How much work, in what order, and what are the top 2–3 delivery risks?</li>
+      </ol>
+      <div class="card">
+        <h4>Structure for a sceptical CTO who has 7 minutes and will push back.</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Anticipate questions on trade-offs, risks, and "why not X?" — have short, evidence-based answers ready.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Critique your presentation outline against this rubric; suggest "what questions might the panel ask?" for your three key decisions; rehearse Q&A. You deliver the presentation and own the narrative.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 10</div>
+  </div>
+</body>
+</html>

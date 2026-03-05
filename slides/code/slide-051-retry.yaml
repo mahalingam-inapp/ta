@@ -1,0 +1,15 @@
+# Resilience4j retry + exponential backoff with jitter (concept)
+retry:
+  configs:
+    default:
+      maxAttempts: 3
+      waitDuration: 100ms
+      enableExponentialBackoff: true
+      exponentialBackoffMultiplier: 2
+      # Add jitter in code: delay ± 25% random
+  instances:
+    paymentClient:
+      baseConfig: default
+      waitDuration: 200ms
+
+# Do NOT retry: 4xx (client error), non-idempotent ops without idempotency key

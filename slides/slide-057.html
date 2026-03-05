@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-057-lab4.txt" data-code-title="Lab 4 references">Code</button><h1>📋 LAB 4 Instructions</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 68 minutes</strong></p>
+      <div class="lab-task">
+        <div class="task-label">Task A (20 min)</div>
+        <p>Annotate service interaction diagram with resilience — timeout, retry, circuit-breaker for every sync call</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (20 min)</div>
+        <p>Design gateway or BFF for primary consumer — C4 Component Diagram and brief spec</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (15 min)</div>
+        <p>Draw dependency graph; top 2 failure scenarios with blast radius (% user journeys impacted)</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task D (13 min)</div>
+        <p>ADR for gateway/BFF choice and resilience decisions</p>
+      </div>
+      <p class="light" style="font-size: 11px;">⚑ Day 5 tomorrow — all Week 1 artefacts in reviewable draft tonight.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 4</div>
+  </div>
+
+  <template id="code-content" data-code-title="Lab 4 references"># Lab 4 — Reference code
+
+Resilience &amp; integration:
+  • Timeout, retry, circuit breaker → code/slide-051-retry.yaml, slide-052-circuit.yaml
+  • Gateway &amp; BFF → slides 054, 055
+
+Document timeout propagation, retry policy, and circuit breaker choices in ADRs.
+</template>
+</body>
+</html>

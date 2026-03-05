@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.red{fill:#238636}.use{fill:#388bfd}</style></defs>
+  <rect width="640" height="160" fill="#f7f7f9"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">RED (services) and USE (resources)</text>
+  <rect x="80" y="45" width="220" height="75" class="red" rx="6"/>
+  <text x="190" y="72" text-anchor="middle" fill="#fff" font-size="12">RED: request-serving</text>
+  <text x="190" y="90" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="10">Rate, Errors, Duration</text>
+  <text x="190" y="108" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9">Minimal per API/service</text>
+  <rect x="340" y="45" width="220" height="75" class="use" rx="6"/>
+  <text x="450" y="72" text-anchor="middle" fill="#fff" font-size="12">USE: infrastructure</text>
+  <text x="450" y="90" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="10">Utilisation, Saturation, Errors</text>
+  <text x="450" y="108" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="9">CPU, disk, queues</text>
+</svg>

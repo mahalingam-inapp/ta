@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-108-chunking.txt" data-code-title="Chunking config">Code</button><h1>Document Ingestion & Chunking</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/ingestion-chunking.svg" alt="Document ingestion and chunking"/>
+      </figure>
+      <p><strong>Chunking strategies:</strong> (1) <strong>Fixed-size</strong> — Split by token or character count (e.g. 512 tokens). Simple but may cut mid-sentence or mid-concept. (2) <strong>Sentence- or paragraph-boundary</strong> — Split on natural boundaries so each chunk is coherent. (3) <strong>Recursive</strong> — Try larger separators first (e.g. "\n\n"), then smaller (e.g. "\n", " ") until chunks are under a size limit. Balances structure and size. (4) <strong>Semantic or section-aware</strong> — Use document structure (headings, sections) so chunks align with meaning. Choose based on your doc types; often recursive or section-based works well.</p>
+      <p><strong>Chunk size trade-off:</strong> <strong>Larger chunks</strong> — More context per chunk, so the LLM sees more surrounding text; but retrieval may be less precise (the chunk might contain irrelevant parts). <strong>Smaller chunks</strong> — Retrieval can be more precise, but each chunk has less context and you may need more chunks per query. Typical range: 200–800 tokens per chunk; tune with evaluation (Day 9 lab).</p>
+      <p><strong>Metadata:</strong> Attach to each chunk: source (document ID or path), section or heading, page number if applicable. This gives provenance (so you can cite "from doc X, section Y") and allows filtering (e.g. only search in "policy" docs). Store metadata with the chunk in the vector store.</p>
+      <p><strong>Overlap:</strong> Allow a small overlap (e.g. 50–100 tokens) between adjacent chunks so a concept that spans a boundary isn’t split and lost. Overlap increases storage and can duplicate content in the prompt; keep it modest.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="Chunking config"># Chunking config (concept)
+
+chunking:
+  strategy: recursive   # or: fixed_size | sentence | section
+  max_tokens: 512
+  overlap_tokens: 50
+  separators: ["\n\n", "\n", " ", ""]   # try in order until under max
+
+# Metadata per chunk (store with vector):
+#   source_id, path, section, page
+
+# Trade-off:
+#   Larger chunks → more context, less precise retrieval.
+#   Smaller chunks → more precise, less context per chunk.
+#   Typical: 200–800 tokens; tune with evaluation.
+</template>
+</body>
+</html>

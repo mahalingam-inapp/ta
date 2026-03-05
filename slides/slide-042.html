@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><button type="button" class="demo-tag" data-demo-src="demos/saga-flow.html" data-demo-title="Saga Flow">Demo</button><h1>Saga Pattern: Choreography vs. Orchestration</h1></div>
+    <div class="slide-body">
+      <p><strong>Problem:</strong> A business operation spans multiple services (e.g. "reserve inventory → charge payment → create order"). There is no global ACID transaction across independent databases. You need a pattern that either completes all steps or compensates (undoes) completed steps when a later step fails — a <strong>saga</strong>.</p>
+      <figure class="slide-figure">
+        <img src="assets/saga-flow.svg" alt="Saga flow: Reserve → Pay → Order; compensation on failure"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Choreography</strong> — Each service reacts to events (e.g. "OrderPlaced" → inventory service reserves stock and emits "StockReserved" or "StockReservationFailed"). There is no central coordinator; the flow is implicit in the event subscriptions. Pros: decentralised, no single point of failure. Cons: harder to see the full flow and to implement complex compensation (every participant must know how to compensate and emit the right events).</li>
+        <li><strong>Orchestration</strong> — A central saga orchestrator (a process or service) tells each participant what to do in sequence, receives outcomes, and decides next step or compensation. Pros: the flow is explicit and easier to trace and test; compensation logic is in one place. Cons: the orchestrator is a coupling point and must be highly available.</li>
+      </ul>
+      <p><strong>Heuristic:</strong> Simple flows (e.g. ≤3 steps, straightforward compensation) often suit choreography. Longer or more complex flows (many steps, conditional branches, or complex compensation) often suit orchestration so you have a single place that owns the workflow.</p>
+      <p><strong>Compensation:</strong> For each step that can fail after earlier steps have committed, define a compensating action (e.g. "release reservation", "refund payment"). The saga runs compensations in reverse order of completion. Compensations are not always perfect (e.g. refund may take days); document the semantics (e.g. "eventually consistent refund") and any manual follow-up.</p>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Describe your use case in a few sentences and ask for a saga flow (choreography vs orchestration, steps, compensations); generate a Mermaid sequence diagram from the steps. Verify against your container diagram and data ownership.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

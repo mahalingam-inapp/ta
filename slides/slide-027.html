@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><h1>Context Mapping Patterns</h1></div>
+    <div class="slide-body">
+      <p><strong>Upstream / Downstream:</strong> The <strong>upstream</strong> context produces something (e.g. events, API) that the <strong>downstream</strong> consumes. Downstream depends on upstream; upstream may not know or care about all downstreams. Mapping these relationships helps you decide how to integrate and who owns the contract.</p>
+      <figure class="slide-figure">
+        <img src="assets/context-mapping.svg" alt="Context map: bounded contexts with ACL and Published Language"/>
+      </figure>
+      <h3>Context mapping patterns</h3>
+      <ul class="bullets">
+        <li><strong>Anti-Corruption Layer (ACL)</strong> — A layer in the downstream context that translates the upstream model (or API) into your own domain model. You don’t let the upstream’s concepts "leak" into your context; you adapt them. Use when the upstream model is messy, changing, or not under your control.</li>
+        <li><strong>Shared Kernel</strong> — A small, shared portion of the domain model (e.g. shared types or a small library) used by two teams. Reduces duplication but creates a coupling point — changes require coordination. Use sparingly and keep the kernel small.</li>
+        <li><strong>Published Language</strong> — A well-documented, stable interchange format (e.g. a schema, CloudEvents envelope, or API spec) that both sides agree on. Reduces coupling because each context can evolve internally as long as the published language is stable. Prefer this over ad-hoc payloads.</li>
+      </ul>
+      <p>Draw a context map for your case study: bounded contexts as bubbles, with arrows showing upstream/downstream and the pattern used (ACL, Shared Kernel, Published Language) on each integration.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

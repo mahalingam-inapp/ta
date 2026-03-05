@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 10</span><h1>Milestone Gates & Critical Path</h1></div>
+    <div class="slide-body">
+      <h3>Milestone</h3>
+      <figure class="slide-figure">
+        <img src="assets/critical-path.svg" alt="Critical path and milestone gates"/>
+      </figure>
+      <ul class="bullets">
+        <li>A significant checkpoint in the plan, with clear <strong>entry</strong> and <strong>exit</strong> criteria — not just a date.</li>
+        <li>Examples: "Design complete", "Integration test passed", "Go-live". Mark phase boundaries and decision points (e.g. "proceed to build" or "release to production").</li>
+      </ul>
+      <h3>Entry criteria</h3>
+      <ul class="bullets">
+        <li>What must be true before this milestone can start? (e.g. "Design signed off", "Environments provisioned", "Team allocated".) Prevents starting work before prerequisites are met.</li>
+      </ul>
+      <h3>Exit criteria</h3>
+      <ul class="bullets">
+        <li>What must be done (and verified) before we consider this milestone complete? (e.g. "All acceptance tests pass", "Security review done", "Runbook handed to ops".) Makes "done" explicit and reduces ambiguity.</li>
+      </ul>
+      <h3>Critical path</h3>
+      <ul class="bullets">
+        <li>The longest sequence of dependent tasks from start to end. Any delay on the critical path delays the whole project. Identify it so you know where to focus monitoring and where buffer (if any) is. Non-critical paths have slack; critical path has none by definition.</li>
+      </ul>
+      <h3>Buffer</h3>
+      <ul class="bullets">
+        <li>Schedule buffer is intentional contingency (e.g. "2 weeks buffer for integration risk"); not the same as slack (unused time in a non-critical path). Document where buffer exists and why, so it is not consumed casually by scope creep. If you hide buffer inside estimates, it is invisible and often wasted.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 10</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><h1>On-Prem, Cloud & Hybrid: Deployment Options</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">Your C4 design must run somewhere. Architects own the deployment strategy: <strong>on-premises</strong>, <strong>cloud</strong>, or <strong>hybrid</strong>. Each has implications for cost, control, compliance, and operations.</p>
+      <figure class="slide-figure">
+        <img src="assets/deployment-options.svg" alt="On-prem, cloud, hybrid deployment"/>
+      </figure>
+      <h3>On-premises</h3>
+      <ul class="bullets">
+        <li>You own data centres, hardware, and networking.</li>
+        <li><strong>Pros:</strong> Full control; data never leaves your premises (regulation/policy); predictable capital spend.</li>
+        <li><strong>Cons:</strong> You bear capacity, scaling, resilience, patching, DR, ops; slower to provision.</li>
+        <li>Suited when data sovereignty, legacy integration, or organisational policy mandate it.</li>
+      </ul>
+      <h3>Cloud (public)</h3>
+      <ul class="bullets">
+        <li>Provider (AWS, Azure, GCP) runs regions and AZs; you consume compute, storage, managed services.</li>
+        <li><strong>Pros:</strong> Elastic scale; managed services (DB, messaging, ML); global reach; pay-as-you-go.</li>
+        <li><strong>Cons:</strong> Data and control shared with provider; egress and lock-in; you still design resilience and security (provider = infrastructure, you = configuration).</li>
+      </ul>
+      <h3>Hybrid</h3>
+      <ul class="bullets">
+        <li>Some workloads on-prem (sensitive data, legacy), others in cloud (burst, new apps, analytics).</li>
+        <li>Requires: secure connectivity (VPN, dedicated link); consistent IAM and secrets where possible; clear boundaries (what runs where and why).</li>
+        <li>Document in cloud/on-prem diagram and ADRs; compliance and data flow must be explicit.</li>
+      </ul>
+      <div class="card">
+        <h4>Design ownership</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>On-prem, cloud, or hybrid: you still design for <strong>availability</strong> (multi-AZ/multi-DC), <strong>security</strong> (network, IAM, encryption), <strong>operability</strong> (logging, monitoring, deployment). Principles are the same; building blocks differ.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Compare deployment options for a given constraint set (data residency, cost, team skills); draft an ADR for "why cloud" or "why hybrid". You own the deployment strategy.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><h1>Go-Live Readiness Framework</h1></div>
+    <div class="slide-body">
+      <p>Go-live readiness is a checklist of conditions that should be true before you expose the system to production traffic or cut over. Use it to avoid "we’ll fix it in prod" and to align teams on what "ready" means. Categories:</p>
+      <figure class="slide-figure">
+        <img src="assets/go-live-readiness.svg" alt="Go-live readiness checklist"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Deployment pipeline</strong> — CI/CD is automated and tested; rollback plan is documented and has been exercised (e.g. rollback drill); deployments are repeatable and auditable.</li>
+        <li><strong>Monitoring</strong> — Dashboards are live and show key metrics (RED, critical flows); SLO-based alerts are configured; on-call rota and escalation path are in place; people know how to respond.</li>
+        <li><strong>Feature flags</strong> — Ability to dark launch (release behind a flag) and kill switches for high-risk features so you can disable without full rollback.</li>
+        <li><strong>Load testing</strong> — Peak or target load has been tested; auto-scaling (if used) has been verified under load; no single bottleneck that wasn’t known and accepted.</li>
+        <li><strong>Security</strong> — Secrets are rotated for prod; security scan (e.g. SAST/DAST or cloud scanner) has passed; pen test scheduled or completed as per policy.</li>
+        <li><strong>Data</strong> — Migration scripts (if any) tested; rollback migration tested; data validation checks in place so you can verify integrity after cutover.</li>
+        <li><strong>Runbooks</strong> — Top 5 (or more) incident scenarios have runbooks: what to check, what to do, who to escalate to. Reviewed and accessible to on-call.</li>
+      </ul>
+      <p><strong>Go-live is a process, not an event.</strong> Treat the checklist as a gate: items are "Ready", "Gap" (with owner and plan), or "N/A" (with justification). Address gaps before go-live or explicitly accept residual risk.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><h1>SLOs, SLIs & the Error Budget</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/error-budget.svg" alt="Error budget"/>
+      </figure>
+      <h3>SLI (Service Level Indicator)</h3>
+      <ul class="bullets">
+        <li>The metric you actually measure to represent user-facing quality. Examples: "fraction of requests that succeed", "95th percentile latency of the checkout API", "availability (successful / total requests)".</li>
+        <li>Must be measurable and representative of user experience (e.g. measure at the edge or from the user's perspective where possible).</li>
+      </ul>
+      <h3>SLO (Service Level Objective)</h3>
+      <ul class="bullets">
+        <li>The target you set for the SLI. Example: "99.5% of requests succeed over a 28-day window" or "95th percentile latency &lt; 300 ms over 7 days".</li>
+        <li>Internal targets the team commits to; they drive prioritisation ("we are burning error budget, pause features and fix reliability") and alerting (alert when at risk of missing the SLO).</li>
+      </ul>
+      <h3>Error Budget</h3>
+      <ul class="bullets">
+        <li>The allowable "failure" before you miss the SLO. If SLO is 99.5% success, error budget = 0.5% (you can "afford" 0.5% of requests to fail). Over 28 days, 0.5% ≈ 3.36 hours.</li>
+        <li>Consumed when you have incidents or degradations; when exhausted, focus shifts to reliability over new features. Use as a shared constraint, not a target to hit exactly.</li>
+      </ul>
+      <h3>SLA (Service Level Agreement)</h3>
+      <ul class="bullets">
+        <li>Contractual commitment to a customer (e.g. "99.9% uptime or refund"). SLAs have legal or commercial consequences. SLOs are internal and may be stricter than the SLA so you have buffer. SLO = internal target; SLA = external commitment.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>SLOs are internal reliability targets that drive engineering decisions. SLAs are legal or commercial commitments to customers. Set SLOs so that meeting them keeps you safely within SLA.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Draft SLO statements from your NFRs; suggest RED/USE metrics for a service; propose log fields or trace sampling strategy; critique "is this SLO measurable?". You own the final SLOs and error budget policy.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+</body>
+</html>

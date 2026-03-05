@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-079-lab6.txt" data-code-title="Lab 6 references">Code</button><h1>📋 LAB 6 Instructions</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 60 minutes</strong></p>
+      <div class="lab-task">
+        <div class="task-label">Task A (18 min)</div>
+        <p>Cloud architecture diagram — network topology, AZ placement, env separation dev/staging/prod. <strong>State deployment context:</strong> on-prem, cloud, or hybrid, with a one-line rationale (from today's On-Prem/Cloud & Hybrid content).</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (12 min)</div>
+        <p>IAM matrix (roles vs. resources) and secrets management plan</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (22 min)</div>
+        <p>STRIDE on authentication data flow — DFD, threat table, mitigations. <strong>Add OWASP:</strong> List 2–3 OWASP Top 10 items that apply to this flow and how you address them (from today's OWASP & Secure Design content).</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task D (8 min)</div>
+        <p>Update risk register with security risks identified today</p>
+      </div>
+      <p class="light" style="font-size: 11px;">Use target cloud provider or provider-agnostic template.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 6</div>
+  </div>
+
+  <template id="code-content" data-code-title="Lab 6 references"># Lab 6 — Reference code
+
+Cloud &amp; security:
+  • VPC, subnets, AZs → code/slide-073-vpc.txt
+  • Egress, private endpoints → code/slide-074-endpoints.txt
+  • IAM policy example → code/slide-075-iam.json
+  • Secrets, env separation → slide 076
+  • STRIDE, OWASP → slides 077, 078
+
+Draw cloud diagram; document IAM and network boundaries.
+</template>
+</body>
+</html>

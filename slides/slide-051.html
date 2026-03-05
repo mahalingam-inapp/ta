@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-051-retry.yaml" data-code-title="Retry config (concept)">Code</button><button type="button" class="demo-tag" data-demo-src="demos/retry-jitter.html" data-demo-title="Retry with Jitter">Demo</button><h1>Retry with Jitter</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/retry-timeline.svg" alt="Retry with backoff and jitter"/>
+      </figure>
+      <h3>Naive retry</h3>
+      <ul class="bullets">
+        <li>If every client retries immediately on failure, they all hit the failing service again at once (thundering herd), preventing recovery. Retries must be delayed and spread out.</li>
+      </ul>
+      <h3>Exponential back-off and jitter</h3>
+      <ul class="bullets">
+        <li><strong>Exponential back-off</strong> — Wait longer after each attempt (e.g. 100 ms, 200 ms, 400 ms). Gives the failing service time to recover.</li>
+        <li><strong>Jitter</strong> — Add randomness to the delay (e.g. ±25%) so clients do not retry in lockstep. Example: delay = base × 2^attempt + random(0, jitter).</li>
+      </ul>
+      <h3>Retry budget</h3>
+      <ul class="bullets">
+        <li>Limit not only "max N retries" but also total time or total retry count across many requests (e.g. "do not spend more than 10% of capacity on retries"). Prevents a failing dependency from causing endless retry storms. Some frameworks support a "retry budget" that rejects retries once exhausted.</li>
+      </ul>
+      <h3>Do not retry</h3>
+      <ul class="bullets">
+        <li><strong>Non-idempotent operations</strong> (e.g. "charge card" without idempotency key) — retry can double-charge.</li>
+        <li><strong>4xx client errors</strong> (400 Bad Request, 404 Not Found) — the request is wrong; retry will not help.</li>
+        <li><strong>Sometimes 429 Too Many Requests</strong> — respect Retry-After or back off heavily.</li>
+        <li>Do retry 5xx and timeouts (with back-off and idempotency where needed).</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🎯</span>
+        <span><strong>[QUIZ]</strong> "Which should NOT be retried automatically?" 503 / 429 / 400 / 500 — vote and discuss</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+
+  <template id="code-content" data-code-title="Retry config (concept)"># Resilience4j retry + exponential backoff with jitter (concept)
+retry:
+  configs:
+    default:
+      maxAttempts: 3
+      waitDuration: 100ms
+      enableExponentialBackoff: true
+      exponentialBackoffMultiplier: 2
+      # Add jitter in code: delay ± 25% random
+  instances:
+    paymentClient:
+      baseConfig: default
+      waitDuration: 200ms
+
+# Do NOT retry: 4xx (client error), non-idempotent ops without idempotency key
+</template>
+</body>
+</html>

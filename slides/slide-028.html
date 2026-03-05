@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><button type="button" class="demo-tag" data-demo-src="demos/sync-async-helper.html" data-demo-title="Sync vs Async">Demo</button><h1>Sync vs. Async: The Decision Framework</h1></div>
+    <div class="slide-body">
+      <p><strong>Synchronous:</strong> The caller sends a request and blocks until the response (or failure). Tight temporal coupling — if the callee is slow or down, the caller is blocked. Error handling is straightforward (success or exception). Good when the caller needs the result to continue (e.g. "get product price before showing cart") and when the operation is quick and reliable.</p>
+      <p><strong>Asynchronous:</strong> The caller sends a message or triggers work and does not wait for the full outcome (fire-and-forget, or callback/event later). Loose temporal coupling — the callee can be slow or eventually consistent. Failure modes are harder: message loss, duplicates, ordering, and "when did it actually complete?" must be designed for (e.g. idempotency, outbox). Good when the caller doesn’t need an immediate result, when work is long-running, or when you need to fan out to many consumers.</p>
+      <h3>Decision heuristics</h3>
+      <ul class="bullets">
+        <li><strong>Use sync when:</strong> the caller needs the result to proceed (e.g. auth check, price lookup); the operation is short-lived (e.g. under a few seconds); and you can tolerate the coupling and need simple failure semantics.</li>
+        <li><strong>Use async when:</strong> high volume or long-running work; the caller doesn’t need the result immediately (e.g. "notify warehouse"); you need to fan out to multiple consumers (one event, many handlers); or you want to decouple availability (e.g. queue absorbs spikes).</li>
+      </ul>
+      <p>Most systems use <strong>both</strong>: sync for request/response flows that need immediate answers, async for notifications, background jobs, and event-driven flows. Document the choice per interaction in your ADRs.</p>
+      <div class="info-box">
+        <span class="icon">💬</span>
+        <span><strong>[DISCUSSION]</strong> "In the case study, which interactions should be synchronous? Which async? 2 minutes with your neighbour."</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-075-iam.json" data-code-title="IAM policy example">Code</button><h1>IAM: Least Privilege & Role-Based Access</h1></div>
+    <div class="slide-body">
+      <h3>Least privilege</h3>
+      <ul class="bullets">
+        <li>Every identity (human or machine) has only the permissions it needs — no more. Example: process that only reads one S3 bucket should not have write or other-bucket access.</li>
+        <li>Reduces blast radius of compromise or misconfiguration. Review permissions periodically; remove unused ones.</li>
+      </ul>
+      <h3>RBAC (Role-Based Access Control)</h3>
+      <ul class="bullets">
+        <li>Assign permissions to <strong>roles</strong> (e.g. "OrderServiceRole"), not to individuals or long-lived keys. Users/services assume a role and get temporary credentials.</li>
+        <li>Job change = change role assignment, not many policies. Prefer managed roles (e.g. IAM for EC2/ECS/Lambda) over long-lived keys.</li>
+      </ul>
+      <h3>Service accounts / workload identity</h3>
+      <ul class="bullets">
+        <li>Each service has an identity (e.g. IAM role) to call other services or cloud APIs. Service assumes role (instance profile, pod identity); no static keys in config.</li>
+        <li>Document "service X assumes role Y and can access Z" in an IAM matrix.</li>
+      </ul>
+      <h3>IAM matrix</h3>
+      <ul class="bullets">
+        <li>Table: principals (rows) × resources/actions (columns), e.g. "S3 bucket X: read", "Secrets Manager: get secret Y". Makes who-can-do-what explicit; helps audit and reduce over-permission.</li>
+      </ul>
+      <div class="card">
+        <h4>Rules</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Never use root for day-to-day work; only for account-level tasks. Never share credentials between services; each service has its own identity and least-privilege permissions.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🗳️</span>
+        <span><strong>[POLL]</strong> "How does your current project handle service-to-service authentication?" (Shared API key / Per-service credentials / IAM roles / Workload identity / Unknown)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+
+  <template id="code-content" data-code-title="IAM policy example">{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowOrderServiceToReadWriteOrdersTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:Query",
+        "dynamodb:BatchGetItem"
+      ],
+      "Resource": "arn:aws:dynamodb:eu-west-1:123456789012:table/orders-*",
+      "Condition": {
+        "StringEquals": {
+          "dynamodb:tableName": "orders-prod"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAllOtherDynamo",
+      "Effect": "Deny",
+      "Action": "dynamodb:*",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "dynamodb:tableName": "orders-prod"
+        }
+      }
+    }
+  ]
+}
+</template>
+</body>
+</html>

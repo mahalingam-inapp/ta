@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retry with Jitter — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    button { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; }
+    button.primary { background: #238636; color: #fff; }
+    button.danger { background: #da3633; color: #fff; }
+    button.neutral { background: #21262d; color: #e6edf3; }
+    button:hover { opacity: 0.9; }
+    .timeline { margin-top: 16px; min-height: 80px; }
+    .timeline-bar { height: 24px; background: #21262d; border-radius: 4px; position: relative; margin-bottom: 8px; }
+    .timeline-marker { position: absolute; top: 0; width: 4px; height: 100%; border-radius: 2px; }
+    .timeline-marker.req { background: #58a6ff; }
+    .timeline-marker.fail { background: #f85149; }
+    .timeline-marker.ok { background: #3fb950; }
+    .timeline-labels { font-size: 10px; color: #8b949e; margin-top: 4px; }
+    .log { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 10px; font-size: 11px; font-family: Consolas, monospace; max-height: 100px; overflow-y: auto; margin-top: 12px; }
+    .log div { margin-bottom: 2px; }
+    .log .fail { color: #f85149; }
+    .log .success { color: #3fb950; }
+    .log .state { color: #58a6ff; }
+    .stats { font-size: 11px; color: #8b949e; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Retry with exponential backoff + jitter</h2>
+  <p class="stats">Base: 100ms, multiplier: 2, max attempts: 4. Toggle "Simulate failure" then send requests.</p>
+  <div class="controls">
+    <button class="primary" id="btnSend">Send request</button>
+    <button class="danger" id="btnFail">Simulate failure</button>
+    <button class="neutral" id="btnReset">Reset</button>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <div class="timeline-labels" id="timelineLabels">0ms ——— 100 ——— 300 ——— 700 ——— 1500ms (attempts with jitter)</div>
+  <div class="log" id="log"></div>
+  <script>
+    (function() {
+      var baseMs = 100;
+      var maxAttempts = 4;
+      var failureOn = false;
+      var attempt = 0;
+      var timelineEl = document.getElementById('timeline');
+      var logEl = document.getElementById('log');
+      function log(msg, type) { type = type || ''; var d = document.createElement('div'); d.className = type; d.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+      function delay(attempt) {
+        var d = baseMs * Math.pow(2, attempt);
+        var jitter = d * 0.25 * (Math.random() * 2 - 1);
+        return Math.round(d + jitter);
+      }
+      function sendRequest() {
+        attempt = 0;
+        timelineEl.innerHTML = '';
+        var bar = document.createElement('div');
+        bar.className = 'timeline-bar';
+        var t0 = 0;
+        function addMarker(ms, type, label) {
+          var m = document.createElement('span');
+          m.className = 'timeline-marker ' + type;
+          m.style.left = (ms / 1600 * 100).toFixed(1) + '%';
+          m.title = label;
+          bar.appendChild(m);
+        }
+        timelineEl.appendChild(bar);
+        function runAttempt(a) {
+          if (a >= maxAttempts) { log('Max attempts reached. Request failed.', 'fail'); addMarker(t0, 'fail', 'Final fail'); return; }
+          addMarker(t0, 'req', 'Attempt ' + (a + 1));
+          if (failureOn) {
+            log('Attempt ' + (a + 1) + ' failed. Backoff + jitter, retry...', 'fail');
+            var d = delay(a);
+            t0 += d;
+            if (a + 1 < maxAttempts) setTimeout(function() { runAttempt(a + 1); }, 200);
+            else { log('Max attempts reached.', 'fail'); addMarker(t0, 'fail', 'Fail'); }
+          } else {
+            log('Attempt ' + (a + 1) + ' succeeded.', 'success');
+            addMarker(t0, 'ok', 'OK');
+          }
+        }
+        runAttempt(0);
+      }
+      document.getElementById('btnSend').onclick = sendRequest;
+      document.getElementById('btnFail').onclick = function() {
+        failureOn = !failureOn;
+        this.textContent = failureOn ? 'Simulate failure (ON)' : 'Simulate failure';
+        this.classList.toggle('danger', failureOn);
+      };
+      document.getElementById('btnReset').onclick = function() { timelineEl.innerHTML = ''; logEl.innerHTML = ''; log('Toggle failure, then Send request to see retries on timeline.', 'state'); };
+      log('Toggle "Simulate failure", then click "Send request" to see exponential backoff + jitter.', 'state');
+    })();
+  </script>
+</body>
+</html>

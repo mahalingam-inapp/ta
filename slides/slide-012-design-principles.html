@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>Design Principles & Patterns: Foundations</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">As the design owner, you apply principles and patterns so that systems are maintainable, testable, and evolvable. These apply in both monoliths and distributed systems.</p>
+      <h3>SOLID principles</h3>
+      <ul class="bullets">
+        <li><strong>S</strong>ingle Responsibility — One class/module has one reason to change. Keeps boundaries clear and reduces coupling.</li>
+        <li><strong>O</strong>pen/Closed — Open for extension, closed for modification. Prefer composition and extension over changing existing code.</li>
+        <li><strong>L</strong>iskov Substitution — Subtypes must be substitutable for their base types without breaking correctness. Contracts matter.</li>
+        <li><strong>I</strong>nterface Segregation — Many small, focused interfaces beat one large one. Callers depend only on what they use.</li>
+        <li><strong>D</strong>ependency Inversion — Depend on abstractions, not concretions. High-level policy should not depend on low-level details.</li>
+      </ul>
+      <h3>Other key principles</h3>
+      <ul class="bullets">
+        <li><strong>DRY</strong> (Don't Repeat Yourself) — Single source of truth; duplicate logic becomes inconsistent.</li>
+        <li><strong>KISS</strong> (Keep It Simple) — Simplest design that meets the requirement.</li>
+        <li><strong>Separation of concerns</strong> — Each component has a distinct responsibility.</li>
+        <li><strong>High cohesion, low coupling</strong> — Modules focused; depend on stable contracts, not internals.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Ask an LLM to critique a design against SOLID or suggest refactors; use rules/skills to encode team patterns so reviews are consistent. You own the final design.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

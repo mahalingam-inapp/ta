@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 8</span><h1>PII, Data Exposure & Compliance</h1></div>
+    <div class="slide-body">
+      <p><strong>Risk:</strong> Data you send to a third-party LLM API (prompts, context, user input) may be stored, logged, or used for model training depending on the provider’s terms. Sensitive data (PII, confidential business data, health or financial data) could leak or be used in ways you didn’t intend. Always check the provider’s data policy and terms of service; assume nothing is private unless contractually guaranteed.</p>
+      <p><strong>Mitigations:</strong> (1) <strong>Redact PII</strong> before sending to external LLMs (e.g. replace names, emails, IDs with placeholders or remove). (2) <strong>Private or on-prem deployments</strong> — Use a model deployed in your environment or a provider’s isolated tenant where data is not used for training and stays in your region. (3) Minimise what you send — only include context that is necessary for the task.</p>
+      <p><strong>Regulatory:</strong> Sending personal data to an LLM API may be a data transfer under GDPR (restrictions on third-country transfers, need for lawful basis and sometimes DPAs). Health data (HIPAA) and financial data may have additional constraints. Understand whether your use case involves regulated data and what the provider offers (e.g. BAA, DPA, in-region processing) and document in your guardrails register.</p>
+      <p><strong>Data residency:</strong> Where is the LLM hosted (region, country)? Where does your prompt and response data go? If you have residency requirements (e.g. EU data in EU only), choose a deployment and provider that satisfies them. The LLM prompt is a data flow — model it, apply STRIDE to it, and document where data goes and who can access it.</p>
+      <div class="card">
+        <h4>The LLM prompt is a data flow. Apply STRIDE to it.</h4>
+        <p>Treat the prompt and response as a data flow in your threat model: who can see it, can it be tampered, is it logged, and does it leave your control?</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 8</div>
+  </div>
+</body>
+</html>

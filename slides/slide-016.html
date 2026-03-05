@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>Writing Measurable NFRs</h1></div>
+    <div class="slide-body">
+      <h3>Template for a measurable NFR</h3>
+      <p><strong>[Quality Attribute]</strong> · <strong>[Target]</strong> (numeric or testable) · <strong>[Condition]</strong> (under what load, environment, or scenario) · <strong>[Rationale]</strong> (why this matters) · <strong>[Acceptance Criterion]</strong> (how we verify it, e.g. load test, monitoring).</p>
+      <div class="cols cols-2">
+        <div class="compare-bad">
+          <span class="compare-label">❌ Bad</span>
+          <p>"The system must be fast." No target, no condition, not testable. "Fast" is subjective and cannot be verified.</p>
+        </div>
+        <div class="compare-good">
+          <span class="compare-label">✅ Good</span>
+          <p>"The product search API must respond within 300 ms at the 95th percentile under a sustained load of 500 RPS." Attribute (latency), target (300 ms p95), condition (500 RPS), and can be verified by load testing.</p>
+        </div>
+      </div>
+      <p><strong>Common traps:</strong> (1) Relative language — "improve performance", "high availability"; (2) Unmeasurable targets — "as fast as possible"; (3) Missing conditions — no load or environment specified, so the target is ambiguous. Checkpoint 1 scores your NFR list on measurability using a rubric; unclear NFRs score lower.</p>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Draft NFR candidates from requirements text; convert vague NFRs into measurable form using this template; suggest acceptance criteria. You own the final list and Checkpoint 1 score.</span>
+      </div>
+      <div class="info-box">
+        <span class="icon">🎯</span>
+        <span><strong>[QUIZ]</strong> Show three NFR statements — vote: measurable / not measurable / partially measurable</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

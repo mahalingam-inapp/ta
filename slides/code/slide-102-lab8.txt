@@ -1,0 +1,8 @@
+# Lab 8 — Reference code
+
+GenAI & LLM:
+  • LLM patterns → code/slide-096-llm-pattern.txt
+  • Prompt engineering (CRISPE) → code/slide-097-prompt-example.txt
+  • ADR template → code/slide-032-adr.md
+
+Use skill files / rules for ADR template; draft ADR with LLM and verify.

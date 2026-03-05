@@ -1,0 +1,16 @@
+# RAG prompt structure (context injection)
+
+system_instruction = """
+You are a helpful assistant. Answer ONLY using the provided context.
+If the answer is not in the context, say "This is not in the provided context."
+Cite which source(s) support your answer (e.g. Source 1, Source 2).
+"""
+
+# Build prompt:
+prompt = system_instruction + "\n\n--- Context ---\n"
+for i, chunk in enumerate(retrieved_chunks, 1):
+    prompt += f"\nSource {i}:\n{chunk.text}\n"
+prompt += "\n--- Question ---\n" + user_query
+
+# Clearly delimit chunks so model can cite and you can verify.
+# Leave enough context window for the model's response.

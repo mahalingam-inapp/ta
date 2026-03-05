@@ -1,0 +1,10 @@
+# Lab 6 — Reference code
+
+Cloud & security:
+  • VPC, subnets, AZs → code/slide-073-vpc.txt
+  • Egress, private endpoints → code/slide-074-endpoints.txt
+  • IAM policy example → code/slide-075-iam.json
+  • Secrets, env separation → slide 076
+  • STRIDE, OWASP → slides 077, 078
+
+Draw cloud diagram; document IAM and network boundaries.

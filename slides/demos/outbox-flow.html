@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outbox Pattern — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; }
+    .flow-node { padding: 8px 12px; border-radius: 6px; background: #21262d; border: 1px solid #30363d; }
+    .flow-node.active { border-color: #58a6ff; box-shadow: 0 0 0 2px rgba(88,166,255,0.3); }
+    .flow-node.done { border-color: #238636; background: rgba(35,134,54,0.2); }
+    .arrow { color: #8b949e; }
+    button { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; background: #238636; color: #fff; }
+    button:hover { background: #2ea043; }
+    .log { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 10px; font-size: 11px; font-family: Consolas, monospace; max-height: 100px; overflow-y: auto; margin-top: 12px; }
+    .log div { margin-bottom: 2px; }
+    .log .state { color: #58a6ff; }
+    .log .success { color: #3fb950; }
+  </style>
+</head>
+<body>
+  <h2>Outbox: request → DB tx (business + outbox) → commit → relay → publish</h2>
+  <div class="flow">
+    <span class="flow-node" id="n1">Request</span>
+    <span class="arrow">→</span>
+    <span class="flow-node" id="n2">DB tx<br/><small>(order + outbox row)</small></span>
+    <span class="arrow">→</span>
+    <span class="flow-node" id="n3">Commit</span>
+    <span class="arrow">→</span>
+    <span class="flow-node" id="n4">Relay polls</span>
+    <span class="arrow">→</span>
+    <span class="flow-node" id="n5">Publish</span>
+    <span class="arrow">→</span>
+    <span class="flow-node" id="n6">Consumer</span>
+  </div>
+  <button type="button" id="btnStep">Step</button>
+  <button type="button" id="btnReset">Reset</button>
+  <div class="log" id="log"></div>
+  <script>
+    (function() {
+      var phase = 0;
+      var names = ['Request', 'DB tx (order + outbox row)', 'Commit', 'Relay polls outbox', 'Publish to broker', 'Consumer receives'];
+      var logEl = document.getElementById('log');
+      function log(msg, type) { type = type || ''; var d = document.createElement('div'); d.className = type; d.textContent = msg; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+      function updateUI() {
+        for (var i = 1; i <= 6; i++) {
+          var el = document.getElementById('n' + i);
+          el.classList.remove('active', 'done');
+          if (i - 1 < phase) el.classList.add('done');
+          else if (i - 1 === phase) el.classList.add('active');
+        }
+      }
+      function step() {
+        if (phase >= 6) { log('Flow complete. Atomicity: DB + outbox row in one commit; relay does publish.', 'state'); return; }
+        log(names[phase], 'state');
+        if (phase === 1) log('  → Same transaction: business update + INSERT into outbox.', 'success');
+        if (phase === 2) log('  → One commit. Either both persist or neither.', 'success');
+        phase++;
+        updateUI();
+      }
+      document.getElementById('btnStep').onclick = step;
+      document.getElementById('btnReset').onclick = function() { phase = 0; logEl.innerHTML = ''; updateUI(); log('Click Step to animate the outbox flow.', 'state'); };
+      updateUI();
+      log('Click Step to animate. Atomicity is DB + outbox row, not DB + broker.', 'state');
+    })();
+  </script>
+</body>
+</html>

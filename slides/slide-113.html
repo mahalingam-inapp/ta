@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><h1>When RAG Is Not the Right Choice</h1></div>
+    <div class="slide-body">
+      <p><strong>Don’t use RAG when:</strong> (1) The knowledge base is small enough to fit in the context window (e.g. a few pages) — you can just include it in the prompt. (2) The domain is stable and well represented in the model’s training — the model may already "know" enough without retrieval. (3) Latency budget is very tight — RAG adds retrieval + potentially more tokens; if you need sub-second answers and the corpus is large, RAG may not fit. (4) You need deterministic, exact answers (e.g. "what is the value in row X?") — a structured DB or search API might be better than semantic retrieval.</p>
+      <p><strong>Alternatives:</strong> (1) <strong>Fine-tuning</strong> — Adapt the model to your domain’s language and style; good for domain adaptation but not for injecting large or changing knowledge (retraining is costly). (2) <strong>Structured DB + SQL or query API</strong> — When the answer is in a table or known structure, use a query (or a model that generates SQL) instead of free-text RAG. (3) <strong>Direct search API</strong> — If the source system has a good search API, call it and present results; no need to duplicate in a vector store. Choose the simplest approach that meets accuracy and latency needs.</p>
+      <div class="card">
+        <h4>RAG adds complexity (ingestion, retrieval, evaluation). Document it in your ADR and justify why RAG was chosen over simpler alternatives.</h4>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+</body>
+</html>

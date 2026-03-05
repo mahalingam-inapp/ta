@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><h1>Alerting Philosophy</h1></div>
+    <div class="slide-body">
+      <p><strong>Alert on symptoms, not causes:</strong> Alert when something user- or business-visible is wrong (e.g. "error rate is elevated", "p99 latency is above SLO"), not on internal implementation details (e.g. "database CPU is high"). The on-call engineer should understand "what is broken for the user?" from the alert. Root cause (e.g. DB CPU) is something you find during investigation, often with runbooks or dashboards, not necessarily a separate alert. Too many cause-based alerts create noise and don’t map clearly to "what do I do?"</p>
+      <p><strong>Alert on SLO burn rate:</strong> In addition to "are we currently failing?", alert on how fast you’re consuming the error budget (e.g. "we’ve burned 50% of the monthly error budget in 2 days"). That gives early warning and helps prioritise reliability work before the SLO is missed.</p>
+      <p><strong>Alert fatigue:</strong> If there are too many alerts, or alerts that don’t require action, people ignore all of them. Ruthlessly remove or downgrade alerts that are not actionable (e.g. "informational" that no one acts on). Every alert should have a clear action (or "ack and investigate"). Review alerts periodically and delete or consolidate.</p>
+      <div class="card">
+        <h4>Rule</h4>
+        <p>Every alert must have a runbook (or playbook): what does this alert mean, what are the steps to investigate, and what are the remediation options? If there’s no runbook, the alert is not ready — either write the runbook or remove/downgrade the alert until you can document the response.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Lab 2 — Reference code and templates
+
+Use these files from the deck as starters:
+
+  • OpenAPI 3.x stub     → code/slide-030-openapi.yaml
+  • AsyncAPI event       → code/slide-031-asyncapi.yaml
+  • ADR template        → code/slide-032-adr.md
+  • C4 (context)        → code/slide-018-c4.dsl
+  • C4 (levels)         → code/slide-017-c4.dsl
+
+Task C: Two key APIs — copy and adapt slide-030-openapi.yaml (paths, schemas).
+Task D: One domain event — copy and adapt slide-031-asyncapi.yaml (channels, messages).
+Task E: ADR — use slide-032-adr.md structure for monolith vs microservices (and any other decisions).

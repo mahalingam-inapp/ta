@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><h1>Cloud Architecture vs. C4: What's Different?</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/cloud-vs-c4.svg" alt="C4 vs cloud diagram: what vs where"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>C4 diagrams</strong> — Describe <em>software</em> architecture: the system boundary, containers (applications, databases), and components inside them. They answer "what are the building blocks and how do they interact?" They are largely technology-agnostic (e.g. "Order Service", "Payment API").</li>
+        <li><strong>Cloud architecture diagrams</strong> — Describe <em>infrastructure</em> topology: VPCs, subnets, availability zones, load balancers, managed services (e.g. RDS, S3, Kafka), and how traffic and data flow between them. They answer "where does this run, in which network, and how is it connected?" They include accounts, regions, and security boundaries.</li>
+      </ul>
+      <ul class="bullets">
+        <li>Both needed and complementary: C4 = "this service talks to that"; cloud diagram = "runs in this subnet, this AZ, reaches that via this VPC or endpoint".</li>
+        <li>Map C4 containers to cloud resources (e.g. "Order Service" → ECS in private subnet; "Orders DB" → RDS in data subnet).</li>
+        <li>Cloud diagram = deployment and security context for your C4 design.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;"><li>Cloud diagram shows where each C4 container runs, how it is networked and how it is secured. A design without a cloud diagram is incomplete for deployment and operations.</li></ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

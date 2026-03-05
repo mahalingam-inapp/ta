@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 8</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-096-llm-pattern.txt" data-code-title="LLM patterns (concept)">Code</button><h1>LLM Architecture Patterns</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/llm-patterns.svg" alt="LLM patterns: chaining, function calling, context"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Prompt engineering</strong> — Structuring the input (instruction, context, examples, format) so the LLM produces reliable, structured outputs (e.g. JSON, a table, or a specific section). Use clear instructions, few-shot examples where helpful, and explicit constraints (e.g. "output only the following fields"). Poor prompts yield vague or wrong outputs; good prompts are iterated and tested.</li>
+        <li><strong>Chaining</strong> — The output of one LLM call becomes the input of the next (e.g. "summarise this doc" → "extract requirements from this summary" → "draft an ADR from these requirements"). Lets you build multi-step workflows. Each step should be verifiable; errors compound across steps.</li>
+        <li><strong>Function calling / tool use</strong> — The LLM is given a list of tools (e.g. "search_docs", "call_calculator") and can choose to invoke them and use the result in its reply. Enables grounded behaviour (e.g. look up data before answering). The contract (tool name, parameters, response shape) must be well defined so the application can execute the tool and pass back results.</li>
+        <li><strong>Context window management</strong> — The LLM has a fixed context size (tokens). For long documents or many sources, you can’t fit everything in; you need to select or retrieve the relevant parts (e.g. RAG, Day 9) and inject them into the prompt. Plan for token limits and retrieval strategy when the knowledge base is large.</li>
+      </ul>
+      <div class="card">
+        <h4>Treat the LLM as a capable but unpredictable collaborator — verify everything.</h4>
+        <p>Check facts, citations, and logic. Don’t ship LLM output unchanged; use it as a draft and apply human judgment.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 8</div>
+  </div>
+
+  <template id="code-content" data-code-title="LLM patterns (concept)"># LLM pattern examples (concept)
+
+## Chaining (pseudo)
+  step1 = llm("Summarise this doc: " + doc)
+  step2 = llm("Extract requirements from: " + step1)
+  step3 = llm("Draft ADR from these requirements: " + step2)
+  # Each step verifiable; errors compound.
+
+## Function calling / tool use (contract)
+  tools = [
+    { "name": "search_docs", "parameters": { "query": "string" } },
+    { "name": "get_calculator", "parameters": { "expression": "string" } }
+  ]
+  # LLM returns tool name + params; app executes and passes result back.
+
+## Context window
+  prompt = system_instruction + retrieved_chunks + user_query
+  # Delimit chunks (e.g. "Source 1:", "Source 2:") for citations.
+</template>
+</body>
+</html>

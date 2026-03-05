@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C4 Zoom — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .level-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .level-tab { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; background: #21262d; color: #8b949e; }
+    .level-tab:hover { background: #30363d; color: #e6edf3; }
+    .level-tab.active { background: #238636; color: #fff; }
+    .diagram { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; min-height: 220px; position: relative; }
+    .level-desc { font-size: 11px; color: #8b949e; margin-top: 12px; }
+    /* Context */
+    .c4-context { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .c4-person { width: 80px; height: 60px; background: #388bfd; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; text-align: center; }
+    .c4-system { width: 120px; padding: 12px; background: #238636; color: #fff; border-radius: 8px; font-size: 12px; font-weight: 600; text-align: center; }
+    .c4-ext { width: 100px; padding: 10px; background: #6e7681; color: #fff; border-radius: 8px; font-size: 11px; font-weight: 600; text-align: center; }
+    .c4-arrow { color: #8b949e; font-size: 14px; }
+    /* Container */
+    .c4-containers { display: none; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    .c4-containers.show { display: flex; }
+    .c4-container { padding: 10px 16px; background: #21262d; border: 2px solid #388bfd; border-radius: 8px; font-size: 12px; font-weight: 600; }
+    .c4-container.api { border-color: #238636; }
+    .c4-container.db { border-color: #9e6a03; }
+    /* Component */
+    .c4-components { display: none; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .c4-components.show { display: flex; }
+    .c4-component { padding: 8px 12px; background: #21262d; border: 1px solid #8b949e; border-radius: 6px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <h2>C4 Model — Zoom through levels</h2>
+  <div class="level-tabs">
+    <button type="button" class="level-tab active" data-level="context">Context</button>
+    <button type="button" class="level-tab" data-level="container">Container</button>
+    <button type="button" class="level-tab" data-level="component">Component</button>
+  </div>
+  <div class="diagram">
+    <div id="viewContext" class="c4-context">
+      <span class="c4-person">Customer</span>
+      <span class="c4-arrow">→</span>
+      <span class="c4-system">Ordering System</span>
+      <span class="c4-arrow">→</span>
+      <span class="c4-ext">Payment Gateway</span>
+    </div>
+    <div id="viewContainer" class="c4-containers">
+      <span class="c4-container api">Web API</span>
+      <span class="c4-arrow">→</span>
+      <span class="c4-container">Order Service</span>
+      <span class="c4-arrow">→</span>
+      <span class="c4-container db">Orders DB</span>
+    </div>
+    <div id="viewComponent" class="c4-components">
+      <span class="c4-component">Order API</span>
+      <span class="c4-component">Order Repository</span>
+      <span class="c4-component">Event Publisher</span>
+    </div>
+  </div>
+  <p class="level-desc" id="levelDesc">Context: system as one box; users and external systems. Scope and boundaries.</p>
+  <script>
+    (function() {
+      var descs = {
+        context: 'Context: system as one box; users and external systems. Scope and boundaries.',
+        container: 'Container: applications and data stores inside the system. High-level deployment.',
+        component: 'Component: building blocks inside one container (e.g. Order Service). Structure within a service.'
+      };
+      var tabs = document.querySelectorAll('.level-tab');
+      var views = { context: document.getElementById('viewContext'), container: document.getElementById('viewContainer'), component: document.getElementById('viewComponent') };
+      var descEl = document.getElementById('levelDesc');
+      function setLevel(level) {
+        tabs.forEach(function(t) { t.classList.toggle('active', t.getAttribute('data-level') === level); });
+        for (var k in views) { views[k].classList.toggle('show', k === level); }
+        if (descEl) descEl.textContent = descs[level] || '';
+      }
+      tabs.forEach(function(t) {
+        t.onclick = function() { setLevel(t.getAttribute('data-level')); };
+      });
+      setLevel('context');
+    })();
+  </script>
+</body>
+</html>

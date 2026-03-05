@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-074-endpoints.txt" data-code-title="Private endpoint + NAT">Code</button><h1>Egress, Peering & Private Endpoints</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/egress-peering.svg" alt="Egress, peering, private endpoints"/>
+      </figure>
+      <h3>Egress (outbound) and ingress (inbound)</h3>
+      <ul class="bullets">
+        <li>Control what can leave and enter the VPC.</li>
+        <li><strong>Outbound from private subnets:</strong> NAT Gateway (or NAT instance) so instances reach the internet (updates, external APIs) without being directly addressable.</li>
+        <li><strong>Inbound:</strong> Security groups (and NACLs if needed) — allow only required ports and sources (e.g. LB to app on 8080; no direct internet to app). Principle: minimal allowed traffic.</li>
+      </ul>
+      <h3>VPC Peering</h3>
+      <ul class="bullets">
+        <li>Direct routing between two VPCs (e.g. dev and shared services). No transitive peering: A–B and B–C does not give A–C.</li>
+        <li>Use for a small number of VPC pairs; CIDR ranges must not overlap.</li>
+      </ul>
+      <h3>Transit Gateway</h3>
+      <ul class="bullets">
+        <li>Regional hub that many VPCs (and VPNs) attach to; simplifies mesh when you have many VPCs (e.g. per team or environment).</li>
+        <li>Traffic between VPCs goes via the transit gateway. Use when peering every pair does not scale.</li>
+      </ul>
+      <h3>Private endpoints</h3>
+      <ul class="bullets">
+        <li>Access to cloud services (S3, Secrets Manager, Kafka) from inside the VPC without traffic over the public internet; service reached via a private IP in your VPC.</li>
+        <li>Benefits: reduced attack surface, often no data-transfer charges for that traffic, lower latency. Prefer for sensitive or high-volume access to managed services.</li>
+      </ul>
+      <div class="card">
+        <h4>Benefit</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Private endpoints reduce exposure and often cost for internal traffic to cloud services; prefer over public endpoints for backend and data-plane access.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+
+  <template id="code-content" data-code-title="Private endpoint + NAT"># Private endpoint + NAT (concept)
+
+# Private endpoint — access S3/Secrets Manager from VPC without internet
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id       = aws_vpc.main.id
+  service_name = "com.amazonaws.eu-west-1.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids = [aws_route_table.private.id]
+}
+
+# NAT Gateway — outbound from private subnet (no direct internet to instances)
+resource "aws_nat_gateway" "main" {
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public_a.id
+}
+
+# Security group: allow only required ports/sources (e.g. LB → app 8080).
+</template>
+</body>
+</html>

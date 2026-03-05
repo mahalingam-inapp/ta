@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 8</span><h1>Output Validation, Rate Limiting & Cost</h1></div>
+    <div class="slide-body">
+      <p><strong>Output validation:</strong> Don’t trust raw LLM output. (1) <strong>Schema validation</strong> — If you asked for JSON, validate the structure and types before using it. (2) <strong>Content safety</strong> — Apply filters for harmful or policy-violating content if the output is user-facing. (3) <strong>Human-in-the-loop</strong> — For high-stakes outputs (e.g. approvals, legal or compliance text), require human review before the output is used. Design the flow so that critical decisions are confirmed by a person.</p>
+      <p><strong>Rate limiting:</strong> LLM APIs enforce rate limits (requests per minute, tokens per minute). Your system will see 429 (Too Many Requests) under load or during retries. Design for graceful degradation: queue requests, back off, return a "try again" or cached response, and don’t cascade failures. Consider your own rate limiting so one user or workflow doesn’t exhaust the quota.</p>
+      <p><strong>Cost:</strong> LLM APIs charge by token (input + output). Cost can scale quickly with long contexts, many requests, or expensive models. (1) <strong>Estimate</strong> — Model token usage (prompt size × requests, response size) and multiply by price. (2) <strong>Prompt caching</strong> — Some providers cache repeated prompt prefixes to reduce cost. (3) <strong>Model tiering</strong> — Use a smaller/cheaper model for simple tasks (e.g. classification, extraction) and a larger one only for complex drafting or reasoning. Document cost assumptions and limits as part of your NFRs or guardrails so the system doesn’t surprise you at scale.</p>
+      <div class="card">
+        <h4>LLM cost can surprise you at scale — model it as part of your NFRs.</h4>
+        <p>Include token budget, cost per request or per user, and rate limits in your design so operations and product understand the cost structure.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 8</div>
+  </div>
+</body>
+</html>

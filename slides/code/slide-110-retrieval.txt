@@ -1,0 +1,12 @@
+# Retrieval config (concept)
+
+retrieval:
+  mode: hybrid   # vector + keyword (e.g. BM25)
+  top_k: 20      # before rerank
+  rerank: true
+  rerank_top_k: 5   # passed to LLM after reranking
+
+# Similarity: query_embedding vs chunk_embedding (cosine or dot).
+# Hybrid: vector + BM25 combined score.
+# Reranker: second model scores relevance; improves precision.
+# Document top_k and rerank choices in RAG ADR.

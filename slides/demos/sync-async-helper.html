@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sync vs Async — Decision helper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .questions { margin-bottom: 16px; }
+    .q { margin-bottom: 12px; font-size: 12px; }
+    .q label { display: block; margin-bottom: 4px; color: #8b949e; }
+    .q select { width: 100%; max-width: 280px; padding: 8px; background: #21262d; border: 1px solid #30363d; border-radius: 6px; color: #e6edf3; font-size: 12px; }
+    button { padding: 8px 16px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; background: #238636; color: #fff; margin-right: 8px; }
+    button:hover { background: #2ea043; }
+    .result { margin-top: 16px; padding: 14px; background: #21262d; border-radius: 8px; border-left: 4px solid #58a6ff; font-size: 12px; display: none; }
+    .result.show { display: block; }
+    .result.sync { border-left-color: #238636; }
+    .result.async { border-left-color: #9e6a03; }
+    .result strong { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h2>Sync vs Async — Quick decision</h2>
+  <div class="questions">
+    <div class="q">
+      <label>Does the caller need the result immediately to proceed?</label>
+      <select id="needResult"><option value="yes">Yes (e.g. auth, price lookup)</option><option value="no">No</option></select>
+    </div>
+    <div class="q">
+      <label>Operation duration?</label>
+      <select id="duration"><option value="short">Short (&lt; few seconds)</option><option value="long">Long-running or batch</option></select>
+    </div>
+    <div class="q">
+      <label>Need to fan out to many consumers?</label>
+      <select id="fanout"><option value="no">No</option><option value="yes">Yes (one event, many handlers)</option></select>
+    </div>
+    <div class="q">
+      <label>Volume / decoupling?</label>
+      <select id="volume"><option value="low">Low, simple</option><option value="high">High volume or want queue to absorb spikes</option></select>
+    </div>
+  </div>
+  <button type="button" id="btnSuggest">Suggest</button>
+  <button type="button" id="btnReset">Reset</button>
+  <div class="result" id="result">
+    <strong id="resultTitle">—</strong>
+    <p id="resultText" style="margin-top: 6px;"></p>
+  </div>
+  <script>
+    (function() {
+      var needResult = document.getElementById('needResult');
+      var duration = document.getElementById('duration');
+      var fanout = document.getElementById('fanout');
+      var volume = document.getElementById('volume');
+      var result = document.getElementById('result');
+      var resultTitle = document.getElementById('resultTitle');
+      var resultText = document.getElementById('resultText');
+      function suggest() {
+        var need = needResult.value === 'yes';
+        var long = duration.value === 'long';
+        var many = fanout.value === 'yes';
+        var high = volume.value === 'high';
+        var useSync = need && !long && !many;
+        if (useSync && !high) {
+          result.className = 'result show sync';
+          resultTitle.textContent = '→ Prefer Synchronous';
+          resultText.textContent = 'Caller needs the result; operation is short; no fan-out. Use request/response (e.g. REST, gRPC). Simple failure semantics.';
+        } else {
+          result.className = 'result show async';
+          resultTitle.textContent = '→ Prefer Asynchronous';
+          resultText.textContent = 'Use messaging or events: long-running work, fan-out, or decoupling. Design for at-least-once, idempotency, and eventual consistency.';
+        }
+      }
+      document.getElementById('btnSuggest').onclick = suggest;
+      document.getElementById('btnReset').onclick = function() {
+        needResult.value = 'yes';
+        duration.value = 'short';
+        fanout.value = 'no';
+        volume.value = 'low';
+        result.classList.remove('show');
+      };
+    })();
+  </script>
+</body>
+</html>

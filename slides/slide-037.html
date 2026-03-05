@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>DB-per-Service: The Principle</h1></div>
+    <div class="slide-body">
+      <h3>Core rule</h3>
+      <figure class="slide-figure">
+        <img src="assets/db-per-service.svg" alt="DB-per-service: each service owns its DB; share via API or events"/>
+      </figure>
+      <ul class="bullets">
+        <li>Each service owns and exclusively accesses its own data store(s). No other service reads or writes that database directly.</li>
+        <li>Data is shared only via APIs or events (another service calls your API or consumes your events), not by connecting to your DB.</li>
+        <li>Gives each service a clear boundary and ownership of its data lifecycle (schema, migrations, backups).</li>
+      </ul>
+      <h3>Why it matters</h3>
+      <ul class="bullets">
+        <li><strong>Loose coupling</strong> — Services do not depend on each other's schema or storage engine.</li>
+        <li><strong>Independent deployability</strong> — Change one service's schema or storage without coordinating a big migration.</li>
+        <li><strong>Independent scaling</strong> — Scale the service and its data store together.</li>
+        <li><strong>Clear ownership</strong> — One team owns the data and the code that uses it.</li>
+      </ul>
+      <h3>The cost</h3>
+      <ul class="bullets">
+        <li>No SQL joins across service boundaries: duplicate data (eventual consistency), call another service, or use events to build read models (e.g. CQRS).</li>
+        <li>Cross-service transactions are not simple ACID — need patterns like sagas.</li>
+        <li>More data stores and more operational surface (backups, monitoring, migrations per service). Acceptable when benefits of independence outweigh.</li>
+      </ul>
+      <div class="card">
+        <h4>Common failure</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Violating this rule — e.g. two services sharing one database "for convenience" — is a common cause of microservice coupling. You get schema coupling, deployment coupling, unclear ownership. If you share a DB, you are effectively one service from a data perspective; treat it as such or split the data.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🗳️</span>
+        <span><strong>[POLL]</strong> "In your current or most recent project, how many services share a database?" (None / 2–3 / 4+ / All of them)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

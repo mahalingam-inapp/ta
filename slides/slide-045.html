@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-045-lab3.txt" data-code-title="Lab 3 references">Code</button><h1>📋 LAB 3 Instructions</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 63 minutes</strong></p>
+      <div class="lab-task">
+        <div class="task-label">Task A (15 min)</div>
+        <p>Assign a data store to each service with written justification — update Container Diagram</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (15 min)</div>
+        <p>CQRS read model for the most query-intensive use case — draw the flow</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (20 min)</div>
+        <p>Saga or Outbox sequence diagram for one distributed transaction (Mermaid or draw.io)</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task D (13 min)</div>
+        <p>ADR for idempotency strategy and caching for at least two services. Update risk register if new data-related risks emerge.</p>
+      </div>
+      <p class="light" style="font-size: 11px;">Resources: Container Diagram · Mermaid/draw.io sequence template · Outbox reference · ADR template</p>
+      <div class="info-box" style="margin-top: 10px;">
+        <span class="icon">🤖</span>
+        <span><strong>AI support (optional):</strong> Suggest data store options per service; compare CQRS vs single-model; draft saga sequence or Mermaid from a use-case description. Verify against your container diagram.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 3</div>
+  </div>
+
+  <template id="code-content" data-code-title="Lab 3 references"># Lab 3 — Reference code
+
+Use these from the deck:
+  • DB-per-service, CQRS, Saga → concept slides 037–042
+  • Outbox pattern (table + transaction) → code/slide-043-outbox.sql
+  • Idempotency &amp; caching → slide 044
+
+Document your data boundaries and cross-service patterns in ADRs.
+</template>
+</body>
+</html>

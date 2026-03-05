@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><h1>OWASP & Secure Design Practices</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">STRIDE addresses threat modelling. <strong>OWASP</strong> (Open Web Application Security Project) focuses on <strong>application-level</strong> risks and secure design. Architects ensure these are part of the design and NFRs.</p>
+      <h3>OWASP Top 10 (application security)</h3>
+      <p class="intro-text" style="margin-bottom: 6px;">Use as a checklist for design and review:</p>
+      <ul class="bullets">
+        <li><strong>Broken Access Control</strong> — Enforce authz on every request; least privilege.</li>
+        <li><strong>Cryptographic Failures</strong> — TLS in transit; encryption and key management at rest.</li>
+        <li><strong>Injection</strong> — Parameterised queries; input validation; never interpret user input as code.</li>
+        <li><strong>Insecure Design</strong> — Threat modelling; secure defaults; fail securely.</li>
+        <li><strong>Security Misconfiguration</strong> — Harden defaults; remove unused features; patch.</li>
+        <li><strong>Vulnerable Components</strong> — Track dependencies (SBOM); patch known CVEs.</li>
+        <li><strong>Auth Failures</strong> — Strong authentication (MFA); secure session management.</li>
+        <li><strong>Software and Data Integrity</strong> — Verify integrity of pipelines and updates.</li>
+        <li><strong>Logging and Monitoring</strong> — Log security events; detect and respond.</li>
+        <li><strong>SSRF</strong> — Validate and constrain server-side requests to external resources.</li>
+      </ul>
+      <h3>Secure design practices</h3>
+      <ul class="bullets">
+        <li><strong>Defence in depth</strong> — Multiple layers (network, app, data).</li>
+        <li><strong>Least privilege</strong> — Every identity has minimum required access.</li>
+        <li><strong>Secure by default</strong> — Safe defaults; opt-in for dangerous operations.</li>
+        <li><strong>Never trust input</strong> — Validate, sanitise, constrain all inputs.</li>
+        <li><strong>Fail securely</strong> — Errors deny by default, not grant.</li>
+        <li>Apply in on-prem and cloud; document assumptions and controls in ADRs and risk register.</li>
+      </ul>
+      <div class="card">
+        <h4>STRIDE vs OWASP</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li><strong>STRIDE</strong> — Find <em>what</em> can go wrong (threats).</li>
+          <li><strong>OWASP & secure design</strong> — <em>How</em> to build to avoid common vulnerabilities. Use both: STRIDE first, then check design/implementation against OWASP.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Use an LLM to generate an OWASP checklist for your stack; suggest mitigations for a given STRIDE threat. You own the security design and sign-off.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

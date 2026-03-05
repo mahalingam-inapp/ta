@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><h1>Secrets Management & Environment Separation</h1></div>
+    <div class="slide-body">
+      <h3>Never</h3>
+      <ul class="bullets">
+        <li>Store secrets (passwords, API keys, tokens, certificates) in source code, committed config, or plain env vars in version-controlled deployment config.</li>
+        <li>Use a dedicated secrets store; reference secrets by name; runtime fetches the value.</li>
+      </ul>
+      <h3>Secrets management options</h3>
+      <ul class="bullets">
+        <li>HashiCorp Vault (self-managed or HCP), AWS Secrets Manager, Azure Key Vault, GCP Secret Manager: storage, access control, audit logging, often rotation.</li>
+        <li>Apps call the store (or local agent) at runtime for the current value. Prefer cloud-native for your provider unless you need Vault.</li>
+      </ul>
+      <h3>Rotation</h3>
+      <ul class="bullets">
+        <li>Rotate secrets periodically (e.g. DB password, API keys); automate in the store.</li>
+        <li>Apps should re-fetch on a schedule or on expiry, not only at startup, so rotated secrets apply without full restart.</li>
+        <li>Document rotation frequency and ownership.</li>
+      </ul>
+      <h3>Environment separation</h3>
+      <ul class="bullets">
+        <li>Dev, staging, prod: separate accounts (or subscriptions), VPCs, IAM, and secret stores.</li>
+        <li>No shared databases or credentials; prevents dev mistakes or compromise from affecting prod.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>If dev and prod share a database or the same secret store, you do not have real environment separation. Fix that before claiming "we have dev/prod separation."</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

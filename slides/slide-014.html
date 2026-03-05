@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>Risk Identification</h1></div>
+    <div class="slide-body">
+      <h3>Risk taxonomy for architecture</h3>
+      <ul class="bullets">
+        <li><strong>Technical</strong> — technology maturity, integration complexity, performance or scalability unknowns, single points of failure.</li>
+        <li><strong>Delivery</strong> — team capacity, dependency on other teams or vendors, timeline pressure, skill gaps.</li>
+        <li><strong>Organisational</strong> — ownership unclear, conflicting priorities, change resistance, funding or commitment at risk.</li>
+        <li><strong>Security</strong> — data exposure, authentication/authorisation gaps, supply-chain or third-party risk.</li>
+        <li><strong>Compliance</strong> — regulatory or contractual requirements that affect design or rollout (e.g. data residency, auditability).</li>
+      </ul>
+      <p>Rate each risk on a <strong>5×5 likelihood/impact grid</strong> (e.g. 1–5 for likelihood, 1–5 for impact). Focus mitigation on high-impact, high-likelihood items. Distinguish <strong>risks</strong> (uncertain events that may or may not happen) from <strong>constraints</strong> (fixed conditions, e.g. “must use the existing identity provider”); constraints are not optional and should be documented as such.</p>
+      <div class="card">
+        <h4>Risk-first architecture</h4>
+        <p>Design decisions should be driven by the risks that matter most. If the biggest risk is data loss, design for durability and recovery first. If it is delivery delay, simplify scope or reduce coupling so teams can work in parallel. Addressing the wrong risks leads to over- or under-engineering.</p>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Suggest risks from a short context (industry, scale, tech); populate a 5×5 grid from a risk list; critique "what's missing?" against this taxonomy. Always validate against your context.</span>
+      </div>
+      <div class="info-box">
+        <span class="icon">💬</span>
+        <span><strong>[DISCUSSION]</strong> "What's a risk that's often missed at architecture initiation that causes problems later?" (2-min pairs, share back)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

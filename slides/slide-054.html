@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>Gateway and BFF Patterns</h1></div>
+    <div class="slide-body">
+      <h3>API Gateway</h3>
+      <figure class="slide-figure">
+        <img src="assets/gateway-bff.svg" alt="Gateway or BFF: clients to gateway to backends"/>
+      </figure>
+      <ul class="bullets">
+        <li>Single entry point for (typically all) API consumers. Handles routing to backend services, auth (e.g. validate JWT, attach user context), rate limiting, and sometimes request/response transformation.</li>
+        <li>Backend services see a simplified view (e.g. "authenticated user X") and do not each implement auth. One gateway can serve web, mobile, and partners if their needs are similar.</li>
+      </ul>
+      <h3>BFF (Backend for Frontend)</h3>
+      <ul class="bullets">
+        <li>Dedicated backend per consumer type (e.g. "Web BFF", "Mobile BFF", "Partner API BFF"). Each BFF is tailored to that client: different payload shapes, aggregation (one BFF call that fans out to several services and returns one response), or different auth/rate limits.</li>
+        <li>Mobile app might need fewer fields and batched calls; partner API might need a different contract. Each consumer team can own its BFF and evolve it without blocking others.</li>
+      </ul>
+      <h3>When to use BFF vs single gateway</h3>
+      <ul class="bullets">
+        <li><strong>Use BFF when:</strong> Consumer needs differ significantly (payload shape, aggregation, or SLAs); mobile or thin clients need one round-trip that aggregates several services; you want clear ownership (e.g. mobile team owns Mobile BFF).</li>
+        <li><strong>Use a single gateway when:</strong> One contract and one entry point are enough. Trade-off: more BFFs = more surface to maintain, deploy, and secure; keep the number justified by real consumer differences.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🗳️</span>
+        <span><strong>[POLL]</strong> "How many distinct consumer types does the case study have?" (Web only / Web+Mobile / Web+Mobile+Partner / More)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

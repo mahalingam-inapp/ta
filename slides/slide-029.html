@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><h1>REST vs. gRPC vs. Event Streaming</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/rest-grpc-events.svg" alt="REST vs gRPC vs Event streaming"/>
+      </figure>
+      <table class="data-table">
+        <thead><tr><th>Dimension</th><th>REST/HTTP</th><th>gRPC</th><th>Event Streaming</th></tr></thead>
+        <tbody>
+          <tr><td>Coupling</td><td>Temporal</td><td>Temporal</td><td>None</td></tr>
+          <tr><td>Schema</td><td>Optional</td><td>Protobuf (strict)</td><td>AsyncAPI/JSON Schema</td></tr>
+          <tr><td>Latency</td><td>Low–Med</td><td>Low</td><td>Variable</td></tr>
+          <tr><td>Best for</td><td>Public APIs, CRUD</td><td>Internal high-perf</td><td>Fan-out, audit, replay</td></tr>
+        </tbody>
+      </table>
+      <p><strong>REST/HTTP</strong> — Ubiquitous, tooling and proxies work everywhere, optional schema (OpenAPI). Best for public or partner-facing APIs and CRUD-style resources. <strong>gRPC</strong> — Strong typing (Protobuf), efficient binary protocol, streaming; best for internal, high-performance service-to-service calls where both sides are under your control. <strong>Event streaming</strong> — Decoupled producers and consumers, replay, fan-out; best for notifications, audit, and workflows that don’t need an immediate response.</p>
+      <div class="card" style="margin-top: 10px;">
+        <h4>Rule of thumb</h4>
+        <p>Don’t use gRPC for external APIs you don’t control both sides of — partners and third parties expect HTTP/JSON and standard tooling. Use gRPC inside your perimeter where you control client and server.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

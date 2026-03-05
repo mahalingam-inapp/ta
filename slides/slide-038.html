@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>Polyglot Persistence</h1></div>
+    <div class="slide-body">
+      <p>Different data stores suit different access patterns. Choosing the right one per service ("polyglot persistence") can improve performance and fit, but adds operational and skills diversity.</p>
+      <ul class="bullets">
+        <li><strong>Relational (RDBMS)</strong> — ACID transactions, structured schema, joins, referential integrity. Best for core business data where consistency and relationships matter (e.g. orders, accounts).</li>
+        <li><strong>Document</strong> — Flexible or evolving schema, nested documents, good read throughput. Best for catalogs, profiles, content when you do not need cross-document joins in the store.</li>
+        <li><strong>Key-Value</strong> — Simple get/put by key. Best for session data, caching, feature flags, simple lookups.</li>
+        <li><strong>Graph</strong> — Relationships as first-class (nodes and edges). Best for relationship-heavy domains (social, recommendations, fraud detection) where you traverse connections.</li>
+        <li><strong>Search</strong> — Full-text, faceted search, ranking. Best for product search, log search, any "search box" over semi-structured data.</li>
+        <li><strong>Time-series</strong> — Optimised for time-ordered writes and range queries. Best for metrics, IoT, financial ticks.</li>
+      </ul>
+      <h3>Schema ownership</h3>
+      <ul class="bullets">
+        <li>Each service owns its store and its migrations. No shared database = no shared schema; coordinate only at the API or event boundary. Document your choice and rationale in an ADR.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

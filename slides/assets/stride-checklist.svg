@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.row{fill:#f7f7f9;stroke:#e2e2ea}</style></defs>
+  <rect width="640" height="160" fill="#fff"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">STRIDE: Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation</text>
+  <rect x="60" y="38" width="520" height="28" fill="#2B2D42"/>
+  <text x="90" y="56" text-anchor="start" fill="#fff" font-size="10">Threat</text>
+  <text x="200" y="56" text-anchor="start" fill="#fff" font-size="10">Element</text>
+  <text x="320" y="56" text-anchor="start" fill="#fff" font-size="10">Mitigation</text>
+  <rect x="60" y="66" width="520" height="24" class="row"/>
+  <text x="90" y="82" text-anchor="start" class="lbl">Spoofing</text>
+  <text x="200" y="82" text-anchor="start" class="lbl">User, token</text>
+  <text x="320" y="82" text-anchor="start" class="lbl">Auth, MFA</text>
+  <rect x="60" y="90" width="520" height="24" class="row"/>
+  <text x="90" y="106" text-anchor="start" class="lbl">Tampering</text>
+  <text x="200" y="106" text-anchor="start" class="lbl">Data in transit</text>
+  <text x="320" y="106" text-anchor="start" class="lbl">TLS</text>
+  <rect x="60" y="114" width="520" height="24" class="row"/>
+  <text x="90" y="130" text-anchor="start" class="lbl">Info disclosure</text>
+  <text x="200" y="130" text-anchor="start" class="lbl">DB, logs</text>
+  <text x="320" y="130" text-anchor="start" class="lbl">Encrypt, access control</text>
+</svg>

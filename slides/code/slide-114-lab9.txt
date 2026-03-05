@@ -1,0 +1,10 @@
+# Lab 9 — Reference code
+
+RAG pipeline:
+  • RAG flow → code/slide-107-rag-flow.txt
+  • Chunking → code/slide-108-chunking.txt
+  • Embeddings + vector store → code/slide-109-embeddings.txt
+  • Retrieval (hybrid, rerank) → code/slide-110-retrieval.txt
+  • Prompt + context injection → code/slide-111-prompt-injection.txt
+
+Document RAG architecture and evaluation in your ADR.

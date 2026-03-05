@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 8</span><h1>Hallucination & Factual Risk</h1></div>
+    <div class="slide-body">
+      <p><strong>Hallucination</strong> — The LLM produces output that is confident and plausible but factually wrong (wrong API names, wrong numbers, made-up references, or incorrect technical details). It doesn’t "know" in the sense of a database; it predicts text. So it can invent version numbers, cite non-existent papers, or state incorrect compliance rules. You must assume some output may be wrong and verify.</p>
+      <p><strong>Most dangerous when:</strong> Technical specifications (e.g. "this API returns X" — check the real API), API or library details (names, parameters, behaviour), regulatory or compliance requirements (wrong rule = real risk), and numeric or date claims. In architecture work, wrong assumptions in an ADR or requirements doc can lead to wrong design. Always ground critical claims against authoritative sources.</p>
+      <p><strong>Detection and mitigation:</strong> (1) Ground claims against known sources (docs, code, standards) and correct or remove unsupported claims. (2) Ask the LLM for citations and then verify those citations exist and say what the model claimed. (3) Use retrieval augmentation (RAG) so the model is given real documents and asked to use only that context — reduces but doesn’t eliminate hallucination. (4) Human review: every material artefact (ADR, requirements summary, design note) should be reviewed by a human before it is treated as truth.</p>
+      <div class="card">
+        <h4>Rule</h4>
+        <p>Never ship an LLM-generated artefact without human review. Not even an ADR draft. The human is responsible for accuracy and accountability; the LLM is a drafting aid.</p>
+      </div>
+      <div class="info-box">
+        <span class="icon">💬</span>
+        <span><strong>[DISCUSSION]</strong> "Has anyone encountered an LLM confidently stating something wrong that could have caused a real problem?" (2 min)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 8</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-031-asyncapi.yaml" data-code-title="AsyncAPI example">Code</button><h1>Event Schema Design</h1></div>
+    <div class="slide-body">
+      <h3>AsyncAPI structure</h3>
+      <ul class="bullets">
+        <li>Describe <strong>channels</strong> (topics or queues), <strong>messages</strong> (event types and payloads), and <strong>schemas</strong> for the payload.</li>
+        <li>Document producers and consumers so the event flow is clear. AsyncAPI is to events what OpenAPI is to request/response APIs.</li>
+      </ul>
+      <h3>Good event payload (and envelope)</h3>
+      <ul class="bullets">
+        <li><strong>Event ID</strong> — unique per event (for idempotency and deduplication)</li>
+        <li><strong>Timestamp</strong> — when it occurred (source time if possible)</li>
+        <li><strong>Source</strong> — which system/service produced it</li>
+        <li><strong>Event type</strong> — e.g. "OrderPlaced" (enables routing and schema selection)</li>
+        <li><strong>Aggregate ID</strong> — e.g. order ID (so consumers can correlate and order events)</li>
+        <li><strong>Version</strong> — schema or event version for evolution</li>
+        <li><strong>Data payload</strong> — the actual event body (minimal necessary fields)</li>
+      </ul>
+      <h3>Schema evolution</h3>
+      <ul class="bullets">
+        <li>Prefer forward- and backward-compatible changes (add optional fields; avoid removing or renaming).</li>
+        <li>If you must break: use a new event type or version and support both during migration. Avoid breaking changes that force all consumers to change at once.</li>
+      </ul>
+      <h3>CloudEvents</h3>
+      <ul class="bullets">
+        <li>Standard envelope (CNCF): id, source, type, time, optional data. Adopting it gives consistent semantics and tooling across event-driven systems.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+
+  <template id="code-content" data-code-title="AsyncAPI example">asyncapi: 2.6.0
+info:
+  title: Order Events
+  version: 1.0.0
+  description: Domain events for the ordering bounded context.
+
+channels:
+  order/events:
+    description: Order lifecycle events
+    subscribe:
+      message:
+        oneOf:
+          - $ref: '#/components/messages/OrderPlaced'
+          - $ref: '#/components/messages/OrderPaid'
+          - $ref: '#/components/messages/OrderShipped'
+
+components:
+  messages:
+    OrderPlaced:
+      name: OrderPlaced
+      payload:
+        type: object
+        required: [eventId, source, type, time, data]
+        properties:
+          eventId: { type: string, format: uuid, description: "Unique per event (idempotency)" }
+          source: { type: string, description: "Producing service" }
+          type: { type: string, const: "OrderPlaced" }
+          time: { type: string, format: date-time }
+          data:
+            type: object
+            required: [orderId, customerId]
+            properties:
+              orderId: { type: string, format: uuid }
+              customerId: { type: string, format: uuid }
+              totalAmount: { type: number }
+    OrderPaid:
+      name: OrderPaid
+      payload:
+        type: object
+        properties:
+          eventId: { type: string, format: uuid }
+          source: { type: string }
+          type: { type: string, const: "OrderPaid" }
+          time: { type: string, format: date-time }
+          data:
+            type: object
+            properties:
+              orderId: { type: string, format: uuid }
+              paymentId: { type: string }
+    OrderShipped:
+      name: OrderShipped
+      payload:
+        type: object
+        properties:
+          eventId: { type: string, format: uuid }
+          source: { type: string }
+          type: { type: string, const: "OrderShipped" }
+          time: { type: string, format: date-time }
+          data:
+            type: object
+            properties:
+              orderId: { type: string, format: uuid }
+              trackingNumber: { type: string }
+</template>
+</body>
+</html>

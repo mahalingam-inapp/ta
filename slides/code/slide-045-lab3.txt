@@ -1,0 +1,8 @@
+# Lab 3 — Reference code
+
+Use these from the deck:
+  • DB-per-service, CQRS, Saga → concept slides 037–042
+  • Outbox pattern (table + transaction) → code/slide-043-outbox.sql
+  • Idempotency & caching → slide 044
+
+Document your data boundaries and cross-service patterns in ADRs.

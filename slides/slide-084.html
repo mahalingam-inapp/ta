@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-084-log.json" data-code-title="Structured log line (JSON)">Code</button><h1>Structured Logging</h1></div>
+    <div class="slide-body">
+      <h3>Structured vs. unstructured</h3>
+      <ul class="bullets">
+        <li><strong>Structured</strong> logs (e.g. JSON with fixed fields) are machine-queryable: filter by "error", "user_id", or "trace_id" in your log platform.</li>
+        <li><strong>Unstructured</strong> (free text) is hard to query and correlate. Prefer structured logging (e.g. one JSON object per line) so you can search and aggregate.</li>
+      </ul>
+      <h3>What every log line should include</h3>
+      <ul class="bullets">
+        <li><strong>Timestamp</strong> (ISO8601, UTC) · <strong>Service name</strong> · <strong>Trace ID / Span ID</strong> (follow one request across services) · <strong>Severity</strong> (DEBUG, INFO, WARN, ERROR) · <strong>Message</strong> (short human-readable summary) · <strong>Structured fields</strong> (e.g. request_id, user_id, duration_ms, error_code) for filtering and dashboards.</li>
+        <li>Avoid sensitive data; redact or omit PII; never log credentials or tokens.</li>
+      </ul>
+      <h3>Correlation ID</h3>
+      <ul class="bullets">
+        <li>Single ID (e.g. UUID) generated at the entry point of a user request and propagated to every downstream service (e.g. via HTTP header). Every log line for that request includes this ID.</li>
+        <li>When debugging, search for the correlation ID and see the full path of the request across services. Essential for distributed debugging.</li>
+      </ul>
+      <h3>Log levels</h3>
+      <ul class="bullets">
+        <li>DEBUG — detailed troubleshooting (often off in prod). INFO — normal operations and key events. WARN — recoverable or unexpected but handled. ERROR — failures.</li>
+        <li>Do not log PII (full email, card numbers) or credentials at any level; check your log pipeline for accidental leakage.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+
+  <template id="code-content" data-code-title="Structured log line (JSON)">{
+  "timestamp": "2025-03-05T14:32:01.123Z",
+  "service": "order-service",
+  "traceId": "a1b2c3d4e5f6789012345678",
+  "spanId": "9012345678abcdef",
+  "severity": "INFO",
+  "message": "Order placed",
+  "request_id": "req-abc-123",
+  "user_id": "usr-xxx",
+  "order_id": "ord-yyy",
+  "duration_ms": 45,
+  "payload_size_bytes": 1024
+}
+</template>
+</body>
+</html>

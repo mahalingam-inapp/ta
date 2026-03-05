@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>The Architect's Decision Rights</h1></div>
+    <div class="slide-body">
+      <h3>Decision taxonomy: who decides?</h3>
+      <ul class="bullets">
+        <li><strong>Autocratic</strong> — the TA decides alone (e.g. standardising on one message broker). Use when the decision is clearly in the TA’s remit and delay would cost more than consultation.</li>
+        <li><strong>Consultative</strong> — the TA decides after gathering input from engineers, product, or operations. The TA owns the decision and the rationale; others inform it.</li>
+        <li><strong>Delegate</strong> — the TA sets guardrails (e.g. “use managed DBs only”, “all APIs must have OpenAPI specs”) and the team decides within those bounds. The TA reviews for consistency.</li>
+      </ul>
+      <p>Clarify which decisions the TA <strong>owns</strong> (and must make or sign off) vs. which they <strong>advise</strong> on (e.g. product scope, resourcing). Ambiguity here causes either bottleneck or design drift.</p>
+      <div class="card">
+        <h4>Last responsible moment</h4>
+        <p>Defer decisions until you have enough information to choose well — but not so late that options disappear or the team is blocked. Example: choose “sync vs async” when you know volume and latency needs, not at the start of discovery.</p>
+      </div>
+      <div class="compare-bad">
+        <span class="compare-label">Anti-pattern</span>
+        <p>Decision avoidance disguised as consensus-seeking: endless workshops with no named owner, or “the team decided” when actually no one had authority. Someone must own each material architectural decision.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

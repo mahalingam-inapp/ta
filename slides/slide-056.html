@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>Dependency Graphs & Blast Radius</h1></div>
+    <div class="slide-body">
+      <p><strong>Dependency graph:</strong> A directed graph where nodes are services (and optionally data stores) and edges are "calls" or "depends on". It shows who calls whom and thus who is affected when a service is down or slow. Draw it from your architecture (context/container diagrams and runbooks) and keep it updated.</p>
+      <figure class="slide-figure">
+        <img src="assets/dependency-blast-radius.svg" alt="Dependency graph: high fan-in node has high blast radius"/>
+      </figure>
+      <p><strong>Blast radius:</strong> If service X fails or is severely degraded, how many user journeys or flows are impacted? Count flows that transit through X (directly or indirectly). A service that is on the path of "place order", "view order", and "cancel order" has high blast radius; one that only backs an admin report has lower. Blast radius guides where to invest in resilience (timeouts, circuit breakers, fallbacks, redundancy) and where to simplify (e.g. reduce fan-in by splitting or caching).</p>
+      <ul class="bullets">
+        <li><strong>Fan-in risk</strong> — A service that is <em>called by</em> many others has high fan-in. If it goes down, all those callers are affected. So its blast radius is high; it should be highly available and well protected (and its callers should have circuit breakers and fallbacks).</li>
+        <li><strong>Fan-out risk</strong> — A service that <em>calls</em> many others has high fan-out. The probability that at least one dependency fails is higher; so this service needs good timeout, retry, and circuit-breaker discipline and possibly bulkheading so one bad dependency doesn’t starve the rest.</li>
+      </ul>
+      <div class="card">
+        <h4>Design implication</h4>
+        <p>Identify the nodes with the highest blast radius (and, if useful, the highest fan-out). Those deserve the most resilience investment (redundancy, timeouts, circuit breakers, runbooks) and possibly simplification (reduce coupling or add caches) to limit impact when they fail.</p>
+      </div>
+      <div class="info-box">
+        <span class="icon">🖊️</span>
+        <span><strong>[WHITEBOARD]</strong> "Draw the dependency graph for the case study — 5 min. Mark the node you'd least want to go down."</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

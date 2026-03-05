@@ -1,0 +1,8 @@
+# Lab 10 — Reference code
+
+Estimation & capstone:
+  • WBS, milestones, critical path → slides 119, 120
+  • Capstone presentation structure → slide 124
+  • Architecture Pack checklist → slide 123
+
+Complete WBS and milestone gates; rehearse presentation (problem, C4, 3 ADRs, cloud/security/ops, delivery).

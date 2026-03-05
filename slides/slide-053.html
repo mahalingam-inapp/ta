@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>Bulkhead Isolation</h1></div>
+    <div class="slide-body">
+      <p><strong>Bulkhead analogy:</strong> On a ship, bulkheads compartmentalise so one leak doesn’t flood the whole hull. In software, you isolate resources so one failing or slow dependency can’t consume everything and starve other work.</p>
+      <figure class="slide-figure">
+        <img src="assets/bulkhead-isolation.svg" alt="Bulkhead: separate pools per dependency"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Thread pool (or connection) isolation</strong> — Use a dedicated thread pool (or connection pool) per critical dependency. If dependency A is slow, only A’s pool is exhausted; the rest of the service can still serve other calls. Without isolation, A can consume all threads and block calls to B and C. Size each pool so one dependency can’t take more than a bounded share of resources.</li>
+        <li><strong>Process or instance isolation</strong> — Run different consumer types or workloads in separate processes or instance groups. So a batch job that hammers one dependency doesn’t share the same process as user-facing requests. More operational cost (more deployables or scaling groups) but stronger isolation.</li>
+      </ul>
+      <div class="card">
+        <h4>Cost vs. benefit</h4>
+        <p>Bulkheads add complexity and resource overhead (more pools or more processes). Use them for high-blast-radius dependencies — those that, if they go slow or down, would otherwise take down a large part of your service. For low-impact dependencies, shared pools may be acceptable.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

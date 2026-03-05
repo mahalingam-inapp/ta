@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-107-rag-flow.txt" data-code-title="RAG pipeline flow">Code</button><button type="button" class="demo-tag" data-demo-src="demos/rag-pipeline.html" data-demo-title="RAG Pipeline">Demo</button><h1>RAG Architecture Overview</h1></div>
+    <div class="slide-body">
+      <p><strong>End-to-end flow:</strong></p>
+      <figure class="slide-figure">
+        <img src="assets/rag-pipeline.svg" alt="RAG pipeline: query, embed, search, prompt, generate"/>
+      </figure>
+      <p><strong>Offline (ingestion):</strong> Documents → Chunking (split into manageable pieces) → Embedding (each chunk → vector) → Vector Store (index for similarity search). This is done once or periodically when the corpus updates.</p>
+      <p><strong>Online (query time):</strong> User query → Embed the query → Vector search (find top-K chunks most similar to the query vector) → Retrieve those chunks → Build prompt: [instruction] + [retrieved chunks] + [query] → LLM generates answer (optionally with citations). The answer is only as good as what was retrieved; if retrieval misses the right passage, the LLM may guess or say "not in context."</p>
+      <p><strong>Two phases:</strong> Ingestion is batch/offline; retrieval + generation is real-time per query. Keep ingestion and indexing up to date so new or changed documents are searchable. The quality of your answer is bounded by the quality of your retrieval — good retrieval is critical.</p>
+      <div class="card">
+        <h4>The quality of your answer is bounded by the quality of your retrieval.</h4>
+        <p>Invest in chunking, embedding, and retrieval (e.g. hybrid search, reranking) so the right context reaches the LLM.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="RAG pipeline flow"># RAG pipeline — offline and online
+
+## Offline (ingestion)
+  documents → chunk(doc, strategy, size, overlap)
+           → embed(chunk) → vector
+           → vector_store.insert(vector, metadata)
+
+  # Run once or when corpus updates.
+  # Chunking: fixed-size, sentence, recursive, or section-aware.
+
+## Online (query)
+  query_embedding = embed(query)
+  chunks = vector_store.search(query_embedding, top_k=5)
+  prompt = system_instruction + format(chunks) + query
+  answer = llm(prompt)
+
+  # Instruction: "Answer only from context. Say 'not in context' if unknown."
+  # Optional: ask for citations (Source 1, Source 2).
+
+## Quality
+  # Answer quality bounded by retrieval quality.
+  # Invest in: chunking, embedding, hybrid search, reranking.
+</template>
+</body>
+</html>

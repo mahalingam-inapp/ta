@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-110-retrieval.txt" data-code-title="Retrieval config">Code</button><h1>Retrieval: Similarity, Hybrid & Reranking</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/retrieval-rerank.svg" alt="Retrieval: hybrid and reranking"/>
+      </figure>
+      <p><strong>Similarity search:</strong> The query is embedded into the same vector space as the chunks. You run a nearest-neighbour search (e.g. cosine similarity or dot product) and return the top-K chunks. Simple and works well when the query and docs are semantically close. Limitation: exact phrases or rare terms may not match well if the embedding doesn’t emphasise them.</p>
+      <p><strong>Hybrid search:</strong> Combine vector similarity with keyword search (e.g. BM25). Keyword catches exact matches, names, and IDs; vector catches semantic similarity. Many vector stores support hybrid (e.g. vector + BM25) with a combined score. Use when your queries mix semantic and exact match needs.</p>
+      <p><strong>Reranking:</strong> After retrieving a larger set (e.g. top-20), run a second model (a "reranker") that scores each chunk for relevance to the query and reorders them. You then pass only the top-K (e.g. top-5) to the LLM. Rerankers are trained for relevance and often improve precision over raw similarity. Adds latency and cost but can significantly improve answer quality.</p>
+      <p><strong>Top-K:</strong> How many chunks to pass to the LLM? Start with K=5 or so; more chunks give more context but use more tokens and can add noise. Tune using your evaluation (faithfulness, relevance) and context window limits. Document your choice and rationale in the RAG ADR.</p>
+      <div class="card">
+        <h4>Hybrid + reranking consistently outperforms pure vector search for many document-grounded tasks.</h4>
+        <p>Worth the extra complexity when accuracy matters; document the pipeline in your RAG architecture and ADR.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="Retrieval config"># Retrieval config (concept)
+
+retrieval:
+  mode: hybrid   # vector + keyword (e.g. BM25)
+  top_k: 20      # before rerank
+  rerank: true
+  rerank_top_k: 5   # passed to LLM after reranking
+
+# Similarity: query_embedding vs chunk_embedding (cosine or dot).
+# Hybrid: vector + BM25 combined score.
+# Reranker: second model scores relevance; improves precision.
+# Document top_k and rerank choices in RAG ADR.
+</template>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Minimal RAG prompt (context injection)
+
+# 1. Retrieve: top-K chunks for query (vector or hybrid + rerank).
+# 2. Build prompt:
+
+"You are a helpful assistant. Answer only using the context below.
+If the answer is not in the context, say so.
+
+Context:
+---
+[chunk 1]
+[chunk 2]
+...
+---
+
+Question: {user_query}"
+
+# 3. Send to LLM. Verify citations match retrieved chunks.
+# RAG trades latency (retrieval + longer prompt) for accuracy and scale.

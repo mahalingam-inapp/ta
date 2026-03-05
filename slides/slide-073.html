@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-073-vpc.txt" data-code-title="VPC + Subnets (concept)">Code</button><h1>VPCs, Subnets & Availability Zones</h1></div>
+    <div class="slide-body">
+      <h3>VPC (Virtual Private Cloud)</h3>
+      <figure class="slide-figure">
+        <img src="assets/vpc-subnets-az.svg" alt="VPC with subnets and availability zones"/>
+      </figure>
+      <ul class="bullets">
+        <li>Your isolated network boundary in the cloud; you define the IP range (e.g. 10.0.0.0/16).</li>
+        <li>Nothing outside the VPC can reach resources inside unless you allow it (peering, gateways, or public IPs).</li>
+        <li>Application and data resources typically live inside one or more VPCs.</li>
+      </ul>
+      <h3>Subnets</h3>
+      <ul class="bullets">
+        <li>Segments of the VPC (e.g. 10.0.1.0/24).</li>
+        <li><strong>Public subnets</strong> — Route to Internet Gateway; host load balancers or bastions reachable from the internet.</li>
+        <li><strong>Private subnets</strong> — No direct internet route; host app instances, reached via load balancer or NAT for outbound.</li>
+        <li>Common pattern: one subnet per tier per AZ (e.g. "private app" and "data" subnets in each AZ).</li>
+      </ul>
+      <h3>Availability Zones (AZs)</h3>
+      <ul class="bullets">
+        <li>Physically separate data centres within a region (e.g. us-east-1a, us-east-1b); no shared single point of failure.</li>
+        <li>For production: place resources in at least two AZs so a single AZ failure does not take you down.</li>
+      </ul>
+      <h3>Multi-AZ deployment</h3>
+      <ul class="bullets">
+        <li>Minimum for production: e.g. app instances in two AZs behind a load balancer; DB replication across AZs.</li>
+        <li>Document AZ placement and failover behaviour in the cloud diagram.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+
+  <template id="code-content" data-code-title="VPC + Subnets (concept)"># VPC + Subnets (Terraform-style concept)
+
+resource "aws_vpc" "main" {
+  cidr_block = "10.0.0.0/16"
+}
+
+resource "aws_subnet" "public_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "eu-west-1a"
+  map_public_ip_on_launch = true
+}
+
+resource "aws_subnet" "private_app_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.10.0/24"
+  availability_zone = "eu-west-1a"
+}
+
+resource "aws_subnet" "data_a" {
+  vpc_id            = aws_vpc.main.id
+  cidr_block        = "10.0.20.0/24"
+  availability_zone = "eu-west-1a"
+}
+
+# One subnet per tier per AZ; repeat for eu-west-1b for multi-AZ.
+</template>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# LLM pattern examples (concept)
+
+## Chaining (pseudo)
+  step1 = llm("Summarise this doc: " + doc)
+  step2 = llm("Extract requirements from: " + step1)
+  step3 = llm("Draft ADR from these requirements: " + step2)
+  # Each step verifiable; errors compound.
+
+## Function calling / tool use (contract)
+  tools = [
+    { "name": "search_docs", "parameters": { "query": "string" } },
+    { "name": "get_calculator", "parameters": { "expression": "string" } }
+  ]
+  # LLM returns tool name + params; app executes and passes result back.
+
+## Context window
+  prompt = system_instruction + retrieved_chunks + user_query
+  # Delimit chunks (e.g. "Source 1:", "Source 2:") for citations.

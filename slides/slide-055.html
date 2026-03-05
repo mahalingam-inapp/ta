@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>Gateway: Rate Limiting & Auth Offloading</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/gateway-auth-ratelimit.svg" alt="Gateway auth and rate limit offload"/>
+      </figure>
+      <h3>Rate limiting</h3>
+      <ul class="bullets">
+        <li>Limit how many requests a client (per-user, per-IP, or per API key/tier) can make in a window (e.g. 100 req/min). Protects backends and ensures fair use.</li>
+        <li><strong>Token bucket</strong> — Tokens refill at a rate; each request consumes a token; burst allowed up to bucket size.</li>
+        <li><strong>Leaky bucket</strong> — Requests drain at a fixed rate; excess is queued or rejected. Choose token bucket for short bursts, leaky bucket for strictly smooth rate.</li>
+      </ul>
+      <h3>Auth offloading</h3>
+      <ul class="bullets">
+        <li>Gateway validates the JWT or OAuth token and attaches a verified identity (e.g. user_id, roles) to the request. Downstream services trust the gateway and do not each validate tokens — they read the identity.</li>
+        <li>Reduces duplication and ensures one place to fix auth bugs. Downstream must never trust identity from an unvalidated source (e.g. client-sent header); only from the gateway or a trusted internal header.</li>
+      </ul>
+      <h3>Response composition</h3>
+      <ul class="bullets">
+        <li>Gateway (or BFF) can call multiple backend services and combine results into one response (e.g. "get order + get shipment status" in one call). Reduces round-trips for the client but adds logic and latency at the gateway; use when the client truly needs the aggregate and backends are independent enough to call in parallel.</li>
+      </ul>
+      <h3>Caching at the edge</h3>
+      <ul class="bullets">
+        <li>For high-read, low-write endpoints (e.g. product catalog, static config), the gateway can cache responses and serve without hitting the backend. Set TTL or invalidation so data is fresh enough. Reduces load and can improve latency for repeated reads.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

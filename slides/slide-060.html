@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 5</span><h1>How Peer Review Works Today</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/peer-review-flow.svg" alt="Peer review: submit, review, feedback"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Peer pairings</strong> — Announced by the facilitator. Each person is assigned one peer whose Architecture Pack they will review. You review their artefacts; they review yours (or another’s, depending on pairing).</li>
+        <li><strong>Scope of review</strong> — You review the peer’s complete artefact set: C4 diagrams (context, container, component), ADRs, risk register, NFR list, and any other Week 1 outputs. Use the rubric to score and comment.</li>
+        <li><strong>Rubric dimensions</strong> — (1) C4 completeness — are all levels present, labelled, and consistent? (2) ADR quality — are decisions captured with context, consequences, and alternatives? (3) Trade-off articulation — are trade-offs explicit? (4) Resilience coverage — are timeouts, retry, circuit breaker considered for sync calls? (5) Data pattern coverage — are data stores and patterns (e.g. saga, CQRS) justified?</li>
+        <li><strong>Feedback standard</strong> — Feedback must be specific and evidence-based. Instead of "good job" or "missing bits", say what you observed (e.g. "The gateway ADR doesn’t list alternatives considered") and what it implies (e.g. "A reader can’t see why BFF was chosen over a single gateway"). This helps the reviewee improve and shows you understand the rubric.</li>
+        <li><strong>Timeline</strong> — 40 min independent review → 20 min verbal feedback exchange (each direction) → 30 min ADR sprint to address gaps → 20 min cohort debrief.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Ask an LLM to critique artefact completeness against the rubric (e.g. "which ADRs are missing alternatives considered?"); get suggested Situation–Behaviour–Impact feedback from rubric dimensions; draft ADR improvements from a gap list. Your review and feedback remain yours.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 5</div>
+  </div>
+</body>
+</html>

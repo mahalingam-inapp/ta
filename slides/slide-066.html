@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 5</span><h1>ADR Checklist: Did You Cover These?</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/adr-checklist.svg" alt="ADR checklist"/>
+      </figure>
+      <ul class="checklist">
+        <li>Service decomposition (DDD-lite, why these bounded contexts?)</li>
+        <li>Communication pattern per major interaction (sync vs async, protocol)</li>
+        <li>Data store assignment per service (which store, why?)</li>
+        <li>CQRS decision (where, why, or why not)</li>
+        <li>Saga or Outbox for distributed transactions</li>
+        <li>Idempotency strategy</li>
+        <li>Caching strategy (per service or shared)</li>
+        <li>Gateway vs. BFF decision</li>
+        <li>Resilience patterns (timeouts, retry, circuit breaker per dependency)</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 5</div>
+  </div>
+</body>
+</html>

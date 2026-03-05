@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 10</span><h1>WBS: Work Breakdown Structure</h1></div>
+    <div class="slide-body">
+      <h3>WBS (Work Breakdown Structure)</h3>
+      <figure class="slide-figure">
+        <img src="assets/wbs-tree.svg" alt="WBS: Delivery Area, Work Package, Work Item"/>
+      </figure>
+      <ul class="bullets">
+        <li>Hierarchical decomposition of all work required to deliver the scope. Nothing in scope is left out; everything is under a node.</li>
+        <li>Deliverable-oriented (e.g. "Order Service", "Payment integration") or phase-oriented (e.g. "Build", "Test", "Go-live"); avoid mixing both in one tree. Basis for estimation, scheduling, and assignment.</li>
+      </ul>
+      <h3>Three levels (typical)</h3>
+      <ul class="bullets">
+        <li><strong>Delivery Area</strong> — Major part of the scope (e.g. "Order Management", "Platform & Infrastructure").</li>
+        <li><strong>Work Package</strong> — Coherent chunk of work that can be estimated and assigned (e.g. "Order API implementation", "Order DB migration").</li>
+        <li><strong>Work Item</strong> — Smaller tasks or stories under a work package. Estimate at work-package level (or roll up from work items) for a clear picture of effort per area.</li>
+      </ul>
+      <h3>What belongs in the WBS</h3>
+      <ul class="bullets">
+        <li>All engineering work (feature build, refactors), infrastructure and environment setup, data migration and cutover, integration and testing, go-live activities (release, cutover, hypercare), and key dependencies (e.g. "contract with vendor signed"). If it is needed to deliver the scope, it is in the WBS.</li>
+      </ul>
+      <h3>What does not belong (or is separate)</h3>
+      <ul class="bullets">
+        <li>BAU support, post-launch maintenance, and ongoing operations are often in a separate RACI or ops plan so the WBS stays focused on "deliver the project". Document the boundary so nothing falls between "project" and "BAU".</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 10</div>
+  </div>
+</body>
+</html>

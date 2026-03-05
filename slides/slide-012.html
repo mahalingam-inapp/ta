@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>The Dual-Track Model</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">Discovery (understanding the problem and constraints) and Delivery (building and operating the solution) run in parallel. Discovery outputs continuously feed delivery — scope, NFRs, and risks inform what gets built and how; delivery feedback (e.g. performance tests, operational issues) refines discovery. It is not a one-time handoff.</p>
+      <figure class="slide-figure">
+        <img src="assets/dual-track.svg" alt="Discovery and Delivery tracks in parallel with continuous feedback"/>
+      </figure>
+      <div class="cols cols-2">
+        <div class="card">
+          <h4>Discovery track</h4>
+          <p>Problem framing, stakeholder and scope, NFRs, risks, assumptions. Produces the discovery brief, risk register, NFR list, and early diagrams. These are living artefacts that are updated as you learn.</p>
+        </div>
+        <div class="card">
+          <h4>Delivery track</h4>
+          <p>Design detail, build, deploy, operate. Consumes discovery outputs (e.g. “this service must meet 300 ms p95” from NFRs) and produces working software. Delivery also generates new discovery (e.g. “we can’t hit that NFR with this stack”).</p>
+        </div>
+      </div>
+      <p>The TA participates in <strong>both tracks at once</strong>: refining discovery while guiding delivery, and updating architecture as delivery reveals constraints or opportunities.</p>
+      <div class="compare-bad">
+        <span class="compare-label">Anti-pattern</span>
+        <p>Treating “architecture” as a waterfall phase that must finish before engineering starts. That leads to big, late handoffs and designs that don’t reflect what delivery learns. Discovery and delivery should overlap and inform each other.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

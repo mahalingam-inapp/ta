@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-017-c4.dsl" data-code-title="Structurizr DSL (C4)">Code</button><button type="button" class="demo-tag" data-demo-src="demos/c4-zoom.html" data-demo-title="C4 Zoom">Demo</button><h1>C4 Model: Four Levels</h1></div>
+    <div class="slide-body">
+      <ol class="numbered">
+        <li><strong>Context</strong> — The system as a single box; the users and external systems it talks to; the main flows (e.g. "User submits order", "System calls payment gateway"). Audience: stakeholders, product; purpose: scope and boundaries.</li>
+        <li><strong>Container</strong> — Applications and data stores inside the system (e.g. "Web API", "Order Service", "PostgreSQL"). One level in from context. Audience: technical leads, new joiners; purpose: high-level deployment and responsibility.</li>
+        <li><strong>Component</strong> — Major building blocks inside one container (e.g. inside "Order Service": "Order API", "Order Repository", "Event Publisher"). Audience: developers; purpose: structure within a service.</li>
+        <li><strong>Code</strong> — (Optional) Class- or module-level detail. Usually only for deep dives or documentation; not required for most architecture discussions.</li>
+      </ol>
+      <figure class="slide-figure">
+        <img src="assets/c4-four-levels.svg" alt="C4 zoom: Context to Container to Component"/>
+      </figure>
+      <p>Think of it as "zoom in": each level adds one layer of detail without changing the level above. Use the right level for the audience and the decision — context for "what are we building?", container for "what runs where?", component for "how is this service structured?".</p>
+      <p><strong>Tooling:</strong> Structurizr DSL (code-as-diagram), draw.io, Mermaid. Use the shared workspace link provided for the programme so diagrams stay consistent and reviewable.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+
+  <template id="code-content" data-code-title="Structurizr DSL (C4)">workspace "Ordering System" "C4 model: four levels — Context, Container, Component, Code." {
+
+    model {
+        # Context: system as a single box; users and external systems
+        customer = person "Customer" "Places orders and views history"
+        paymentGateway = softwareSystem "Payment Gateway" "Processes payments"
+        orderingSystem = softwareSystem "Ordering System" "Accepts orders and coordinates fulfillment"
+
+        customer -&gt; orderingSystem "Submits order" "HTTPS"
+        orderingSystem -&gt; paymentGateway "Sends payment request" "HTTPS"
+
+        # Container: applications and data stores inside the system
+        webApi = container "Web API" "REST API" "Node.js"
+        orderService = container "Order Service" "Business logic" "Java"
+        ordersDb = container "Orders DB" "Stores orders" "PostgreSQL"
+
+        orderingSystem -&gt; webApi "Receives requests"
+        webApi -&gt; orderService "Calls"
+        orderService -&gt; ordersDb "Reads/writes"
+
+        # Component (inside Order Service) — add with container "Order Service" { component "Order API" ... }
+        # Code level — optional; usually omitted from architecture docs
+    }
+
+    views {
+        systemContext orderingSystem "Context" "Context diagram: system boundary and externals"
+        container orderingSystem "Containers" "Container diagram: applications and data stores"
+    }
+}
+</template>
+</body>
+</html>

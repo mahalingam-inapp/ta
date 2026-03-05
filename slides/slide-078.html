@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><button type="button" class="demo-tag" data-demo-src="demos/stride-dfd.html" data-demo-title="STRIDE">Demo</button><h1>Running a STRIDE Threat Model</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/stride-dfd.svg" alt="STRIDE: DFD with User, Login, User store"/>
+      </figure>
+      <ol class="numbered">
+        <li><strong>Draw the Data Flow Diagram (DFD)</strong> — Show processes (e.g. "Login service", "Auth DB"), data stores (e.g. "User store"), external entities (e.g. "User", "Identity provider"), and data flows (arrows with labels, e.g. "credentials", "token"). Mark trust boundaries (e.g. between "User" and "Gateway", or "Our VPC" and "Third-party API"). The DFD is the scope of your threat model.</li>
+        <li><strong>For each element and flow, apply STRIDE</strong> — Ask: can this be spoofed? Tampered? Repudiated? Can info be disclosed? DoS'd? Privilege elevated? Not every threat applies to every element (e.g. a data store does not "spoof" but can be tampered or disclosed). List the relevant threats per element.</li>
+        <li><strong>Rate each threat</strong> — Use likelihood (e.g. 1–5) and impact (e.g. 1–5); risk = likelihood × impact (or similar). Focus on high-risk items first. Simple scale so the team can agree (e.g. "Spoofing of user: likelihood 3, impact 5 → high risk").</li>
+        <li><strong>Document mitigations and residual risk</strong> — For each threat, state the mitigation (e.g. "MFA", "TLS", "audit log"). If partial, state residual risk and any acceptance. Output: a STRIDE table (threat, element, risk, mitigation, residual).</li>
+      </ol>
+      <ul class="bullets">
+        <li>Focus on one critical flow first (e.g. authentication, or payment) and be thorough rather than covering the whole system superficially. Output: a STRIDE table for implementers and auditors.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🔴</span>
+        <span><strong>[LIVE DEMO]</strong> 3-min STRIDE on a simple login flow — DFD, 2–3 threats, mitigations</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

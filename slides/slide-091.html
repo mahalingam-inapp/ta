@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-091-lab7.txt" data-code-title="Lab 7 references">Code</button><h1>📋 LAB 7 Instructions</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 63 minutes</strong></p>
+      <div class="lab-task">
+        <div class="task-label">Task A (20 min)</div>
+        <p>Observability strategy per service — what is logged, what metrics (RED), what is traced, which tooling</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (20 min)</div>
+        <p>Three SLO statements using template. For each: SLI, target, window, error budget calculation</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (23 min)</div>
+        <p>Go-live readiness checklist for hypothetical Day 1 release — annotate: Ready / Gap / N/A, gap owner. Update risk register for operability gaps.</p>
+      </div>
+      <p class="light" style="font-size: 11px;">Resources: Observability design template · SLO template · Go-live checklist template</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 7</div>
+  </div>
+
+  <template id="code-content" data-code-title="Lab 7 references"># Lab 7 — Reference code
+
+Operability:
+  • Structured logging → code/slide-084-log.json
+  • Trace context (W3C) → code/slide-086-trace.txt
+  • SLO example → code/slide-088-slo.yaml
+
+Document log format, trace propagation, and SLOs in your Architecture Pack.
+</template>
+</body>
+</html>

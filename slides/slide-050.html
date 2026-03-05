@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>Timeout Budgets</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/timeout-budgets.svg" alt="Timeout budget allocation"/>
+      </figure>
+      <h3>Why timeouts are non-negotiable</h3>
+      <ul class="bullets">
+        <li>Without them, a blocked call holds a thread (or connection) indefinitely. Connection pools exhaust, thread pools saturate, the service stops handling new work.</li>
+        <li>The caller's user waits; in a chain, the whole chain backs up. Every outbound call (HTTP, DB, queue) must have a timeout.</li>
+      </ul>
+      <h3>How to set a timeout</h3>
+      <ul class="bullets">
+        <li>Start from the downstream service's SLO (e.g. "p99 latency 200 ms") and allow a bit more for network and processing — e.g. downstream SLO × 1.5 or add a fixed buffer.</li>
+        <li>Measure in production and adjust. Do not guess: too short causes false failures; too long lets one slow dependency hold resources too long.</li>
+      </ul>
+      <h3>Timeout budget propagation</h3>
+      <ul class="bullets">
+        <li>For a request that crosses multiple services, pass an end-to-end deadline (e.g. "complete within 5 s total"); each hop consumes part of that budget.</li>
+        <li>Each service sets its per-hop timeout to be less than the remaining budget so the chain respects the overall deadline.</li>
+        <li>Document how you propagate (e.g. request header) and how each service derives its local timeout.</li>
+      </ul>
+      <div class="card">
+        <h4>Rule</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>If you do not set a timeout, the stack or OS will — often 60–120 s or more. Set an explicit timeout (e.g. 2–10 s for most APIs) and handle timeout as a failure (retry or fail fast).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

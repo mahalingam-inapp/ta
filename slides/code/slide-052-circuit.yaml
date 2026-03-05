@@ -1,0 +1,14 @@
+# Resilience4j circuit breaker (concept)
+circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      failureRateThreshold: 50
+      waitDurationInOpenState: 30s
+      permittedNumberOfCallsInHalfOpenState: 3
+  instances:
+    paymentClient:
+      baseConfig: default
+      slidingWindowSize: 20
+
+# States: Closed (normal) -> Open (fail fast) -> Half-Open (probe) -> Closed

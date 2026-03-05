@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saga Flow — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .step { padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; transition: all 0.2s; }
+    .step.pending { background: #21262d; color: #8b949e; }
+    .step.done { background: #238636; color: #fff; }
+    .step.failed { background: #da3633; color: #fff; }
+    .step.compensating { background: #9e6a03; color: #fff; }
+    .arrow { color: #8b949e; font-size: 14px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    button { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; background: #21262d; color: #e6edf3; }
+    button:hover { background: #30363d; }
+    button.primary { background: #238636; color: #fff; }
+    button.danger { background: #da3633; color: #fff; }
+    .log { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 10px; font-size: 11px; font-family: Consolas, monospace; max-height: 120px; overflow-y: auto; }
+    .log div { margin-bottom: 4px; }
+    .log .success { color: #3fb950; }
+    .log .fail { color: #f85149; }
+    .log .state { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <h2>Saga: Reserve → Pay → Order (trigger failure at any step)</h2>
+  <div class="steps">
+    <span class="step" id="s1">Reserve</span>
+    <span class="arrow">→</span>
+    <span class="step" id="s2">Pay</span>
+    <span class="arrow">→</span>
+    <span class="step" id="s3">Order</span>
+  </div>
+  <div class="controls">
+    <button class="primary" id="btnNext">Next step</button>
+    <button class="danger" id="btnFail">Fail this step</button>
+    <button id="btnReset">Reset</button>
+  </div>
+  <div class="log" id="log"></div>
+  <script>
+    (function() {
+      var steps = [{ id: 's1', name: 'Reserve', comp: 'Release reservation' }, { id: 's2', name: 'Pay', comp: 'Refund' }, { id: 's3', name: 'Order', comp: 'Cancel order' }];
+      var idx = 0;
+      var failedAt = -1;
+      var compensating = false;
+      var compIdx = -1;
+      var logEl = document.getElementById('log');
+      function log(msg, type) { type = type || ''; var d = document.createElement('div'); d.className = type; d.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg; logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight; }
+      function updateUI() {
+        steps.forEach(function(s, i) {
+          var el = document.getElementById(s.id);
+          if (!el) return;
+          el.className = 'step ';
+          if (compensating) {
+            if (i > compIdx) el.className += 'done';
+            else if (i === compIdx) el.className += 'compensating';
+            else el.className += 'pending';
+          } else if (failedAt >= 0) {
+            if (i < failedAt) el.className += 'done';
+            else if (i === failedAt) el.className += 'failed';
+            else el.className += 'pending';
+          } else {
+            el.className += i < idx ? 'done' : (i === idx ? 'pending' : 'pending');
+          }
+        });
+      }
+      function next() {
+        if (compensating) {
+          log('Compensate: ' + steps[compIdx].comp, 'fail');
+          compIdx--;
+          if (compIdx < 0) { compensating = false; failedAt = -1; idx = 0; log('Saga aborted. Compensations done.', 'state'); }
+          updateUI();
+          return;
+        }
+        if (failedAt >= 0) return;
+        if (idx >= 3) { log('Saga completed.', 'success'); return; }
+        log('Step: ' + steps[idx].name, 'success');
+        idx++;
+        updateUI();
+      }
+      function failStep() {
+        if (compensating || failedAt >= 0) return;
+        if (idx <= 0) return;
+        failedAt = idx - 1;
+        compIdx = failedAt;
+        log('Step failed: ' + steps[failedAt].name, 'fail');
+        log('Starting compensation (reverse order)...', 'state');
+        compensating = true;
+        updateUI();
+      }
+      function reset() {
+        idx = 0; failedAt = -1; compensating = false; compIdx = -1;
+        logEl.innerHTML = '';
+        log('Reset. Run steps; click "Fail this step" before completing to see compensation.', 'state');
+        updateUI();
+      }
+      document.getElementById('btnNext').onclick = next;
+      document.getElementById('btnFail').onclick = failStep;
+      document.getElementById('btnReset').onclick = reset;
+      updateUI();
+      log('Click "Next step" to run Reserve → Pay → Order. Click "Fail this step" to trigger compensation.', 'state');
+    })();
+  </script>
+</body>
+</html>

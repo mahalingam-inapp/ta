@@ -1,0 +1,8 @@
+# Lab 7 — Reference code
+
+Operability:
+  • Structured logging → code/slide-084-log.json
+  • Trace context (W3C) → code/slide-086-trace.txt
+  • SLO example → code/slide-088-slo.yaml
+
+Document log format, trace propagation, and SLOs in your Architecture Pack.

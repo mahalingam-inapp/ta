@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 4</span><h1>The Resilience Mindset</h1></div>
+    <div class="slide-body">
+      <p><strong>"Design for failure — every external call will eventually fail."</strong> Networks partition, services restart, dependencies get overloaded. If your design assumes success, one failing dependency can bring down your service or the whole call chain. Resilience is not an optional extra; it is a correctness requirement for production systems.</p>
+      <h3>Three failure modes to design for</h3>
+      <ul class="bullets">
+        <li><strong>Slow (degraded)</strong> — The dependency responds but slowly. Without timeouts and back-pressure, your threads or connections pile up and your service becomes slow or OOM. You need timeouts, limits, and possibly circuit breakers to stop calling when the dependency is degraded.</li>
+        <li><strong>Failed (error)</strong> — The dependency returns an error (e.g. 5xx). You need retry policy (what to retry, how many times, with what back-off) and fallback behaviour (cached value, default, or fail fast to the caller).</li>
+        <li><strong>Unavailable (timeout)</strong> — The dependency doesn’t respond in time (or at all). You must have a timeout so you don’t wait forever; then treat as failure (retry or fail fast). Without timeouts, a single stuck dependency can exhaust your connection pool or threads and cascade failure to your callers.</li>
+      </ul>
+      <p><strong>Cascading failure:</strong> Service A calls B, B calls C. If C becomes slow, B’s threads fill up waiting on C; B stops responding to A; A’s threads fill up; A stops responding to users. One slow or down dependency propagates. Resilience patterns (timeouts, circuit breakers, bulkheads) limit the blast radius and give failing services time to recover.</p>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> List failure modes for a dependency graph; suggest timeout/retry/circuit-breaker values from SLOs; critique "what's missing?" for a given call; draft resilience ADR bullets from your annotations. You own the final design.</span>
+      </div>
+      <div class="info-box">
+        <span class="icon">💬</span>
+        <span><strong>[DISCUSSION]</strong> "Share a production incident caused by a missing resilience pattern. What pattern would have prevented it?" (2 min, pairs)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 4</div>
+  </div>
+</body>
+</html>

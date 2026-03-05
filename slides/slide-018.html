@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-018-c4.dsl" data-code-title="Structurizr DSL (context)">Code</button><button type="button" class="demo-tag" data-demo-src="demos/context-diagram.html" data-demo-title="Context Diagram">Demo</button><h1>C4 Context Diagram: Notation</h1></div>
+    <div class="slide-body">
+      <h3>Notation (C4 standard)</h3>
+      <figure class="slide-figure">
+        <img src="assets/c4-context-notation.svg" alt="Context diagram: Person, System, External, relationships"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>System</strong> — A single box representing the system you are building or changing. The boundary of "what we own" or "what we are architecting".</li>
+        <li><strong>Person</strong> — User/person icon for human users (e.g. "Customer", "Support agent"). Different roles can be separate if they interact differently.</li>
+        <li><strong>External System</strong> — Grey box for systems you don’t own (e.g. "Payment Gateway", "Legacy CRM"). Clarifies integration points and dependencies.</li>
+        <li><strong>Relationship</strong> — Arrow with a short label describing the interaction (e.g. "submits order", "sends payment request"). Direction matters; label the arrow so the reader knows what flows.</li>
+      </ul>
+      <p>A context diagram must answer two questions: <strong>"What does the system do?"</strong> (its responsibility in one phrase) and <strong>"Who does it interact with?"</strong> (users and external systems). If someone can’t answer those from the diagram, it’s incomplete.</p>
+      <p><strong>Common mistakes:</strong> (1) Putting internal components (e.g. databases, services) on the context diagram — those belong on the container diagram; (2) Omitting external systems the solution depends on; (3) Unlabelled or vague relationships (e.g. "uses" instead of "fetches product catalog from").</p>
+      <div class="info-box">
+        <span class="icon">🖊️</span>
+        <span><strong>[WHITEBOARD]</strong> "In 3 minutes, draft the context diagram boundary for [Case Study] from memory. What's inside the box? What's outside?" (individual, then compare with neighbour)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+
+  <template id="code-content" data-code-title="Structurizr DSL (context)">workspace "Case Study Context" "C4 Context diagram: one system box, users, external systems, labelled relationships." {
+
+    model {
+        customer = person "Customer" "End user of the system"
+        supportAgent = person "Support agent" "Handles support requests"
+        paymentGateway = softwareSystem "Payment Gateway" "External payment provider"
+        legacyCrm = softwareSystem "Legacy CRM" "External system we integrate with"
+
+        orderingSystem = softwareSystem "Ordering System" "Accepts orders, manages catalog, coordinates fulfillment"
+
+        customer -&gt; orderingSystem "Submits order" "HTTPS"
+        customer -&gt; orderingSystem "Views order history"
+        supportAgent -&gt; orderingSystem "Looks up order status"
+        orderingSystem -&gt; paymentGateway "Sends payment request" "HTTPS"
+        orderingSystem -&gt; legacyCrm "Syncs customer data" "REST API"
+    }
+
+    views {
+        systemContext orderingSystem "Context" "Context diagram: what the system does and who it interacts with"
+    }
+}
+</template>
+</body>
+</html>

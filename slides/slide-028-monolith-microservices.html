@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><h1>Monolith vs Microservices: Decision Patterns</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">One of the most consequential design decisions: <strong>one deployable unit</strong> (monolith) vs <strong>many independently deployable services</strong> (microservices). There is no single "right" answer — only trade-offs and context.</p>
+      <figure class="slide-figure">
+        <img src="assets/monolith-vs-microservices.svg" alt="Monolith vs microservices"/>
+      </figure>
+      <h3>When a monolith is the right choice</h3>
+      <ul class="bullets">
+        <li>Small team, single codebase, simple deployment and ops.</li>
+        <li>Clear domain with no need for independent scaling or release cycles per capability.</li>
+        <li>Strong consistency and transactions matter; you want to avoid distributed complexity.</li>
+        <li>You are early; you don't yet know the boundaries. Start with a well-structured monolith (modular, bounded contexts in code) and split when evidence demands it.</li>
+      </ul>
+      <h3>When microservices are justified</h3>
+      <ul class="bullets">
+        <li>Different teams own different capabilities and need independent delivery.</li>
+        <li>Different scaling or technology needs (e.g. one part is CPU-heavy, another is I/O-bound; different data stores).</li>
+        <li>Clear bounded contexts and stable interfaces; you can accept eventual consistency and operational complexity where needed.</li>
+      </ul>
+      <div class="card">
+        <h4>Decision pattern</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Don't default to microservices — default to the simplest structure that meets your constraints.</li>
+          <li>Split when: team boundaries, scaling, or technology diversity make the monolith a bottleneck.</li>
+          <li>Document the choice and alternatives considered in an ADR.</li>
+        </ul>
+      </div>
+      <p><strong>Structured monolith:</strong></p>
+      <ul class="bullets">
+        <li>Apply bounded contexts and clear modules inside one deployable; extract services later when boundaries are proven.</li>
+        <li>"Monolith first" is a valid strategy; "big ball of mud" is not.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Use an LLM to compare monolith vs microservices for your context (team size, scale, consistency needs); draft an ADR that captures the decision and trade-offs. You own the decision.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

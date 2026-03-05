@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-114-lab9.txt" data-code-title="Lab 9 references">Code</button><h1>📋 LAB 9 Instructions</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 78 minutes</strong></p>
+      <div class="lab-task">
+        <div class="task-label">Task A (25 min)</div>
+        <p>Ingestion pipeline — load case study docs, chunk, embed, index. If stuck after 20 min: use pre-indexed vector store (facilitator shares link)</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (25 min)</div>
+        <p>Retrieval + generation — query interface, top-5 retrieval, context injection, generation</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (20 min)</div>
+        <p>Evaluation checklist against 5 test queries — score all four dimensions; document where retrieval fails and why</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task D (8 min)</div>
+        <p>RAG architecture diagram (component level) + draft ADR for chunking, embedding, retrieval</p>
+      </div>
+      <p class="light" style="font-size: 11px;">Resources: Python starter notebook · Case study corpus · Evaluation checklist · Pre-indexed store (fallback)</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="Lab 9 references"># Lab 9 — Reference code
+
+RAG pipeline:
+  • RAG flow → code/slide-107-rag-flow.txt
+  • Chunking → code/slide-108-chunking.txt
+  • Embeddings + vector store → code/slide-109-embeddings.txt
+  • Retrieval (hybrid, rerank) → code/slide-110-retrieval.txt
+  • Prompt + context injection → code/slide-111-prompt-injection.txt
+
+Document RAG architecture and evaluation in your ADR.
+</template>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STRIDE — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .dfd { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .dfd-node { padding: 10px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 2px solid transparent; }
+    .dfd-node:hover { border-color: #58a6ff; }
+    .dfd-node.selected { border-color: #58a6ff; box-shadow: 0 0 0 2px rgba(88,166,255,0.3); }
+    .entity { background: #388bfd; color: #fff; }
+    .process { background: #238636; color: #fff; }
+    .store { background: #9e6a03; color: #fff; }
+    .arrow { color: #8b949e; font-size: 11px; }
+    .panel { background: #21262d; border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 11px; display: none; }
+    .panel.show { display: block; }
+    .panel h4 { margin-bottom: 8px; color: #58a6ff; font-size: 12px; }
+    .panel ul { margin: 0; padding-left: 1.2em; color: #8b949e; }
+    .panel .mitigation { color: #3fb950; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h2>STRIDE — Click a DFD element</h2>
+  <div class="dfd">
+    <span class="dfd-node entity" data-el="User" data-threats="Spoofing, Repudiation" data-mit="Auth, MFA, audit log">User</span>
+    <span class="arrow">credentials</span>
+    <span class="dfd-node process" data-el="Login" data-threats="Spoofing, Tampering, DoS" data-mit="TLS, rate limit, validate input">Login</span>
+    <span class="arrow">token, query</span>
+    <span class="dfd-node store" data-el="User store" data-threats="Tampering, Info disclosure" data-mit="Encrypt at rest, access control">User store</span>
+  </div>
+  <div class="panel" id="panel">
+    <h4 id="panelTitle">—</h4>
+    <p><strong>STRIDE threats:</strong> <span id="panelThreats"></span></p>
+    <p class="mitigation"><strong>Mitigations:</strong> <span id="panelMit"></span></p>
+  </div>
+  <script>
+    (function() {
+      var nodes = document.querySelectorAll('.dfd-node');
+      var panel = document.getElementById('panel');
+      var title = document.getElementById('panelTitle');
+      var threats = document.getElementById('panelThreats');
+      var mit = document.getElementById('panelMit');
+      nodes.forEach(function(n) {
+        n.onclick = function() {
+          nodes.forEach(function(x) { x.classList.remove('selected'); });
+          n.classList.add('selected');
+          panel.classList.add('show');
+          title.textContent = n.getAttribute('data-el') || '';
+          threats.textContent = n.getAttribute('data-threats') || '';
+          mit.textContent = n.getAttribute('data-mit') || '';
+        };
+      });
+    })();
+  </script>
+</body>
+</html>

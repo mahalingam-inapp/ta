@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+  <script src="demo-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-043-outbox.sql" data-code-title="Outbox table &amp; transaction">Code</button><button type="button" class="demo-tag" data-demo-src="demos/outbox-flow.html" data-demo-title="Outbox Flow">Demo</button><h1>The Outbox Pattern</h1></div>
+    <div class="slide-body">
+      <h3>Problem</h3>
+      <figure class="slide-figure">
+        <img src="assets/outbox-flow.svg" alt="Outbox flow: request, DB tx, commit, relay, publish, consumer"/>
+      </figure>
+      <ul class="bullets">
+        <li>You want "update the database and publish an event" so that either both happen or neither.</li>
+        <li>Commit DB then publish → publish can fail → inconsistent (DB updated, no event). Publish first then DB → DB update can fail.</li>
+        <li>You cannot atomically commit a DB and a message broker in general (no 2PC across arbitrary systems). The <strong>outbox pattern</strong> solves this.</li>
+      </ul>
+      <h3>Outbox solution</h3>
+      <ul class="bullets">
+        <li>In the same database transaction as your business update, insert a row into an <strong>outbox table</strong> (e.g. event_id, topic, payload, created_at, status).</li>
+        <li>Transaction commits once — either both business data and outbox row are persisted or neither.</li>
+        <li>A separate <strong>relay process</strong> (poller or log tailer) reads from the outbox, publishes to the broker, and marks the row as published (or deletes it). "Publish" is eventually done by the relay, not in the request path.</li>
+        <li>Flow: request → DB transaction (business update + outbox insert) → commit → relay polls outbox → publish to broker → consumer.</li>
+      </ul>
+      <h3>Properties</h3>
+      <ul class="bullets">
+        <li>At-least-once delivery to the broker (relay may retry); consumers may see duplicates → must be <strong>idempotent</strong> (same event twice → same effect).</li>
+        <li>Ordering per aggregate (e.g. per order_id) can be preserved if the relay publishes in order and the broker supports it.</li>
+        <li>Draw the flow so the team sees where the guarantee comes from and where idempotency is required.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>This is one of the most commonly misunderstood patterns. Draw the diagram (transaction, outbox table, relay, broker, consumer) so everyone sees that the "atomicity" is between the DB and the outbox row, not the DB and the broker.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+
+  <template id="code-content" data-code-title="Outbox table &amp;amp; transaction">-- Outbox table: same transaction as business write
+CREATE TABLE outbox (
+    event_id   UUID PRIMARY KEY,
+    topic      VARCHAR(255) NOT NULL,
+    payload    JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    status     VARCHAR(20) NOT NULL DEFAULT 'pending'  -- pending | published
+);
+
+-- Example: in same transaction as inserting an order
+-- BEGIN;
+--   INSERT INTO orders (id, customer_id, total, status) VALUES (...);
+--   INSERT INTO outbox (event_id, topic, payload, created_at, status)
+--   VALUES (gen_random_uuid(), 'order/events', '{"type":"OrderPlaced","orderId":"..."}', now(), 'pending');
+-- COMMIT;
+
+-- Relay process (separate) polls outbox, publishes to broker, marks status = 'published'.
+</template>
+</body>
+</html>

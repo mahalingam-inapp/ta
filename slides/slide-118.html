@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 10</span><h1>Estimation: Why It's an Architecture Concern</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/estimation-concern.svg" alt="Estimation: scope and architecture drive effort"/>
+      </figure>
+      <p><strong>"Architecture decisions have delivery cost. If you cannot estimate the cost, you cannot justify the decision."</strong></p>
+      <ul class="bullets">
+        <li>When you choose a microservices layout, a new technology, or a resilience pattern, you are committing the organisation to a certain amount of work (build, integrate, operate).</li>
+        <li>If that work is not estimated and compared to capacity and timeline, the architecture may be unimplementable or the project may slip without anyone having made the trade-off explicit. The TA's job includes making the delivery implications of architecture visible.</li>
+      </ul>
+      <h3>TA's role in estimation</h3>
+      <ul class="bullets">
+        <li><strong>Work packages</strong> — Coherent chunks of work that map to the architecture (e.g. "implement Order Service", "migrate legacy orders").</li>
+        <li><strong>Sequencing constraints</strong> — What must come before what (e.g. "API contract before implementation").</li>
+        <li><strong>Risk buffers</strong> — Where uncertainty or dependency risk suggests extra time. The TA does not have to size every ticket; the TA ensures the work breakdown reflects the architecture and that high-level effort and sequence are plausible.</li>
+      </ul>
+      <h3>Estimation vs. planning</h3>
+      <ul class="bullets">
+        <li><strong>Estimation</strong> — Sizing the work (e.g. "this work package is roughly 3 person-months").</li>
+        <li><strong>Planning</strong> — Allocating that work to capacity (who does what, when, in which sprint or phase). Estimation feeds planning; planning without estimation is guesswork. Use estimation to check whether the architecture fits the timeline; use planning to assign and schedule.</li>
+      </ul>
+      <div class="compare-bad">
+        <span class="compare-label">Failure mode</span>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>Architecture that is technically elegant but impossible to deliver with the available team and timeline. Avoid by estimating the work implied by the architecture and comparing to capacity and deadline; then adjust scope, timeline, or architecture explicitly.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Sanity-check WBS completeness ("missing phases?"); suggest milestone gates from a timeline; critique a draft plan against capacity. You own the estimates and the delivery commitment.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 10</div>
+  </div>
+</body>
+</html>

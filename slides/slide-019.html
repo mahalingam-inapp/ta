@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-019-discovery.md" data-code-title="Discovery Brief template">Code</button><h1>📋 LAB 1 — Case Study: [Case Study Name]</h1><span class="slide-icon">📋</span></div>
+    <div class="slide-body">
+      <p class="light" style="margin-bottom: 12px;"><strong>Estimated time: 50 minutes</strong> · Four parallel workstreams</p>
+      <div class="lab-task">
+        <div class="task-label">Task A (10 min)</div>
+        <p>Discovery Brief — scope statement, top 3 assumptions, top 3 constraints</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task B (10 min)</div>
+        <p>Risk Register — minimum 5 risks, rated by likelihood and impact</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task C (15 min)</div>
+        <p>NFR List — minimum 3 NFRs using the template from the Writing Measurable NFRs slide</p>
+      </div>
+      <div class="lab-task">
+        <div class="task-label">Task D (15 min)</div>
+        <p>C4 Context Diagram — Structurizr or draw.io in the shared workspace</p>
+      </div>
+      <p class="light" style="font-size: 12px;">Save all artefacts to your Architecture Pack folder before Day 2. Facilitator will circulate — flag for coaching on NFR measurability.</p>
+      <div class="card" style="margin-top: 10px;">
+        <h4>Apply today's design principles</h4>
+        <p>In your Discovery Brief and Context Diagram, aim for <strong>clear boundaries</strong> and <strong>single responsibility</strong> of the system in scope (from Design Principles & Patterns). A well-scoped system boundary makes later decomposition easier.</p>
+      </div>
+      <p class="light" style="font-size: 11px; margin-top: 8px;">Resources: Discovery Brief template · Risk Register template · NFR template · draw.io workspace</p>
+      <div class="info-box" style="margin-top: 12px;">
+        <span class="icon">🤖</span>
+        <span><strong>AI support (optional):</strong> Use an LLM to draft Task A/B/C from case study text; suggest context diagram actors and systems for Task D. Always verify and edit — artefacts remain yours.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 1</div>
+  </div>
+
+  <template id="code-content" data-code-title="Discovery Brief template"># Discovery Brief — Template
+
+## Problem statement
+(2–3 sentences: what are we solving, for whom, and why now?)
+
+## Scope
+- **In scope:** …
+- **Out of scope:** …
+- **Assumptions:** (list; classify as Known / Assumed / Unknown)
+
+## Key constraints
+Time, budget, regulatory, technology.
+
+## Stakeholder map
+| Role        | Interest | Influence |
+|------------|----------|-----------|
+| …          | …        | …         |
+
+## Success criteria
+Measurable outcomes (e.g. "p95 latency under 300 ms", "migration complete with zero data loss").
+
+## Risks (top 3–5)
+From Risk Register; likelihood × impact.
+</template>
+</body>
+</html>

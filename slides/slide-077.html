@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 6</span><h1>Threat Modelling: STRIDE Introduction</h1></div>
+    <div class="slide-body">
+      <p><strong>Threat modelling</strong> is the systematic identification of threats to your system before or while you build it, so you can design mitigations instead of discovering weaknesses in production. You model the system (e.g. data flow diagram), identify threats (e.g. using STRIDE), assess risk, and document mitigations.</p>
+      <figure class="slide-figure">
+        <img src="assets/stride-checklist.svg" alt="STRIDE checklist"/>
+      </figure>
+      <h3>STRIDE (per element)</h3>
+      <ul class="bullets">
+        <li><strong>S</strong>poofing — Someone impersonates a user or service (e.g. fake credentials). Mitigation: strong authentication (MFA, certificates, tokens).</li>
+        <li><strong>T</strong>ampering — Data is modified in transit or at rest (e.g. man-in-the-middle, DB tampering). Mitigation: encryption, integrity checks, access control.</li>
+        <li><strong>R</strong>epudiation — A user or system denies having done something. Mitigation: audit logs, non-repudiation (signed evidence).</li>
+        <li><strong>I</strong>nformation Disclosure — Sensitive data is exposed (e.g. logs, APIs, backups). Mitigation: encryption, access control, minimal data collection.</li>
+        <li><strong>D</strong>enial of Service — The system or a component is made unavailable (e.g. overload, resource exhaustion). Mitigation: rate limiting, resilience, capacity planning.</li>
+        <li><strong>E</strong>levation of Privilege — Someone gains more access than they should (e.g. privilege escalation, misconfigured role). Mitigation: least privilege, strong authorisation checks.</li>
+      </ul>
+      <p>STRIDE maps to security properties: Authentication (S), Integrity (T), Non-repudiation (R), Confidentiality (I), Availability (D), Authorisation (E). Apply STRIDE to each element (process, data store, data flow) in your data flow diagram.</p>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> Draft STRIDE threats for a component or data flow from a short description; suggest IAM least-privilege roles from a service list; generate a threat table. You own the final threat model and mitigations.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 6</div>
+  </div>
+</body>
+</html>

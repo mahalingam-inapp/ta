@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>DB-per-Service Trade-offs</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/db-per-service-tradeoffs.svg" alt="DB-per-service trade-offs"/>
+      </figure>
+      <ul class="bullets">
+        <li>DB-per-service forces explicit trade-offs: <strong>consistency</strong> (strong vs eventual), <strong>availability</strong> (what when a service or its store is down?), <strong>complexity</strong> (more stores, patterns, ops). You cannot have "same as a monolith" consistency and full independence; choose where to accept eventual consistency and where to add complexity (e.g. sagas, outbox).</li>
+      </ul>
+      <h3>Two hardest problems</h3>
+      <ul class="bullets">
+        <li><strong>Cross-service queries</strong> — "Show me orders with their customer and payment status" might touch three services. You cannot JOIN across DBs. Options: call multiple services and join in the caller (or BFF); duplicate data into a read model (CQRS) and query that; or expose a dedicated query API that aggregates. Each has latency, consistency, and complexity trade-offs.</li>
+        <li><strong>Distributed transactions</strong> — "Reserve inventory and charge payment" spans two services. No distributed ACID across independent stores. You need a pattern such as a saga (sequence of steps with compensation on failure) or 2PC only where supported and acceptable. Document the approach and failure semantics in an ADR.</li>
+      </ul>
+      <h3>Patterns we cover</h3>
+      <ul class="bullets">
+        <li>CQRS for read-heavy or complex queries; Saga (choreography or orchestration) for multi-step workflows; Outbox for reliable event publishing. Document which you use where and why in your ADR today.</li>
+      </ul>
+      <div class="card">
+        <h4>Document in your ADR</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>State how you handle cross-service queries and distributed transactions for the case study: which pattern, which services, and what trade-offs you accepted (e.g. eventual consistency window, compensation behaviour).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

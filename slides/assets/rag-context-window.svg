@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.corpus{fill:#e8e8ee;stroke:#6b7280}.win{fill:#dbeafe;stroke:#2563eb}.ret{fill:#238636;stroke:#1a5c28}</style></defs>
+  <rect width="640" height="200" fill="#f7f7f9"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">Why RAG: context window is finite   –   retrieve only relevant chunks</text>
+  <rect x="40" y="45" width="220" height="120" class="corpus" rx="6"/>
+  <text x="150" y="72" text-anchor="middle" class="txt">Document corpus</text>
+  <text x="150" y="92" text-anchor="middle" class="lbl">(thousands of chunks)</text>
+  <rect x="100" y="105" width="40" height="20" fill="#9ca3af" rx="2"/>
+  <rect x="150" y="105" width="40" height="20" fill="#9ca3af" rx="2"/>
+  <rect x="200" y="105" width="40" height="20" fill="#9ca3af" rx="2"/>
+  <text x="150" y="155" text-anchor="middle" class="lbl">Can't stuff all into prompt</text>
+  <path d="M260 105 L300 105" stroke="#6b7280" stroke-width="2" marker-end="url(#ar9)"/>
+  <text x="280" y="98" text-anchor="middle" class="lbl">retrieve</text>
+  <rect x="300" y="75" width="80" height="60" class="ret" rx="4"/>
+  <text x="340" y="98" text-anchor="middle" fill="#fff" font-size="10">Top-K</text>
+  <text x="340" y="112" text-anchor="middle" fill="#fff" font-size="9">chunks</text>
+  <path d="M380 105 L420 105" stroke="#2563eb" stroke-width="2" marker-end="url(#ar9b)"/>
+  <rect x="420" y="55" width="180" height="100" class="win" rx="6"/>
+  <text x="510" y="82" text-anchor="middle" class="txt">Context window</text>
+  <text x="510" y="98" text-anchor="middle" class="lbl">(e.g. 128K tokens)</text>
+  <text x="510" y="135" text-anchor="middle" class="lbl">instruction +</text>
+  <text x="510" y="148" text-anchor="middle" class="lbl">retrieved chunks +</text>
+  <text x="510" y="161" text-anchor="middle" class="lbl">query ' LLM</text>
+  <defs><marker id="ar9" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#6b7280"/></marker><marker id="ar9b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#2563eb"/></marker></defs>
+</svg>

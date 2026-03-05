@@ -1,0 +1,16 @@
+# W3C Trace Context propagation
+
+# Service A sends (outbound request headers):
+traceparent: 00-a1b2c3d4e5f6789012345678901234-9012345678abcdef-01
+tracestate: vendor1=value1,vendor2=value2
+
+# Service B receives and creates a child span:
+# - Uses traceparent trace-id and span-id to set parent
+# - Generates new span-id for this service
+# - Forwards traceparent (with new span-id) and tracestate to downstream calls
+
+# Example (B calling C):
+traceparent: 00-a1b2c3d4e5f6789012345678901234-cccccccccccccccc-01
+tracestate: vendor1=value1,vendor2=value2
+
+# All spans with the same trace-id (a1b2c3d4...) form one trace.

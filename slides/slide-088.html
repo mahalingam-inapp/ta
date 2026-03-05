@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-088-slo.yaml" data-code-title="SLO example (concept)">Code</button><h1>Writing a Good SLO</h1></div>
+    <div class="slide-body">
+      <h3>Template</h3>
+      <p>"[SLI metric] will be [target] measured over [window] as experienced by [user population]"</p>
+      <div class="compare-good">
+        <span class="compare-label">✅ Good</span>
+        <p>"The checkout API will respond in under 500 ms for 99% of requests, 7-day rolling window, authenticated users."</p>
+      </div>
+      <div class="compare-bad">
+        <span class="compare-label">❌ Bad</span>
+        <p>"The system will be fast and available."</p>
+      </div>
+      <h3>Cost of nines</h3>
+      <ul class="bullets">
+        <li>99% availability ≈ 87.6 hours downtime/year; 99.9% ≈ 8.76 hours; 99.99% ≈ 52.6 minutes.</li>
+        <li>Higher nines mean more investment (redundancy, failover, testing). Choose a target that matches user and business needs; avoid an "SLO arms race" where every team promises 99.99% without a clear need.</li>
+        <li>Document the measurement window (e.g. 28-day rolling) and the population (e.g. "authenticated API requests") so the SLO is unambiguous.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🎯</span>
+        <span><strong>[QUIZ]</strong> Present three SLO statements. Vote: well-formed / needs work / not an SLO. Discuss.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+
+  <template id="code-content" data-code-title="SLO example (concept)"># Example SLO definition (concept — format depends on your platform)
+# Template: [SLI] will be [target] over [window] for [population]
+
+slo:
+  name: checkout-api-latency
+  description: "Checkout API will respond in under 500ms for 99% of requests, 7-day rolling window, authenticated users"
+  sli:
+    type: latency
+    threshold_ms: 500
+    percentile: 99
+  target: 0.99
+  window: 7d
+  population: authenticated_requests
+
+# Error budget = 1 - target (e.g. 1% = 0.01)
+# Alert when burn rate consumes budget too fast
+</template>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><h1>Metrics: RED and USE Methods</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/red-use-metrics.svg" alt="RED and USE methods"/>
+      </figure>
+      <p><strong>RED (for request-serving services):</strong> <strong>R</strong>ate (requests per second), <strong>E</strong>rrors (failed requests per second or error rate), <strong>D</strong>uration (latency — e.g. histogram of request duration). These three tell you how much traffic you’re serving, how much is failing, and how slow it is. They are the minimum for any API or service that handles requests. Export them per endpoint or per operation if you have many.</p>
+      <p><strong>USE (for infrastructure/resources):</strong> <strong>U</strong>tilisation (how much of the resource is busy — e.g. CPU %, disk I/O), <strong>S</strong>aturation (how much waiting or queueing — e.g. queue depth, thread pool backlog), <strong>E</strong>rrors (error count or rate for that resource). Use USE for CPUs, disks, network, connection pools, etc., to understand capacity and saturation before they cause user-visible failure.</p>
+      <p><strong>Metric types:</strong> <strong>Counters</strong> — monotonic (e.g. total requests, total errors); use for rates (derive per-second in your dashboard). <strong>Gauges</strong> — current value (e.g. queue size, active connections). <strong>Histograms</strong> — distribution of values (e.g. request duration); use for latency so you can compute p50, p95, p99. Choose the type that matches how you’ll query (e.g. "p99 latency" needs a histogram).</p>
+      <div class="card">
+        <h4>Minimum</h4>
+        <p>If you can only instrument one thing per service, instrument RED (rate, errors, duration). It gives you the baseline for availability and performance.</p>
+      </div>
+      <div class="info-box">
+        <span class="icon">🗳️</span>
+        <span><strong>[POLL]</strong> "What observability tooling is your organisation primarily using?" (Datadog / Grafana+Prometheus / CloudWatch etc. / ELK / We're still on logs-and-prayer)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+</body>
+</html>

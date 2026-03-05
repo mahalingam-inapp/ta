@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><h1>DDD-lite: Aggregates & Domain Events</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/aggregates-events.svg" alt="Aggregate and domain events"/>
+      </figure>
+      <h3>Aggregate</h3>
+      <ul class="bullets">
+        <li>A cluster of domain objects changed together and treated as a single unit for consistency.</li>
+        <li>Has a <strong>root entity</strong> (the only entry point for changes) and enforces invariants inside the boundary.</li>
+        <li>Example: "Order" aggregate includes order lines; rules like "cannot add lines after payment".</li>
+        <li>All changes go through the root so the model never enters an invalid state; external code does not update internal entities directly — it calls the aggregate.</li>
+      </ul>
+      <h3>Domain Event</h3>
+      <ul class="bullets">
+        <li>Something meaningful that <strong>has already happened</strong> in the domain — e.g. "OrderPlaced", "PaymentFailed", "ShipmentDispatched".</li>
+        <li>Immutable facts (past tense); published for other contexts or services to react to.</li>
+        <li>Carry minimum payload needed (order ID, timestamp, key attributes).</li>
+        <li>Rules: (1) Aggregates enforce consistency and emit events on state change; (2) Events are immutable — never change or delete; they are a record of history.</li>
+      </ul>
+      <div class="compare-bad">
+        <span class="compare-label">Anti-pattern</span>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li><strong>Anemic domain model</strong> — Entities are just data bags with getters/setters; all business logic in "service" classes. That scatters rules and makes the domain hard to reason about. Prefer behaviour in the aggregate/entity so the model is rich and self-consistent.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

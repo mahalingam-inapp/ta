@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-032-adr.md" data-code-title="ADR template">Code</button><h1>ADRs: Why and How</h1></div>
+    <div class="slide-body">
+      <ul class="bullets">
+        <li>An ADR captures a single decision with <strong>context</strong> (what situation led to this?), <strong>decision</strong> (what we decided), <strong>status</strong> (Proposed, Accepted, Deprecated, Superseded), and <strong>consequences</strong> (cost, constraints, benefits). Durable record so future readers understand why the system is the way it is.</li>
+      </ul>
+      <h3>ADR lifecycle</h3>
+      <ul class="bullets">
+        <li><strong>Proposed</strong> — under discussion.</li>
+        <li><strong>Accepted</strong> — decided and in effect.</li>
+        <li><strong>Deprecated</strong> — no longer recommended but still in the codebase.</li>
+        <li><strong>Superseded</strong> — replaced by another ADR (link to it). Move status as the decision evolves; do not delete old ADRs — they are history.</li>
+      </ul>
+      <div class="card">
+        <h4>One decision, one ADR</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>An ADR documents a <strong>decision</strong>, not the whole design. "We use event streaming for order notifications" = one ADR; "we use PostgreSQL for the order service" = another. Keep each ADR focused. A "design document" describes the system; ADRs describe the key choices and why.</li>
+        </ul>
+      </div>
+      <h3>Template sections</h3>
+      <ul class="bullets">
+        <li>Title · Status · Context (forces, constraints, problem) · Decision (what we chose) · Consequences (positive and negative) · Alternatives Considered. Filling "Alternatives Considered" forces explicit trade-off reasoning.</li>
+      </ul>
+      <h3>Start today</h3>
+      <ul class="bullets">
+        <li>Every significant architectural decision in Labs 2–4 (e.g. sync vs async, choice of data store, CQRS or saga) should have an ADR. Build the habit so the Architecture Pack tells the story of your decisions.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🤖</span>
+        <span><strong>How AI can support this:</strong> From Day 8 you will use LLMs to draft ADRs from context + decision; keep your ADR template in a skill file or rules so every draft follows the same structure. You remain accountable.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+
+  <template id="code-content" data-code-title="ADR template"># ADR-XXX: [Short title of the decision]
+
+**Status:** Proposed | Accepted | Deprecated | Superseded by [ADR-YYY](link)
+
+## Context
+
+What is the situation? What forces, constraints, or problem led to this decision?
+(2–4 sentences or bullets.)
+
+## Decision
+
+What did we decide? State the decision clearly so a future reader knows the outcome.
+
+## Consequences
+
+### Positive
+- Benefit 1
+- Benefit 2
+
+### Negative
+- Cost or constraint 1
+- Cost or constraint 2
+
+## Alternatives Considered
+
+| Alternative | Why we did not choose it |
+|-------------|---------------------------|
+| Option A    | Reason (e.g. cost, complexity, fit) |
+| Option B    | Reason |
+
+---
+
+*One decision per ADR. Link to related ADRs where relevant.*
+</template>
+</body>
+</html>

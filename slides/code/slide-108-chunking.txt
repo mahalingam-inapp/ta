@@ -1,0 +1,15 @@
+# Chunking config (concept)
+
+chunking:
+  strategy: recursive   # or: fixed_size | sentence | section
+  max_tokens: 512
+  overlap_tokens: 50
+  separators: ["\n\n", "\n", " ", ""]   # try in order until under max
+
+# Metadata per chunk (store with vector):
+#   source_id, path, section, page
+
+# Trade-off:
+#   Larger chunks → more context, less precise retrieval.
+#   Smaller chunks → more precise, less context per chunk.
+#   Typical: 200–800 tokens; tune with evaluation.

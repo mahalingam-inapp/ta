@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>Idempotency & Caching</h1></div>
+    <div class="slide-body">
+      <h3>Idempotency</h3>
+      <ul class="bullets">
+        <li>An operation is idempotent if performing it once or multiple times with the same input has the same effect (e.g. "set status to Shipped" with order_id=123 is idempotent; "increment counter" is not).</li>
+        <li>In distributed systems, callers often retry and messages may be duplicated → critical operations (payment capture, order placement) should be idempotent.</li>
+      </ul>
+      <h3>Idempotency key</h3>
+      <ul class="bullets">
+        <li>Client sends a unique key (e.g. UUID) per logical request. Server stores "key → result"; if the same key is seen again, returns the stored result without re-executing. Deduplicates retries and duplicate deliveries.</li>
+        <li>Keys should be scoped (e.g. per order or per user action) and expired after a reasonable window.</li>
+      </ul>
+      <h3>Caching strategies</h3>
+      <ul class="bullets">
+        <li><strong>Cache-aside</strong> — App checks cache; on miss loads from DB, writes to cache, returns. Cache is a side store; app owns the logic. Good when cache is an optimisation and you can tolerate stale data; invalidation under your control (e.g. on write).</li>
+        <li><strong>Write-through</strong> — Writes go to both cache and DB (or cache writes through to DB). Reads hit the cache. Cache and DB stay in sync on writes; write latency includes both. Good when read-heavy and you want consistent reads from cache after a write.</li>
+        <li><strong>Read-through</strong> — The cache (or a layer in front) handles cache miss by loading from DB and populating the cache. App only talks to the cache. Simplifies the app; cache layer must have TTL or invalidation.</li>
+      </ul>
+      <h3>TTL and invalidation</h3>
+      <ul class="bullets">
+        <li>Short TTL → fresher data, more DB load. Long TTL → less load, staler data. Document when data can be stale and how you invalidate (on event, on write, or time-based). Document idempotency and caching choices in an ADR.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

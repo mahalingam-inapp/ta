@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 5</span><h1>Giving Effective Feedback</h1></div>
+    <div class="slide-body">
+      <h3>SBI model: Situation → Behaviour → Impact</h3>
+      <p>Structure feedback so the reviewee can act on it: (1) <strong>Situation</strong> — Where did you see this? (e.g. "In the gateway ADR", "In the container diagram"). (2) <strong>Behaviour</strong> — What exactly did you observe? (e.g. "The decision section only states 'We use a BFF' and doesn’t list alternatives or trade-offs".) (3) <strong>Impact</strong> — Why does it matter? (e.g. "When someone revisits this under cost pressure, they won’t know why BFF was chosen or what we gave up; they might reverse the decision without understanding the original rationale.") This makes feedback concrete and actionable instead of vague.</p>
+      <div class="compare-bad">
+        <span class="compare-label">❌ Vague</span>
+        <p>"Your ADRs are incomplete." The reviewee doesn’t know which ADRs or what’s missing. No situation, no specific behaviour, no impact.</p>
+      </div>
+      <div class="compare-good">
+        <span class="compare-label">✅ Specific (SBI)</span>
+        <p>"The gateway ADR doesn’t document the BFF vs. shared gateway trade-off (Situation). The decision section just states the choice without alternatives (Behaviour). A reader can’t understand why BFF was chosen, which matters when revisiting this decision under cost pressure (Impact)."</p>
+      </div>
+      <p><strong>8 minutes each direction.</strong> Reviewer speaks; reviewee listens and may ask brief clarifying questions only. Then swap. Keep to time so both get full feedback.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 5</div>
+  </div>
+</body>
+</html>

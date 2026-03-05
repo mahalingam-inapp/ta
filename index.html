@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Technical Architects Upskilling Programme | InApp</title>
+<style>
+  :root {
+    --primary: #ab1e23;
+    --secondary: #2B2D42;
+    --white: #FFFFFF;
+    --bg: #1a1c2e;
+    --surface: #22253a;
+    --border: rgba(255,255,255,0.08);
+    --text-muted: #9ca3af;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* ── Top Bar ─────────────────────────────────── */
+  #topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    background: var(--secondary);
+    border-bottom: 2px solid var(--primary);
+    flex-shrink: 0;
+    height: 58px;
+  }
+  #logo img, #logo svg { height: 36px; display: block; }
+  #topbar-title {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  #hamburger {
+    width: 36px; height: 36px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  #hamburger:hover { background: rgba(255,255,255,0.08); }
+  #hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  #hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  #hamburger.open span:nth-child(2) { opacity: 0; }
+  #hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ── Main Layout ──────────────────────────────── */
+  #main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── Slide Area ───────────────────────────────── */
+  #slideArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+  }
+  @media (min-width: 600px) {
+    #slideArea { padding: 16px 48px; }
+  }
+  @media (min-width: 900px) {
+    #slideArea { padding: 16px 64px; }
+  }
+
+  /* ── Nav Buttons ──────────────────────────────── */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s, opacity 0.2s;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(171,30,35,0.4);
+  }
+  .nav-btn:hover { background: #c42028; transform: translateY(-50%) scale(1.08); }
+  .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; transform: translateY(-50%) scale(1); }
+  #btnPrev { left: 6px; }
+  #btnNext { right: 6px; }
+  @media (min-width: 600px) {
+    #btnPrev { left: 10px; }
+    #btnNext { right: 10px; }
+  }
+
+  /* ── iframe wrapper (responsive, scales with viewport) ───────────────── */
+  #frameWrapper {
+    width: 100%;
+    max-width: 1024px;
+    max-height: calc(100vh - 180px);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    flex-shrink: 1;
+    min-height: 0;
+  }
+  #slideFrame {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+  }
+
+  /* ── Progress & Counter ───────────────────────── */
+  #bottomBar {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 1024px;
+    flex-shrink: 0;
+  }
+  @media (min-width: 600px) {
+    #bottomBar { margin-top: 12px; gap: 6px; }
+  }
+  #progressBar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  #progressFill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+  #counter {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  #slideTitle {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.03em;
+    font-style: italic;
+  }
+
+  /* ── Slide Menu (Drawer) ─────────────────────── */
+  #menuOverlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 99;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  #menuOverlay.open { opacity: 1; pointer-events: all; }
+  #menuDrawer {
+    position: fixed;
+    top: 0; right: -340px;
+    width: 320px; height: 100%;
+    background: var(--secondary);
+    border-left: 1px solid var(--border);
+    z-index: 100;
+    transition: right 0.3s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  #menuDrawer.open { right: 0; }
+  #menuHeader {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  #menuHeader h3 { font-size: 13px; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.08em; }
+  #menuClose {
+    background: none; border: none; color: var(--text-muted);
+    cursor: pointer; font-size: 18px; line-height: 1;
+    padding: 4px; border-radius: 4px;
+    transition: color 0.2s;
+  }
+  #menuClose:hover { color: var(--white); }
+  #menuSearch {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  #menuSearch input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: var(--white);
+    font-size: 12px;
+    outline: none;
+  }
+  #menuSearch input::placeholder { color: var(--text-muted); }
+  #menuSearch input:focus { border-color: var(--primary); }
+  #menuList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+  }
+  #menuList::-webkit-scrollbar { width: 4px; }
+  #menuList::-webkit-scrollbar-track { background: transparent; }
+  #menuList::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+  .menu-section {
+    padding: 8px 16px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .menu-item:hover { background: rgba(255,255,255,0.05); }
+  .menu-item.active {
+    background: rgba(171,30,35,0.15);
+    border-left-color: var(--primary);
+  }
+  .menu-item .slide-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 28px;
+    font-variant-numeric: tabular-nums;
+  }
+  .menu-item.active .slide-num { color: var(--primary); }
+  .menu-item .slide-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.35;
+  }
+  .menu-item.active .slide-label { color: var(--white); font-weight: 500; }
+  .menu-item .slide-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .badge-sep { background: var(--primary); color: white; }
+  .badge-lab { background: #1e5f74; color: white; }
+  .badge-day { background: rgba(171,30,35,0.3); color: #f87171; }
+  .badge-code { background: #14532d; color: white; }
+  .badge-demo { background: #0ea5e9; color: white; }
+
+  /* ── Keyboard hint ───────────────────────────── */
+  #keyHint {
+    position: fixed;
+    bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(43,45,66,0.9);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 1;
+    transition: opacity 1s;
+    pointer-events: none;
+  }
+  #keyHint.hidden { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div id="topbar">
+  <div id="logo">
+    <img src="assets/InApp-Logo-RGB-768x302.webp" alt="InApp" style="height:36px;width:auto;object-fit:contain"/>
+  </div>
+  <div id="topbar-title">Technical Architects Upskilling Programme</div>
+  <button id="hamburger" onclick="toggleMenu()" aria-label="Slide Index">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- Main -->
+<div id="main">
+  <div id="slideArea">
+    <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" title="Previous (←)">&#8592;</button>
+
+    <div id="frameWrapper">
+      <iframe id="slideFrame" src="" title="Slide"></iframe>
+    </div>
+
+    <button class="nav-btn" id="btnNext" onclick="navigate(1)" title="Next (→)">&#8594;</button>
+
+    <div id="bottomBar">
+      <div id="progressBar"><div id="progressFill"></div></div>
+      <div id="counter">— / —</div>
+      <div id="slideTitle"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Menu Overlay -->
+<div id="menuOverlay" onclick="toggleMenu()"></div>
+<div id="menuDrawer">
+  <div id="menuHeader">
+    <h3>Slide Index</h3>
+    <button id="menuClose" onclick="toggleMenu()">&#215;</button>
+  </div>
+  <div id="menuSearch">
+    <input type="text" id="searchInput" placeholder="Search slides…" oninput="filterMenu(this.value)"/>
+  </div>
+  <div id="menuList"></div>
+</div>
+
+<!-- Keyboard hint -->
+<div id="keyHint">Use ← → arrow keys to navigate</div>
+
+<script>
+const slides = [
+  // ── Master Opening ──────────────────────────────────────────────────────
+  { file: 'slides/slide-001.html', title: 'Cover', section: 'Programme Introduction' },
+  { file: 'slides/slide-002.html', title: 'Programme at a Glance', section: 'Programme Introduction' },
+  { file: 'slides/slide-002-core-practices.html', title: 'Core Practices for Next-Gen Architects', section: 'Programme Introduction' },
+  { file: 'slides/slide-003.html', title: 'The Case Study', section: 'Programme Introduction' },
+  { file: 'slides/slide-004.html', title: 'How to Read This Deck', section: 'Programme Introduction' },
+  { file: 'slides/slide-005.html', title: 'Assessment: How You\'ll Be Measured', section: 'Programme Introduction' },
+  { file: 'slides/slide-006.html', title: 'The Architecture Pack', section: 'Programme Introduction' },
+  // ── Week 1 Separator ───────────────────────────────────────────────────
+  { file: 'slides/slide-007.html', title: 'WEEK 1 — Architecture Foundations', section: 'Week 1', isSep: true },
+  // ── Day 1 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-008.html', title: 'DAY 1 — Architect Foundations & Problem Framing', section: 'Day 1', isDay: true },
+  { file: 'slides/slide-009.html', title: 'Pre-Programme Diagnostic Notice', section: 'Day 1' },
+  { file: 'slides/slide-010.html', title: 'What Is a Technical Architect?', section: 'Day 1' },
+  { file: 'slides/slide-011.html', title: "The Architect's Decision Rights", section: 'Day 1' },
+  { file: 'slides/slide-012.html', title: 'The Dual-Track Model', section: 'Day 1' },
+  { file: 'slides/slide-012-design-principles.html', title: 'Design Principles & SOLID', section: 'Day 1' },
+  { file: 'slides/slide-012-design-patterns.html', title: 'Design Patterns: What Architects Use', section: 'Day 1' },
+  { file: 'slides/slide-013.html', title: 'Discovery: Problem Framing', section: 'Day 1' },
+  { file: 'slides/slide-014.html', title: 'Risk Identification', section: 'Day 1' },
+  { file: 'slides/slide-015.html', title: 'NFR Taxonomy: FURPS+ and ISO 25010', section: 'Day 1' },
+  { file: 'slides/slide-016.html', title: 'Writing Measurable NFRs', section: 'Day 1' },
+  { file: 'slides/slide-017.html', title: 'C4 Model: Four Levels', section: 'Day 1' },
+  { file: 'slides/slide-018.html', title: 'C4 Context Diagram: Notation', section: 'Day 1' },
+  { file: 'slides/slide-019.html', title: '📋 LAB 1 Instructions', section: 'Day 1', isLab: true },
+  { file: 'slides/slide-020.html', title: 'Lab 1: Discovery Brief Template', section: 'Day 1', isLab: true },
+  { file: 'slides/slide-021.html', title: 'Lab 1: NFR Template (Reference)', section: 'Day 1', isLab: true },
+  { file: 'slides/slide-022.html', title: 'Day 1 Wrap & Checkpoint 1', section: 'Day 1' },
+  // ── Day 2 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-023.html', title: 'DAY 2 — Service Design & API Contracts', section: 'Day 2', isDay: true },
+  { file: 'slides/slide-024.html', title: 'Recap & Checkpoint 1 Feedback', section: 'Day 2' },
+  { file: 'slides/slide-025.html', title: 'DDD-lite: Why Bounded Contexts?', section: 'Day 2' },
+  { file: 'slides/slide-026.html', title: 'DDD-lite: Aggregates & Domain Events', section: 'Day 2' },
+  { file: 'slides/slide-027.html', title: 'Context Mapping Patterns', section: 'Day 2' },
+  { file: 'slides/slide-028.html', title: 'Sync vs. Async: The Decision Framework', section: 'Day 2' },
+  { file: 'slides/slide-028-monolith-microservices.html', title: 'Monolith vs Microservices: Decision Patterns', section: 'Day 2' },
+  { file: 'slides/slide-029.html', title: 'REST vs. gRPC vs. Event Streaming', section: 'Day 2' },
+  { file: 'slides/slide-030.html', title: 'API Contract Design with OpenAPI 3.x', section: 'Day 2' },
+  { file: 'slides/slide-031.html', title: 'Event Schema Design', section: 'Day 2' },
+  { file: 'slides/slide-032.html', title: 'ADRs: Why and How', section: 'Day 2' },
+  { file: 'slides/slide-033.html', title: '📋 LAB 2 Instructions', section: 'Day 2', isLab: true },
+  { file: 'slides/slide-034.html', title: 'Day 2 Wrap', section: 'Day 2' },
+  // ── Day 3 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-035.html', title: 'DAY 3 — Data Architecture Patterns', section: 'Day 3', isDay: true },
+  { file: 'slides/slide-036.html', title: 'Recap', section: 'Day 3' },
+  { file: 'slides/slide-037.html', title: 'DB-per-Service: The Principle', section: 'Day 3' },
+  { file: 'slides/slide-038.html', title: 'Polyglot Persistence', section: 'Day 3' },
+  { file: 'slides/slide-039.html', title: 'DB-per-Service Trade-offs', section: 'Day 3' },
+  { file: 'slides/slide-040.html', title: 'CQRS: Read/Write Separation', section: 'Day 3' },
+  { file: 'slides/slide-041.html', title: 'CQRS: Projections & Eventual Consistency', section: 'Day 3' },
+  { file: 'slides/slide-042.html', title: 'Saga Pattern: Choreography vs. Orchestration', section: 'Day 3' },
+  { file: 'slides/slide-043.html', title: 'The Outbox Pattern', section: 'Day 3' },
+  { file: 'slides/slide-044.html', title: 'Idempotency & Caching', section: 'Day 3' },
+  { file: 'slides/slide-045.html', title: '📋 LAB 3 Instructions', section: 'Day 3', isLab: true },
+  { file: 'slides/slide-046.html', title: 'Day 3 Wrap', section: 'Day 3' },
+  // ── Day 4 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-047.html', title: 'DAY 4 — Resilience & Integration Patterns', section: 'Day 4', isDay: true },
+  { file: 'slides/slide-048.html', title: 'Recap', section: 'Day 4' },
+  { file: 'slides/slide-049.html', title: 'The Resilience Mindset', section: 'Day 4' },
+  { file: 'slides/slide-050.html', title: 'Timeout Budgets', section: 'Day 4' },
+  { file: 'slides/slide-051.html', title: 'Retry with Jitter', section: 'Day 4' },
+  { file: 'slides/slide-052.html', title: 'Circuit Breakers', section: 'Day 4' },
+  { file: 'slides/slide-053.html', title: 'Bulkhead Isolation', section: 'Day 4' },
+  { file: 'slides/slide-054.html', title: 'Gateway and BFF Patterns', section: 'Day 4' },
+  { file: 'slides/slide-055.html', title: 'Gateway: Rate Limiting & Auth Offloading', section: 'Day 4' },
+  { file: 'slides/slide-056.html', title: 'Dependency Graphs & Blast Radius', section: 'Day 4' },
+  { file: 'slides/slide-057.html', title: '📋 LAB 4 Instructions', section: 'Day 4', isLab: true },
+  { file: 'slides/slide-058.html', title: 'Day 4 Wrap: Pre-Clinic Checklist', section: 'Day 4' },
+  // ── Day 5 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-059.html', title: 'DAY 5 — Design Review Clinic #1', section: 'Day 5', isDay: true },
+  { file: 'slides/slide-060.html', title: 'How Peer Review Works Today', section: 'Day 5' },
+  { file: 'slides/slide-061.html', title: 'Peer Review Rubric: Dimensions', section: 'Day 5' },
+  { file: 'slides/slide-062.html', title: '📋 PEER REVIEW ACTIVITY', section: 'Day 5', isLab: true },
+  { file: 'slides/slide-063.html', title: 'Giving Effective Feedback', section: 'Day 5' },
+  { file: 'slides/slide-064.html', title: '📋 VERBAL FEEDBACK EXCHANGE', section: 'Day 5', isLab: true },
+  { file: 'slides/slide-065.html', title: '📋 ADR COMPLETION SPRINT', section: 'Day 5', isLab: true },
+  { file: 'slides/slide-066.html', title: 'ADR Checklist', section: 'Day 5' },
+  { file: 'slides/slide-067.html', title: 'Cohort Debrief: Aggregate Scores', section: 'Day 5' },
+  { file: 'slides/slide-068.html', title: 'Week 2 Preview', section: 'Day 5' },
+  // ── Week 2 Separator ───────────────────────────────────────────────────
+  { file: 'slides/slide-069.html', title: 'WEEK 2 — Delivery Readiness', section: 'Week 2', isSep: true },
+  // ── Day 6 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-070.html', title: 'DAY 6 — Cloud Blueprint & Security', section: 'Day 6', isDay: true },
+  { file: 'slides/slide-071.html', title: 'Week 1 Aggregate Scores', section: 'Day 6' },
+  { file: 'slides/slide-072.html', title: 'Cloud Architecture vs. C4', section: 'Day 6' },
+  { file: 'slides/slide-072-deployment-options.html', title: 'On-Prem, Cloud & Hybrid Deployment', section: 'Day 6' },
+  { file: 'slides/slide-073.html', title: 'VPCs, Subnets & Availability Zones', section: 'Day 6' },
+  { file: 'slides/slide-074.html', title: 'Egress, Peering & Private Endpoints', section: 'Day 6' },
+  { file: 'slides/slide-075.html', title: 'IAM: Least Privilege & RBAC', section: 'Day 6' },
+  { file: 'slides/slide-076.html', title: 'Secrets Management & Environment Separation', section: 'Day 6' },
+  { file: 'slides/slide-077.html', title: 'Threat Modelling: STRIDE', section: 'Day 6' },
+  { file: 'slides/slide-077-owasp.html', title: 'OWASP & Secure Design Practices', section: 'Day 6' },
+  { file: 'slides/slide-078.html', title: 'Running a STRIDE Threat Model', section: 'Day 6' },
+  { file: 'slides/slide-079.html', title: '📋 LAB 6 Instructions', section: 'Day 6', isLab: true },
+  { file: 'slides/slide-080.html', title: 'Day 6 Wrap', section: 'Day 6' },
+  // ── Day 7 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-081.html', title: 'DAY 7 — Operability & Go-Live Readiness', section: 'Day 7', isDay: true },
+  { file: 'slides/slide-082.html', title: 'Recap', section: 'Day 7' },
+  { file: 'slides/slide-083.html', title: 'Observability vs. Monitoring', section: 'Day 7' },
+  { file: 'slides/slide-084.html', title: 'Structured Logging', section: 'Day 7' },
+  { file: 'slides/slide-085.html', title: 'Metrics: RED and USE Methods', section: 'Day 7' },
+  { file: 'slides/slide-086.html', title: 'Distributed Tracing', section: 'Day 7' },
+  { file: 'slides/slide-087.html', title: 'SLOs, SLIs & the Error Budget', section: 'Day 7' },
+  { file: 'slides/slide-088.html', title: 'Writing a Good SLO', section: 'Day 7' },
+  { file: 'slides/slide-089.html', title: 'Alerting Philosophy', section: 'Day 7' },
+  { file: 'slides/slide-090.html', title: 'Go-Live Readiness Framework', section: 'Day 7' },
+  { file: 'slides/slide-091.html', title: '📋 LAB 7 Instructions', section: 'Day 7', isLab: true },
+  { file: 'slides/slide-092.html', title: 'Day 7 Wrap', section: 'Day 7' },
+  // ── Day 8 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-093.html', title: 'DAY 8 — GenAI & LLM Integration', section: 'Day 8', isDay: true },
+  { file: 'slides/slide-094.html', title: 'Recap', section: 'Day 8' },
+  { file: 'slides/slide-095.html', title: 'GenAI in the Architecture Workflow', section: 'Day 8' },
+  { file: 'slides/slide-096.html', title: 'LLM Architecture Patterns', section: 'Day 8' },
+  { file: 'slides/slide-097.html', title: 'Prompt Engineering for Structured Tasks', section: 'Day 8' },
+  { file: 'slides/slide-098.html', title: 'Hallucination & Factual Risk', section: 'Day 8' },
+  { file: 'slides/slide-099.html', title: 'PII, Data Exposure & Compliance', section: 'Day 8' },
+  { file: 'slides/slide-100.html', title: 'Output Validation, Rate Limiting & Cost', section: 'Day 8' },
+  { file: 'slides/slide-101.html', title: '🔴 LIVE DEMO: LLM-Assisted ADR Drafting', section: 'Day 8' },
+  { file: 'slides/slide-102.html', title: '📋 LAB 8 Instructions', section: 'Day 8', isLab: true },
+  { file: 'slides/slide-103.html', title: 'Day 8 Wrap', section: 'Day 8' },
+  // ── Day 9 ──────────────────────────────────────────────────────────────
+  { file: 'slides/slide-104.html', title: 'DAY 9 — RAG Pipeline Construction', section: 'Day 9', isDay: true },
+  { file: 'slides/slide-105.html', title: 'Recap', section: 'Day 9' },
+  { file: 'slides/slide-106.html', title: 'Why RAG? The Context Window Problem', section: 'Day 9' },
+  { file: 'slides/slide-107.html', title: 'RAG Architecture Overview', section: 'Day 9' },
+  { file: 'slides/slide-108.html', title: 'Document Ingestion & Chunking', section: 'Day 9' },
+  { file: 'slides/slide-109.html', title: 'Embedding Models & Vector Stores', section: 'Day 9' },
+  { file: 'slides/slide-110.html', title: 'Retrieval: Similarity, Hybrid & Reranking', section: 'Day 9' },
+  { file: 'slides/slide-111.html', title: 'Generation & Context Injection', section: 'Day 9' },
+  { file: 'slides/slide-112.html', title: 'RAG Evaluation: Four Dimensions', section: 'Day 9' },
+  { file: 'slides/slide-113.html', title: 'When RAG Is Not the Right Choice', section: 'Day 9' },
+  { file: 'slides/slide-114.html', title: '📋 LAB 9 Instructions', section: 'Day 9', isLab: true },
+  { file: 'slides/slide-115.html', title: 'Day 9 Wrap', section: 'Day 9' },
+  // ── Day 10 ─────────────────────────────────────────────────────────────
+  { file: 'slides/slide-116.html', title: 'DAY 10 — Estimation, Planning & Capstone', section: 'Day 10', isDay: true },
+  { file: 'slides/slide-117.html', title: 'Day 10 Agenda & Capstone Schedule', section: 'Day 10' },
+  { file: 'slides/slide-118.html', title: 'Estimation: Why It\'s an Architecture Concern', section: 'Day 10' },
+  { file: 'slides/slide-119.html', title: 'WBS: Work Breakdown Structure', section: 'Day 10' },
+  { file: 'slides/slide-120.html', title: 'Milestone Gates & Critical Path', section: 'Day 10' },
+  { file: 'slides/slide-121.html', title: 'Capacity Modelling', section: 'Day 10' },
+  { file: 'slides/slide-122.html', title: '📋 LAB 10 Instructions', section: 'Day 10', isLab: true },
+  { file: 'slides/slide-123.html', title: 'Architecture Pack: Completeness Checklist', section: 'Day 10' },
+  { file: 'slides/slide-124.html', title: 'Capstone: What a Strong Presentation Covers', section: 'Day 10' },
+  { file: 'slides/slide-125.html', title: 'Capstone Scoring Rubric', section: 'Day 10' },
+  { file: 'slides/slide-126.html', title: '🎤 CAPSTONE PRESENTATIONS', section: 'Day 10', isLab: true },
+  { file: 'slides/slide-127.html', title: 'Programme Close', section: 'Day 10' },
+  { file: 'slides/slide-128.html', title: 'Thank You & Close', section: 'Day 10' },
+];
+
+let current = 0;
+
+const SLIDES_WITH_CODE = new Set([
+  'slides/slide-017.html', 'slides/slide-018.html', 'slides/slide-019.html', 'slides/slide-020.html',
+  'slides/slide-021.html', 'slides/slide-030.html', 'slides/slide-031.html', 'slides/slide-032.html',
+  'slides/slide-033.html', 'slides/slide-043.html', 'slides/slide-045.html', 'slides/slide-051.html',
+  'slides/slide-052.html', 'slides/slide-057.html', 'slides/slide-073.html', 'slides/slide-074.html',
+  'slides/slide-075.html', 'slides/slide-079.html', 'slides/slide-084.html', 'slides/slide-086.html',
+  'slides/slide-088.html', 'slides/slide-091.html', 'slides/slide-096.html', 'slides/slide-097.html',
+  'slides/slide-102.html', 'slides/slide-106.html', 'slides/slide-107.html', 'slides/slide-108.html',
+  'slides/slide-109.html', 'slides/slide-110.html', 'slides/slide-111.html', 'slides/slide-114.html',
+  'slides/slide-122.html'
+]);
+
+const SLIDES_WITH_DEMO = new Set([
+  'slides/slide-017.html', 'slides/slide-018.html', 'slides/slide-028.html', 'slides/slide-042.html',
+  'slides/slide-043.html', 'slides/slide-051.html', 'slides/slide-052.html', 'slides/slide-078.html',
+  'slides/slide-086.html', 'slides/slide-107.html'
+]);
+
+function load(idx) {
+  if (idx < 0 || idx >= slides.length) return;
+  current = idx;
+  const s = slides[idx];
+  document.getElementById('slideFrame').src = s.file;
+  document.getElementById('counter').textContent = `Slide ${idx + 1} of ${slides.length}`;
+  document.getElementById('slideTitle').textContent = s.title;
+  document.getElementById('progressFill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+  document.getElementById('btnPrev').disabled = (idx === 0);
+  document.getElementById('btnNext').disabled = (idx === slides.length - 1);
+  // Update active in menu
+  document.querySelectorAll('.menu-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+  // Scroll active item into view
+  const active = document.querySelector('.menu-item.active');
+  if (active) active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  history.replaceState(null, '', `?slide=${idx + 1}`);
+}
+
+function navigate(dir) { load(current + dir); }
+
+function buildMenu() {
+  const list = document.getElementById('menuList');
+  let lastSection = '';
+  slides.forEach((s, i) => {
+    if (s.section !== lastSection) {
+      const sec = document.createElement('div');
+      sec.className = 'menu-section';
+      sec.textContent = s.section;
+      sec.dataset.section = s.section;
+      list.appendChild(sec);
+      lastSection = s.section;
+    }
+    const item = document.createElement('div');
+    item.className = 'menu-item' + (i === current ? ' active' : '');
+    item.dataset.idx = i;
+    item.dataset.title = s.title.toLowerCase();
+    item.dataset.section = s.section.toLowerCase();
+    let badges = [];
+    if (s.isSep) badges.push('<span class="slide-badge badge-sep">Week</span>');
+    else if (s.isDay) badges.push('<span class="slide-badge badge-day">Day</span>');
+    else if (s.isLab) badges.push('<span class="slide-badge badge-lab">Lab</span>');
+    if (SLIDES_WITH_CODE.has(s.file)) badges.push('<span class="slide-badge badge-code">Code</span>');
+    if (SLIDES_WITH_DEMO.has(s.file)) badges.push('<span class="slide-badge badge-demo">Demo</span>');
+    const badge = badges.join('');
+    item.innerHTML = `<span class="slide-num">${String(i+1).padStart(2,'0')}</span><span class="slide-label">${s.title}</span>${badge}`;
+    item.onclick = () => { load(i); toggleMenu(); };
+    list.appendChild(item);
+  });
+}
+
+function filterMenu(q) {
+  const query = q.toLowerCase().trim();
+  document.querySelectorAll('.menu-item').forEach(el => {
+    const match = !query || el.dataset.title.includes(query) || el.dataset.section.includes(query);
+    el.style.display = match ? '' : 'none';
+  });
+  document.querySelectorAll('.menu-section').forEach(el => {
+    const sec = el.dataset.section.toLowerCase();
+    const hasVisible = [...document.querySelectorAll(`.menu-item[data-section="${el.dataset.section}"]`)]
+      .some(i => i.style.display !== 'none');
+    el.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+function toggleMenu() {
+  const drawer = document.getElementById('menuDrawer');
+  const overlay = document.getElementById('menuOverlay');
+  const btn = document.getElementById('hamburger');
+  const open = drawer.classList.toggle('open');
+  overlay.classList.toggle('open', open);
+  btn.classList.toggle('open', open);
+  if (open) document.getElementById('searchInput').focus();
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('searchInput') === document.activeElement) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); navigate(1); }
+  if (e.key === 'Escape') {
+    if (document.getElementById('menuDrawer').classList.contains('open')) toggleMenu();
+  }
+});
+
+// Init
+buildMenu();
+const startSlide = Math.max(0, Math.min((parseInt(new URLSearchParams(location.search).get('slide')) || 1) - 1, slides.length - 1));
+load(startSlide);
+
+// Hide keyboard hint
+setTimeout(() => document.getElementById('keyHint').classList.add('hidden'), 3500);
+</script>
+</body>
+</html>

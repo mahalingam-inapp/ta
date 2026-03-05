@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.b{fill:#e8e8ee;stroke:#2B2D42;stroke-width:2;rx:24}</style></defs>
+  <rect width="640" height="160" fill="#f7f7f9"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">Bounded contexts: clear boundaries, own model and language</text>
+  <ellipse cx="140" cy="95" rx="85" ry="45" class="b"/>
+  <text x="140" y="92" text-anchor="middle" class="txt">Ordering</text>
+  <ellipse cx="320" cy="95" rx="90" ry="45" class="b"/>
+  <text x="320" y="92" text-anchor="middle" class="txt">Inventory</text>
+  <ellipse cx="500" cy="95" rx="85" ry="45" class="b"/>
+  <text x="500" y="92" text-anchor="middle" class="txt">Payment</text>
+  <path d="M225 95 H295" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4"/>
+  <path d="M345 95 H415" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="320" y="145" text-anchor="middle" class="lbl">Each context has its own ubiquitous language and model</text>
+</svg>

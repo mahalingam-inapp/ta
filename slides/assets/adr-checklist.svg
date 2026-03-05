@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" width="640" height="140">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.row{fill:#f7f7f9;stroke:#e2e2ea}</style></defs>
+  <rect width="640" height="140" fill="#fff"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">ADR checklist: context, decision, status, consequences</text>
+  <rect x="80" y="38" width="480" height="24" class="row"/>
+  <text x="100" y="54" text-anchor="start" class="lbl">Title, context, decision, status</text>
+  <rect x="80" y="62" width="480" height="24" class="row"/>
+  <text x="100" y="78" text-anchor="start" class="lbl">Consequences, alternatives considered</text>
+  <rect x="80" y="86" width="480" height="24" class="row"/>
+  <text x="100" y="102" text-anchor="start" class="lbl">Stakeholders, review date</text>
+</svg>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>NFR Taxonomy: FURPS+ and ISO 25010</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/nfr-taxonomy.svg" alt="FURPS+ and ISO 25010 taxonomy"/>
+      </figure>
+      <h3>FURPS+ (Hewlett-Packard)</h3>
+      <ul class="bullets">
+        <li><strong>F</strong>unctionality — features and correctness</li>
+        <li><strong>U</strong>sability — ease of use, learnability, accessibility</li>
+        <li><strong>R</strong>eliability — availability, fault tolerance, recoverability</li>
+        <li><strong>P</strong>erformance — throughput, latency, resource use</li>
+        <li><strong>S</strong>upportability — maintainability, operability, installability</li>
+        <li><strong>+</strong> Design constraints, implementation (e.g. language, framework), interface (APIs, protocols), physical (hardware, deployment)</li>
+      </ul>
+      <h3>ISO 25010 quality model</h3>
+      <p>Broader quality model: functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability. Use it to check you haven’t missed a category. <strong>Often neglected in practice:</strong> operability (how do we run and debug it?), maintainability (how do we change it safely?), portability (can we move or scale it?). These drive infrastructure, logging, and deployment choices.</p>
+      <div class="card">
+        <h4>Why this matters for architecture</h4>
+        <p>NFRs are architectural drivers. A strict performance NFR may force caching or async processing; a reliability NFR may force redundancy and failover; a security NFR may force isolation or encryption. If NFRs are vague or missing, the architecture has no clear non-functional target and design decisions become subjective.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Private endpoint + NAT (concept)
+
+# Private endpoint — access S3/Secrets Manager from VPC without internet
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id       = aws_vpc.main.id
+  service_name = "com.amazonaws.eu-west-1.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids = [aws_route_table.private.id]
+}
+
+# NAT Gateway — outbound from private subnet (no direct internet to instances)
+resource "aws_nat_gateway" "main" {
+  allocation_id = aws_eip.nat.id
+  subnet_id     = aws_subnet.public_a.id
+}
+
+# Security group: allow only required ports/sources (e.g. LB → app 8080).

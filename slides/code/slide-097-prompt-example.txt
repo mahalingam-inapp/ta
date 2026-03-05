@@ -1,0 +1,18 @@
+# CRISPE + structured output example
+
+## System (role + capacity)
+You are an architect drafting an ADR. Output only valid markdown with the following sections.
+
+## Task (statement)
+Produce an ADR with: Title, Status, Context, Decision, Consequences, Alternatives Considered.
+Use the decision summary below. Do not include implementation code. Do not exceed 400 words.
+
+## Constraint (negative)
+Do not make up references or citations. Do not add sections not in the template.
+
+## Desired format (structured output)
+Respond with a JSON object: { "title": "...", "context": "...", "decision": "...", "consequences": "...", "alternatives": "..." }
+
+## Few-shot (optional)
+Example input: "We will use event streaming for order notifications."
+Example output: { "title": "ADR-001: Event streaming for orders", ... }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 10</span><h1>Capacity Modelling</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/capacity-modelling.svg" alt="Capacity: load vs latency"/>
+      </figure>
+      <p><strong>Capacity model inputs:</strong> <strong>Team composition</strong> — who is on the team (roles, count). <strong>Allocation</strong> — what % of their time is on this project (e.g. 80% for devs, 50% for a shared architect). <strong>Velocity</strong> — if you have historical velocity (e.g. story points per sprint), use it to calibrate; otherwise use estimated person-days from the WBS and assume a realistic utilisation. <strong>Ceremonies and overhead</strong> — meetings, leave, support — reduce effective capacity (e.g. assume 70–80% productive time).</p>
+      <p><strong>Output:</strong> Total person-days (or story points) available per sprint or phase. Example: "5 devs × 80% × 10 days × 0.75 utilisation = 30 person-days per sprint." That’s your capacity. Compare to the WBS effort estimate (demand). If demand is 40 person-days per sprint and capacity is 30, you have a gap — the work won’t fit without more people, less scope, or more time.</p>
+      <p><strong>Demand vs. capacity:</strong> The gap between WBS effort and team capacity is your delivery risk. Options: reduce scope (descope or phase), extend timeline, add capacity, or accept that some work will be late or not done. Make the gap visible and agree with stakeholders how to close it. Don’t assume "we’ll work harder" — that’s not a plan.</p>
+      <div class="card">
+        <h4>If demand exceeds capacity, the conversation is about scope, timeline, or capacity — not about working harder.</h4>
+        <p>Use the capacity model to have an honest discussion with stakeholders about what can be delivered by when.</p>
+      </div>
+      <div class="info-box">
+        <span class="icon">💡</span>
+        <span><strong>[REFLECTION]</strong> "Think of a project where the architecture was good but the delivery plan was unrealistic. What would a better estimation approach have changed?"</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 10</div>
+  </div>
+</body>
+</html>

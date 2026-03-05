@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-lab">
+    <div class="slide-header"><span class="day-tag">Lab 1 Reference</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-021-nfr.md" data-code-title="NFR template">Code</button><h1>NFR Template (Reference)</h1></div>
+    <div class="slide-body">
+      <table class="data-table" style="font-size: 11px;">
+        <thead><tr><th>ID</th><th>Quality Attribute</th><th>Target</th><th>Condition</th><th>Rationale</th><th>Acceptance Criterion</th></tr></thead>
+        <tbody>
+          <tr><td>NFR-1</td><td>Latency</td><td>&lt; 300 ms p95</td><td>500 RPS sustained</td><td>UX requirement</td><td>Load test passes</td></tr>
+        </tbody>
+      </table>
+      <p class="light" style="margin-top: 10px; font-size: 12px;">Checkpoint 1 rubric scoring criteria: measurability of Target, Condition, and Acceptance Criterion.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Lab 1 — NFR Template</div>
+  </div>
+
+  <template id="code-content" data-code-title="NFR template"># NFR Template (measurable)
+
+| ID    | Quality Attribute | Target       | Condition      | Rationale | Acceptance Criterion   |
+|-------|-------------------|-------------|-----------------|-----------|-------------------------|
+| NFR-1 | Latency           | &lt; 300 ms p95| 500 RPS sustained | UX       | Load test passes        |
+| NFR-2 | Availability      | 99.5%       | 28-day window   | SLA       | Uptime monitor         |
+| NFR-3 | Security          | …           | …               | …         | Penetration test pass  |
+
+- **Target:** measurable (number, %, threshold).
+- **Condition:** under what load or scenario.
+- **Acceptance Criterion:** how we verify (test, review, monitor).
+
+Checkpoint 1 rubric: measurability of Target, Condition, and Acceptance Criterion.
+</template>
+</body>
+</html>

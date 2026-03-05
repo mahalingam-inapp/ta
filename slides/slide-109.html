@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-109-embeddings.txt" data-code-title="Embedding + vector store">Code</button><h1>Embedding Models & Vector Stores</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/embedding-vector-store.svg" alt="Embedding and vector store"/>
+      </figure>
+      <p><strong>Embedding:</strong> A model turns text into a fixed-size vector (list of numbers) that captures semantic meaning — similar meanings end up with similar vectors. You can then find "nearest" chunks to a query by comparing vectors (e.g. cosine similarity). Quality of retrieval depends heavily on the embedding model and how well it matches your domain and language.</p>
+      <p><strong>Models:</strong> <strong>OpenAI</strong> text-embedding-3-small or -large — good quality, API-based, cost per token. <strong>Open-source</strong> (e.g. BGE, E5, all-MiniLM) — run yourself or via a provider; often cheaper at scale and can be fine-tuned. Choose based on cost, latency, and whether you need to keep data on-prem. Benchmark on a sample of your queries and docs.</p>
+      <p><strong>Dimension:</strong> Embedding dimension (e.g. 384, 1536) affects richness and storage. Higher dimension can capture more nuance but increases storage and compute for similarity search. Many models offer a smaller-dimension option (e.g. 256) for speed; test whether quality is acceptable for your use case.</p>
+      <p><strong>Vector stores:</strong> <strong>Pinecone</strong>, <strong>Weaviate</strong>, <strong>Qdrant</strong> — managed or self-hosted vector DBs with similarity search. <strong>pgvector</strong> — PostgreSQL extension; good if you already use Postgres. <strong>FAISS</strong> — In-process library; good for smaller indices or prototypes. Choose based on scale, latency, and ops preference. The embedding model and store should be compatible (dimensions, distance metric).</p>
+      <div class="card">
+        <h4>Choose embedding model and vector store as a matched pair.</h4>
+        <p>Dimension and distance metric must align; document your choices in the RAG ADR.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="Embedding + vector store"># Embedding + vector store (concept)
+
+embedding:
+  model: text-embedding-3-small   # or open-source: BGE, E5, all-MiniLM
+  dimension: 1536
+  # Match dimension to vector store.
+
+vector_store:
+  type: pgvector   # or: pinecone | weaviate | qdrant | faiss
+  distance_metric: cosine   # or dot product
+  index_type: ivfflat   # or hnsw for pgvector
+
+# Embedding model and store must agree on dimension and metric.
+# Document choices in RAG ADR.
+</template>
+</body>
+</html>

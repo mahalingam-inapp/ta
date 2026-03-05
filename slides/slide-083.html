@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 7</span><h1>Observability vs. Monitoring</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/observability-vs-monitoring.svg" alt="Observability: logs, metrics, traces"/>
+      </figure>
+      <h3>Monitoring</h3>
+      <ul class="bullets">
+        <li>Checking for known failure modes using dashboards and alerts on metrics you already collect (e.g. "CPU &gt; 80%", "error rate &gt; 1%").</li>
+        <li>Good for "is the system in a state we expected to check for?" Assumes you thought of the failure mode in advance.</li>
+      </ul>
+      <h3>Observability</h3>
+      <ul class="bullets">
+        <li>The ability to understand system behaviour from its outputs (logs, metrics, traces) by asking new questions you did not necessarily anticipate.</li>
+        <li>When something unexpected happens, can you drill in, correlate, and debug? Requires emitting the right signals (structured logs, metrics, trace IDs) so you can investigate unknown failures. "Can I ask new questions?" is the test.</li>
+      </ul>
+      <h3>Three pillars</h3>
+      <ul class="bullets">
+        <li><strong>Logs</strong> — Event-oriented records (request started, error, DB call). Must be structured (e.g. JSON) and include correlation IDs so you can follow a request across services.</li>
+        <li><strong>Metrics</strong> — Numeric aggregates over time (rate, latency, error count). Good for dashboards and alerts.</li>
+        <li><strong>Traces</strong> — The path of a request through the system (spans per service or call). Good for latency and dependency chains. Design for all three from the start; retrofitting is painful.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>You cannot observe a system you did not design for observability. If you do not emit correlation IDs, structured logs, and traces, you will not debug cross-service or rare failures effectively. Build observability into the design.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 7</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAG Pipeline — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .step { margin-bottom: 12px; padding: 10px 12px; background: #21262d; border-radius: 6px; font-size: 12px; border-left: 3px solid #30363d; }
+    .step.done { border-left-color: #238636; }
+    .step strong { color: #58a6ff; }
+    input[type="text"] { width: 100%; max-width: 320px; padding: 8px; background: #161b22; border: 1px solid #30363d; border-radius: 4px; color: #e6edf3; font-size: 12px; margin-top: 4px; }
+    .chunks { font-size: 11px; color: #8b949e; margin-top: 6px; }
+    .chunks.good { color: #3fb950; }
+    .chunks.bad { color: #f85149; }
+    button { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 600; font-size: 12px; cursor: pointer; background: #238636; color: #fff; margin-right: 8px; margin-top: 8px; }
+    button:hover { background: #2ea043; }
+    button.secondary { background: #21262d; color: #e6edf3; }
+    .answer { margin-top: 12px; padding: 12px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; font-size: 12px; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <h2>RAG: Query → embed → vector search → prompt → generate</h2>
+  <div class="step" id="s1"><strong>1. Query</strong><br/><input type="text" id="query" placeholder="e.g. What is the refund policy?" value="What is the refund policy?"/></div>
+  <div class="step" id="s2"><strong>2. Embed query</strong> → vector</div>
+  <div class="step" id="s3"><strong>3. Vector search (top-K)</strong><div class="chunks" id="chunks">—</div></div>
+  <div class="step" id="s4"><strong>4. Build prompt</strong> [instruction] + [chunks] + [query]</div>
+  <div class="step" id="s5"><strong>5. LLM</strong> → answer</div>
+  <div class="controls">
+    <button type="button" id="btnRun">Run pipeline</button>
+    <button type="button" class="secondary" id="btnToggle">Retrieval: Good</button>
+  </div>
+  <div class="answer" id="answer">Click "Run pipeline". Toggle "Retrieval" to see good vs bad chunks → impact on answer.</div>
+  <script>
+    (function() {
+      var goodChunks = ['Refunds are allowed within 30 days. Contact support with order ID.', 'Policy: full refund if item unused and in original packaging.'];
+      var badChunks = ['Our office hours are 9–5.', 'The product ships in 2–3 days.'];
+      var goodRetrieval = true;
+      var queryEl = document.getElementById('query');
+      var chunksEl = document.getElementById('chunks');
+      var answerEl = document.getElementById('answer');
+      function run() {
+        for (var i = 1; i <= 5; i++) document.getElementById('s' + i).classList.remove('done');
+        setTimeout(function() { document.getElementById('s1').classList.add('done'); }, 100);
+        setTimeout(function() { document.getElementById('s2').classList.add('done'); }, 300);
+        setTimeout(function() {
+          document.getElementById('s3').classList.add('done');
+          var chunks = goodRetrieval ? goodChunks : badChunks;
+          chunksEl.textContent = 'Retrieved: "' + chunks.join('" | "') + '"';
+          chunksEl.className = 'chunks ' + (goodRetrieval ? 'good' : 'bad');
+        }, 500);
+        setTimeout(function() { document.getElementById('s4').classList.add('done'); }, 700);
+        setTimeout(function() {
+          document.getElementById('s5').classList.add('done');
+          answerEl.textContent = goodRetrieval
+            ? 'Answer (from context): Refunds are allowed within 30 days. Contact support with your order ID. See refund policy for full terms.'
+            : 'Answer (from context): The retrieved chunks do not contain refund policy. Say "not in context" or improve retrieval.';
+        }, 900);
+      }
+      document.getElementById('btnRun').onclick = run;
+      document.getElementById('btnToggle').onclick = function() {
+        goodRetrieval = !goodRetrieval;
+        this.textContent = 'Retrieval: ' + (goodRetrieval ? 'Good' : 'Bad');
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Circuit Breaker — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 16px;
+      min-height: 100vh;
+    }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .state-machine {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .state {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      transition: all 0.25s;
+    }
+    .state.inactive { opacity: 0.4; background: #21262d !important; color: #8b949e; }
+    .state.active { opacity: 1; box-shadow: 0 0 0 3px #58a6ff; transform: scale(1.08); }
+    .state.closed { background: #238636; color: #fff; }
+    .state.open { background: #da3633; color: #fff; }
+    .state.halfopen { background: #9e6a03; color: #fff; }
+    .arrow { font-size: 18px; color: #8b949e; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      background: #21262d;
+      color: #e6edf3;
+    }
+    button:hover { background: #30363d; }
+    button.primary { background: #238636; color: #fff; }
+    button.primary:hover { background: #2ea043; }
+    button.danger { background: #da3633; color: #fff; }
+    button.danger:hover { background: #f85149; }
+    .log {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      font-family: 'Consolas', monospace;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .log div { margin-bottom: 4px; }
+    .log .success { color: #3fb950; }
+    .log .fail { color: #f85149; }
+    .log .state { color: #58a6ff; }
+    .stats { font-size: 11px; color: #8b949e; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Circuit Breaker — State machine</h2>
+  <p class="stats">Failures in window: <strong id="failCount">0</strong> / 3 → Open. Half-Open allows 1 probe.</p>
+  <div class="state-machine">
+    <span class="state closed" id="sClosed">Closed</span>
+    <span class="arrow">→</span>
+    <span class="state open" id="sOpen">Open</span>
+    <span class="arrow">→</span>
+    <span class="state halfopen" id="sHalfOpen">Half-Open</span>
+  </div>
+  <div class="controls">
+    <button class="primary" id="btnSend">Send request</button>
+    <button class="danger" id="btnFail">Simulate failure</button>
+    <button id="btnWait">Wait (→ Half-Open)</button>
+    <button id="btnReset">Reset</button>
+  </div>
+  <div class="log" id="log"></div>
+
+  <script>
+    const FAIL_THRESHOLD = 3;
+    const OPEN_TIMEOUT_MS = 3000;
+    let state = 'closed';
+    let failures = 0;
+    let openAt = 0;
+    const $ = id => document.getElementById(id);
+    const logEl = $('log');
+
+    function log(msg, type = '') {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function setState(s) {
+      state = s;
+      ['sClosed', 'sOpen', 'sHalfOpen'].forEach((id, i) => {
+        const el = $(id);
+        const names = ['closed', 'open', 'halfopen'];
+        el.classList.toggle('active', names[i] === s);
+        el.classList.toggle('inactive', names[i] !== s);
+      });
+      $('failCount').textContent = state === 'closed' ? failures : '-';
+      log(`State → ${s}`, 'state');
+    }
+
+    function sendRequest() {
+      if (state === 'open') {
+        log('Request rejected (circuit open)', 'fail');
+        return;
+      }
+      if (state === 'halfopen') {
+        const fail = $('btnFail').dataset.on === '1';
+        if (fail) {
+          log('Request failed → back to Open', 'fail');
+          setState('open');
+          openAt = Date.now();
+        } else {
+          log('Request succeeded → Closed', 'success');
+          failures = 0;
+          setState('closed');
+        }
+        return;
+      }
+      const fail = $('btnFail').dataset.on === '1';
+      if (fail) {
+        failures++;
+        log(`Request failed (${failures}/${FAIL_THRESHOLD})`, 'fail');
+        if (failures >= FAIL_THRESHOLD) {
+          log('Threshold reached → Open', 'state');
+          setState('open');
+          openAt = Date.now();
+        }
+      } else {
+        log('Request succeeded', 'success');
+        failures = 0;
+      }
+    }
+
+    function toggleFailure() {
+      const btn = $('btnFail');
+      const on = btn.dataset.on !== '1';
+      btn.dataset.on = on ? '1' : '0';
+      btn.textContent = on ? 'Simulate failure (ON)' : 'Simulate failure';
+      btn.classList.toggle('danger', on);
+    }
+
+    function waitThenHalfOpen() {
+      if (state !== 'open') {
+        log('Wait only works when circuit is Open. Turn on "Simulate failure", send 3 requests, then click Wait.', 'state');
+        return;
+      }
+      log('After wait → Half-Open (probe)', 'state');
+      setState('halfopen');
+    }
+
+    function reset() {
+      logEl.innerHTML = '';
+      state = 'closed';
+      failures = 0;
+      $('btnFail').dataset.on = '0';
+      $('btnFail').textContent = 'Simulate failure';
+      $('btnFail').classList.remove('danger');
+      setState('closed');
+      log('Reset', 'state');
+    }
+
+    $('btnSend').onclick = sendRequest;
+    $('btnFail').onclick = toggleFailure;
+    $('btnWait').onclick = waitThenHalfOpen;
+    $('btnReset').onclick = reset;
+    setState('closed');
+    log('Click "Send request". Toggle "Simulate failure" to cause failures → Open → Wait → Half-Open.', 'state');
+  </script>
+</body>
+</html>

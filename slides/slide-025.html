@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 2</span><h1>DDD-lite: Why Bounded Contexts?</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/bounded-contexts.svg" alt="Bounded contexts with clear boundaries"/>
+      </figure>
+      <h3>The problem</h3>
+      <ul class="bullets">
+        <li>When many teams share one big "domain model", it becomes tangled — everyone adds fields and behaviour for their use case.</li>
+        <li>The same word (e.g. "Order", "Customer") means different things to different teams → bugs, rework, long arguments.</li>
+        <li>Bounded contexts fix this by making boundaries explicit.</li>
+      </ul>
+      <h3>Bounded Context (DDD)</h3>
+      <ul class="bullets">
+        <li>An explicit boundary within which a <strong>domain model</strong> and its terminology apply consistently.</li>
+        <li>Inside the boundary: one team (or cohesive group) owns the model.</li>
+        <li>Across boundaries: communicate via well-defined contracts (APIs, events), not shared DBs or identical types.</li>
+        <li>Example: "Ordering" owns the order during checkout; "Fulfillment" owns it for picking/shipping; "Finance" for billing. Same real-world order, different representation per context.</li>
+      </ul>
+      <h3>Ubiquitous Language</h3>
+      <ul class="bullets">
+        <li>Within one bounded context, the same term means the same thing.</li>
+        <li>"Order" in Ordering = "cart + payment intent"; in Fulfillment = "shipment request with items and address".</li>
+        <li>Language is ubiquitous <em>inside</em> the context, not across the whole company. Reduces ambiguity and aligns code with business language.</li>
+      </ul>
+      <div class="info-box">
+        <span class="icon">🗳️</span>
+        <span><strong>[POLL]</strong> "Have you ever seen two teams arguing because they used the same term to mean different things?" (Yes / No / Yes, and it caused a production incident)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 2</div>
+  </div>
+</body>
+</html>

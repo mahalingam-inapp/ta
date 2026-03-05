@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 8</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-097-prompt-example.txt" data-code-title="Prompt example (CRISPE)">Code</button><h1>Prompt Engineering for Structured Tasks</h1></div>
+    <div class="slide-body">
+      <p><strong>CRISPE (one prompt-design framework):</strong> <strong>C</strong>apacity (what can the model do?), <strong>R</strong>ole (e.g. "You are an architect drafting an ADR"), <strong>I</strong>nsight (context: the decision, the constraints), <strong>S</strong>tatement (the exact task: "Produce an ADR with the following sections..."), <strong>P</strong>ersonality (tone: e.g. concise, professional), <strong>E</strong>xperiment (iterate: try different phrasings and evaluate). Use it to structure prompts so they’re complete and repeatable.</p>
+      <p><strong>Structured output:</strong> Ask explicitly for a format the application can parse: e.g. "Respond with a JSON object with keys: title, context, decision, consequences" or "Respond with a markdown table with columns A, B, C". Avoid open-ended prose when you need to consume the output programmatically or when you want to reduce hallucination (constrained format reduces drift).</p>
+      <p><strong>Few-shot prompting</strong> — Include one or more examples of the desired input→output format in the prompt (e.g. "Example: Input: ... Output: ..."). The model tends to follow the pattern. Use 1–3 examples; more can help but uses context. Especially useful for consistent structure (e.g. ADR sections, table layout).</p>
+      <p><strong>Negative constraints</strong> — State what the LLM must not do: e.g. "Do not include implementation code", "Do not make up references", "Do not exceed 200 words". Reduces common failure modes. Combine with positive instructions for best results.</p>
+      <p>In session we’ll show a full worked example: a prompt that takes a short requirements paragraph and produces an ADR draft, with the template and constraints embedded in the prompt.</p>
+      <div class="card">
+        <h4>Skill files and rules</h4>
+        <p>Storing prompts and ADR templates in <strong>skill files</strong> or <strong>rules</strong> (e.g. <code>.cursor/rules</code>, <code>SKILL.md</code>) keeps them consistent and reusable — so every architect (and every AI session) uses the same standards.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 8</div>
+  </div>
+
+  <template id="code-content" data-code-title="Prompt example (CRISPE)"># CRISPE + structured output example
+
+## System (role + capacity)
+You are an architect drafting an ADR. Output only valid markdown with the following sections.
+
+## Task (statement)
+Produce an ADR with: Title, Status, Context, Decision, Consequences, Alternatives Considered.
+Use the decision summary below. Do not include implementation code. Do not exceed 400 words.
+
+## Constraint (negative)
+Do not make up references or citations. Do not add sections not in the template.
+
+## Desired format (structured output)
+Respond with a JSON object: { "title": "...", "context": "...", "decision": "...", "consequences": "...", "alternatives": "..." }
+
+## Few-shot (optional)
+Example input: "We will use event streaming for order notifications."
+Example output: { "title": "ADR-001: Event streaming for orders", ... }
+</template>
+</body>
+</html>

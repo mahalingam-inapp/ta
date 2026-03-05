@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-106-rag-prompt.txt" data-code-title="Minimal RAG prompt">Code</button><h1>Why RAG? The Context Window Problem</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/rag-context-window.svg" alt="Context window: retrieve relevant chunks into prompt"/>
+      </figure>
+      <ul class="bullets">
+        <li>LLMs only "know" what was in their training data and what you put in the current prompt (the context window). They do not have live access to your internal docs, knowledge base, or recent data. To get answers grounded in your own documents, you must bring that information into the context.</li>
+        <li>The context window is finite (e.g. 128K tokens). You cannot stuff thousands of pages into every request; it does not scale (cost, latency, and often worse accuracy when the relevant part is buried in noise). You need a way to select only the relevant parts of your corpus for each query.</li>
+        <li>When the LLM is asked about things not in its training data or not clearly in the prompt, it tends to hallucinate more — plausible-sounding but wrong answers. For document-grounded QA, you want answers supported by retrieved text, not invented.</li>
+      </ul>
+      <h3>RAG (Retrieval-Augmented Generation)</h3>
+      <ul class="bullets">
+        <li>At query time: <strong>retrieve</strong> only the most relevant chunks from your document store (e.g. by semantic similarity or keyword + semantic), then <strong>inject</strong> those chunks into the prompt and ask the LLM to answer using them.</li>
+        <li>The model is "augmented" with your data for that query. You get answers grounded in your documents and can cite sources.</li>
+        <li>RAG trades some latency (retrieval + longer prompt) for accuracy and scalability over large corpora.</li>
+      </ul>
+      <div class="card">
+        <h4>Key point</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>RAG trades latency for accuracy and scale. It is the right trade-off for document-grounded QA over a large or changing knowledge base.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="Minimal RAG prompt"># Minimal RAG prompt (context injection)
+
+# 1. Retrieve: top-K chunks for query (vector or hybrid + rerank).
+# 2. Build prompt:
+
+"You are a helpful assistant. Answer only using the context below.
+If the answer is not in the context, say so.
+
+Context:
+---
+[chunk 1]
+[chunk 2]
+...
+---
+
+Question: {user_query}"
+
+# 3. Send to LLM. Verify citations match retrieved chunks.
+# RAG trades latency (retrieval + longer prompt) for accuracy and scale.
+</template>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+  <script src="code-modal.js"></script>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><button type="button" class="code-tag" data-code-inline="code-content" data-code-src="code/slide-111-prompt-injection.txt" data-code-title="RAG prompt structure">Code</button><h1>Generation & Context Injection</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/generation-context-injection.svg" alt="Generation and context injection"/>
+      </figure>
+      <p><strong>Prompt structure:</strong> Build the prompt as [System instruction] + [Retrieved chunks] + [User query]. The system instruction sets the behaviour (e.g. "You are a helpful assistant. Answer only using the provided context."). The retrieved chunks are the context the model should use. The user query is the actual question. Clearly delimit chunks (e.g. with labels or "Source 1:", "Source 2:") so the model can refer to them and you can verify citations.</p>
+      <p><strong>Instruction for grounding:</strong> Explicitly tell the model to answer only from the provided context and to say "I don’t know" or "This is not in the context" when the answer isn’t there. Reduces hallucination. Optionally ask for citations (e.g. "Cite which source(s) support your answer") so you can check that the model isn’t making things up.</p>
+      <p><strong>Prompt length:</strong> Retrieved chunks consume tokens. Leave enough room in the context window for the model’s response. If you retrieve too many or too long chunks, you may hit the limit or leave no space for a coherent answer. Tune chunk count and size (and model context window) so the full prompt fits and the answer has space.</p>
+      <p><strong>Grounding and citations:</strong> If the model cites sources (e.g. "Source 2"), verify that the cited source actually contains the claimed information. Incorrect citations are a form of hallucination. In evaluation, check faithfulness and, if you use citations, that they match the retrieved chunks.</p>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+
+  <template id="code-content" data-code-title="RAG prompt structure"># RAG prompt structure (context injection)
+
+system_instruction = """
+You are a helpful assistant. Answer ONLY using the provided context.
+If the answer is not in the context, say "This is not in the provided context."
+Cite which source(s) support your answer (e.g. Source 1, Source 2).
+"""
+
+# Build prompt:
+prompt = system_instruction + "\n\n--- Context ---\n"
+for i, chunk in enumerate(retrieved_chunks, 1):
+    prompt += f"\nSource {i}:\n{chunk.text}\n"
+prompt += "\n--- Question ---\n" + user_query
+
+# Clearly delimit chunks so model can cite and you can verify.
+# Leave enough context window for the model's response.
+</template>
+</body>
+</html>

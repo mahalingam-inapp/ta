@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>CQRS: Projections & Eventual Consistency</h1></div>
+    <div class="slide-body">
+      <figure class="slide-figure">
+        <img src="assets/cqrs-projections.svg" alt="CQRS projections and eventual consistency"/>
+      </figure>
+      <p><strong>Projections</strong> are the code that consumes events from the write side and updates the read model. When "OrderPlaced" is published, a projection might insert or update a row in the "OrderList" read table. Projections run asynchronously (e.g. from a message queue or event log), so the read model lags behind the write model. The flow is: write side persists and publishes events → event store or broker → projection(s) consume and update read model(s) → query handlers read from the read model.</p>
+      <p><strong>Eventual consistency:</strong> The read model is eventually consistent with the write model. The lag might be milliseconds or seconds (or more under load). You must decide: how much lag is acceptable for each use case? If a user places an order and immediately opens "My orders", is it acceptable if the new order appears after a short delay? Document the expected consistency window and any UX handling (e.g. "optimistic update" in the UI).</p>
+      <p><strong>Versioning projections:</strong> When the read model schema or the event schema changes, you need a strategy. Options: (1) New projection version that writes to a new table or schema, then migrate; (2) Projections that handle multiple event versions and map to the current read schema; (3) Rebuild the read model from the event store (if you have one). Plan for backward-compatible event evolution so old and new projections can coexist during rollout.</p>
+      <div class="info-box">
+        <span class="icon">🖊️</span>
+        <span><strong>[WHITEBOARD]</strong> "Map the CQRS write-to-read flow for one use case in the case study — 5 min, pairs." Share back one pair's diagram.</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Embedding + vector store (concept)
+
+embedding:
+  model: text-embedding-3-small   # or open-source: BGE, E5, all-MiniLM
+  dimension: 1536
+  # Match dimension to vector store.
+
+vector_store:
+  type: pgvector   # or: pinecone | weaviate | qdrant | faiss
+  distance_metric: cosine   # or dot product
+  index_type: ivfflat   # or hnsw for pgvector
+
+# Embedding model and store must agree on dimension and metric.
+# Document choices in RAG ADR.

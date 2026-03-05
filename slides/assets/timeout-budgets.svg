@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" width="640" height="140">
+  <defs><style>.txt{font:600 12px 'Segoe UI',sans-serif;fill:#1a1c2e}.lbl{font:10px 'Segoe UI',sans-serif;fill:#6b7280}.bar{fill:#238636;stroke:#1a5c28}.bar2{fill:#388bfd}.bar3{fill:#9e6a03}</style></defs>
+  <rect width="640" height="140" fill="#f7f7f9"/>
+  <text x="320" y="22" text-anchor="middle" class="txt">Timeout budget: allocate from total (e.g. 200ms) to each hop</text>
+  <rect x="60" y="45" width="120" height="44" class="bar" rx="4"/>
+  <text x="120" y="72" text-anchor="middle" fill="#fff" font-size="11">Gateway 100ms</text>
+  <rect x="200" y="45" width="100" height="44" class="bar2" rx="4"/>
+  <text x="250" y="72" text-anchor="middle" fill="#fff" font-size="11">Service 80ms</text>
+  <rect x="320" y="45" width="80" height="44" class="bar3" rx="4"/>
+  <text x="360" y="72" text-anchor="middle" fill="#fff" font-size="11">DB 50ms</text>
+  <text x="320" y="115" text-anchor="middle" class="lbl">Total budget 200ms; each layer gets a share so sum does not exceed</text>
+</svg>

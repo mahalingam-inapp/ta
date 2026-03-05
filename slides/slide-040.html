@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 3</span><h1>CQRS: Read/Write Separation</h1></div>
+    <div class="slide-body">
+      <h3>CQRS (Command Query Responsibility Segregation)</h3>
+      <figure class="slide-figure">
+        <img src="assets/cqrs-read-write.svg" alt="CQRS: write model and read model(s) with events"/>
+      </figure>
+      <ul class="bullets">
+        <li>Separate <strong>models</strong> for writing and reading.</li>
+        <li>Write side: commands (e.g. "Place order"), updates a write-optimised, consistent model.</li>
+        <li>Read side: built from events or data projected into a read-optimised, often denormalised form (read model).</li>
+        <li>"How do I display the order list?" → read model; "place an order" → write model, then read model updated asynchronously.</li>
+      </ul>
+      <h3>When to use CQRS</h3>
+      <ul class="bullets">
+        <li><strong>Read/write ratio very asymmetric</strong> — Many more reads than writes, complex read patterns (joins, filters, sorts).</li>
+        <li><strong>Query requirements differ from write requirements</strong> — Writes normalised and consistent; you need denormalised views or multiple views for different UIs.</li>
+        <li><strong>Audit or event sourcing</strong> — Clear history of what happened; read model derived from that.</li>
+        <li>Do not use CQRS by default; it adds complexity (eventual consistency, projection logic, more moving parts).</li>
+      </ul>
+      <ul class="bullets">
+        <li><strong>Write model</strong> — Normalised, enforces invariants, single source of truth for writes. Optimised for consistency and correctness.</li>
+        <li><strong>Read model (projection)</strong> — Denormalised, shaped for queries (e.g. one table per screen or report). Updated asynchronously from write-side events; may be eventually consistent (seconds or minutes behind).</li>
+      </ul>
+      <div class="card">
+        <h4>Not a default</h4>
+        <ul class="bullets" style="margin: 0; padding-left: 1.2em;">
+          <li>CQRS adds operational and conceptual cost. In your ADR, justify why (e.g. "order history is read 100× more than written and we need complex filters"). If one read model and one write path are enough, skip CQRS.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 3</div>
+  </div>
+</body>
+</html>

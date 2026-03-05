@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 1</span><h1>Design Patterns: What Architects Use</h1></div>
+    <div class="slide-body">
+      <p class="intro-text">Design patterns are reusable solutions to recurring problems. You choose and apply them; document the choice in ADRs when it affects the architecture.</p>
+      <h3>Creational</h3>
+      <ul class="bullets">
+        <li><strong>Factory / Abstract Factory</strong> — Encapsulate object creation; vary implementation without changing callers.</li>
+        <li><strong>Singleton</strong> — Single instance (use sparingly; often a smell in distributed systems).</li>
+        <li><strong>Builder</strong> — Construct complex objects step by step with a fluent API.</li>
+      </ul>
+      <h3>Structural</h3>
+      <ul class="bullets">
+        <li><strong>Adapter</strong> — Wrap an incompatible interface for your code.</li>
+        <li><strong>Facade</strong> — Simple interface to a complex subsystem.</li>
+        <li><strong>Proxy</strong> — Stand-in (lazy load, access control, remoting).</li>
+        <li><strong>Decorator</strong> — Add behaviour by wrapping; open/closed in practice.</li>
+      </ul>
+      <h3>Behavioural</h3>
+      <ul class="bullets">
+        <li><strong>Strategy</strong> — Interchangeable algorithms; inject behaviour.</li>
+        <li><strong>Observer</strong> — Notify dependents when state changes (events).</li>
+        <li><strong>Command</strong> — Encapsulate a request as an object (undo, queues).</li>
+        <li><strong>Template Method</strong> — Skeleton algorithm with steps overridden by subclasses.</li>
+      </ul>
+      <h3>Architectural</h3>
+      <ul class="bullets">
+        <li><strong>Layered</strong> — Presentation → business → data; clear boundaries.</li>
+        <li><strong>Hexagonal (Ports & Adapters)</strong> — Core domain with ports; adapters for UI, DB, external APIs; core independent of infrastructure.</li>
+        <li>Decomposition (monolith vs microservices) and integration patterns (Gateway, BFF, Saga) covered on later days.</li>
+      </ul>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 1</div>
+  </div>
+</body>
+</html>

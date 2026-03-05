@@ -1,0 +1,7 @@
+# Lab 4 — Reference code
+
+Resilience & integration:
+  • Timeout, retry, circuit breaker → code/slide-051-retry.yaml, slide-052-circuit.yaml
+  • Gateway & BFF → slides 054, 055
+
+Document timeout propagation, retry policy, and circuit breaker choices in ADRs.

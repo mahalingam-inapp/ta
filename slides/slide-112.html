@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <div class="slide slide-concept">
+    <div class="slide-header"><span class="day-tag">Day 9</span><h1>RAG Evaluation: Four Dimensions</h1></div>
+    <div class="slide-body">
+      <p>Evaluate RAG on four dimensions so you can tell whether failure is due to retrieval or generation, and fix the right part:</p>
+      <figure class="slide-figure">
+        <img src="assets/rag-evaluation.svg" alt="RAG evaluation dimensions"/>
+      </figure>
+      <ul class="bullets">
+        <li><strong>Faithfulness</strong> — Is the answer supported by the retrieved context? Or is the LLM adding or inventing claims not in the chunks? Low faithfulness means hallucination or overreach; fix with better instructions ("answer only from context") or better retrieval so the right context is present.</li>
+        <li><strong>Answer Relevance</strong> — Does the answer actually address the question asked? The model might be faithful to the context but drift from the question. Score whether a user would be satisfied. Low relevance may mean unclear prompt or wrong chunks.</li>
+        <li><strong>Context Precision</strong> — Of the retrieved chunks, how many are actually relevant to the question? If you retrieve 5 chunks and only 1 is relevant, precision is low; you’re wasting context window and may confuse the model. Improves with better retrieval or reranking.</li>
+        <li><strong>Context Recall</strong> — Did retrieval surface all the information needed to answer the question? If the right chunk wasn’t retrieved, the model can’t answer correctly. Low recall means improve retrieval (chunking, embedding, or search strategy).</li>
+      </ul>
+      <p>Use an evaluation checklist: for each test query, score each dimension (e.g. 1–3). Aggregate to see where the pipeline is weak (e.g. "faithfulness is low" → generation issue; "recall is low" → retrieval issue). Run this on a small set of curated queries and after any pipeline change.</p>
+      <div class="info-box">
+        <span class="icon">🖊️</span>
+        <span><strong>[WHITEBOARD]</strong> "Map which part of the RAG pipeline each evaluation dimension tests." (5 min, pairs)</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span class="logo-sm">in<span>App</span></span> Day 9</div>
+  </div>
+</body>
+</html>

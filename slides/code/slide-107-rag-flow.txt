@@ -1,0 +1,22 @@
+# RAG pipeline — offline and online
+
+## Offline (ingestion)
+  documents → chunk(doc, strategy, size, overlap)
+           → embed(chunk) → vector
+           → vector_store.insert(vector, metadata)
+
+  # Run once or when corpus updates.
+  # Chunking: fixed-size, sentence, recursive, or section-aware.
+
+## Online (query)
+  query_embedding = embed(query)
+  chunks = vector_store.search(query_embedding, top_k=5)
+  prompt = system_instruction + format(chunks) + query
+  answer = llm(prompt)
+
+  # Instruction: "Answer only from context. Say 'not in context' if unknown."
+  # Optional: ask for citations (Source 1, Source 2).
+
+## Quality
+  # Answer quality bounded by retrieval quality.
+  # Invest in: chunking, embedding, hybrid search, reranking.

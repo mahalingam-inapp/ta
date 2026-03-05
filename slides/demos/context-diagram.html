@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Context Diagram — Interactive</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1117; color: #e6edf3; padding: 16px; min-height: 100vh; }
+    h2 { font-size: 14px; margin-bottom: 12px; color: #58a6ff; }
+    .diagram { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; min-height: 180px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .node { padding: 10px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: box-shadow 0.2s; }
+    .node:hover { box-shadow: 0 0 0 2px #58a6ff; }
+    .node.person { background: #388bfd; color: #fff; }
+    .node.system { background: #238636; color: #fff; }
+    .node.external { background: #6e7681; color: #fff; }
+    .arrow { color: #8b949e; font-size: 12px; }
+    .detail { margin-top: 12px; padding: 12px; background: #21262d; border-radius: 6px; font-size: 11px; color: #8b949e; display: none; }
+    .detail.show { display: block; }
+    .detail strong { color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <h2>C4 Context — Notation (click an element)</h2>
+  <div class="diagram">
+    <span class="node person" data-type="Person" data-desc="User or role that interacts with the system. e.g. Customer, Support agent.">Customer</span>
+    <span class="arrow">→ submits order</span>
+    <span class="node system" data-type="System" data-desc="The system you are building. Single box = boundary of what we own.">Ordering System</span>
+    <span class="arrow">→ payment request</span>
+    <span class="node external" data-type="External" data-desc="Systems you don't own. e.g. Payment Gateway, Legacy CRM.">Payment Gateway</span>
+  </div>
+  <div class="detail" id="detail">
+    <strong id="detailType">—</strong>: <span id="detailDesc">Click a box above.</span>
+  </div>
+  <script>
+    (function() {
+      var nodes = document.querySelectorAll('.node');
+      var detail = document.getElementById('detail');
+      var detailType = document.getElementById('detailType');
+      var detailDesc = document.getElementById('detailDesc');
+      nodes.forEach(function(n) {
+        n.onclick = function() {
+          detail.classList.add('show');
+          detailType.textContent = n.getAttribute('data-type') || '';
+          detailDesc.textContent = n.getAttribute('data-desc') || '';
+        };
+      });
+    })();
+  </script>
+</body>
+</html>
